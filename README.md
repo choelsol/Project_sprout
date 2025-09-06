@@ -42,10 +42,10 @@ $ npm start
    - 이메일/비밀번호 기반 인증  
    - JWT 토큰으로 세션 관리  
 <p align="center">
-  <img src="..." width="154" height="358" />
-  <span style="display:inline-block; width:20px;"></span>
-  <img src="..." width="154" height="358" />
+  <img src="https://github.com/user-attachments/assets/9addb956-70c4-482f-87d1-179abc7b469f" width="154" height="358" style="margin-right: 20px;" />
+  <img src="https://github.com/user-attachments/assets/2c299c82-6f58-47ca-811f-1a55ff20ce3f" width="154" height="358" />
 </p>
+
 
 
 2. **초기 사용자 맞춤 식물 추천**  
