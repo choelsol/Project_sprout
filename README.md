@@ -41,26 +41,18 @@ $ npm start
 1. **회원가입 및 로그인**  
    - 이메일/비밀번호 기반 인증  
    - JWT 토큰으로 세션 관리  
-<img src="https://github.com/user-attachments/assets/9addb956-70c4-482f-87d1-179abc7b469f" width="154" height="358" style="margin-right: 20px;" />
-<img src="https://github.com/user-attachments/assets/2c299c82-6f58-47ca-811f-1a55ff20ce3f" width="154" height="358" />
-
-
-
 
 2. **초기 사용자 맞춤 식물 추천**  
    - 3가지 질문에 따라 적합한 3종의 식물 추천
-   - 추천 식물 3종 실시간 표시 
-   ![추천 화면](./assets/recommend.gif)
-
+   - 추천 식물 3종 실시간 표시
+   
 3. **식물 등록 및 성장 일지**
    - 반려식물 정보를 등록하고 관리하는 기능
    - 캘린더에서 메모 작성 및 날짜별 식물 스티커 표시
-   ![식물 관리 화면](./assets/plant_manage.png)
 
-5. **실시간 환경 모니터링 및 알림 기능**
+4. **실시간 환경 모니터링 및 알림 기능**
    - 등록된 식물은 IoT 기기와 연동되어 조도, 온도, 습도, 토양 수분을 실시간 모니터링
    - 상태 변화 시 알림 제공 
-     ![메인 화면](./assets/plant_manage.png)
 
 <br/>
 <br/>
