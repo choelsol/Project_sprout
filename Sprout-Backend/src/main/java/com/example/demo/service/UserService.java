@@ -1,0 +1,92 @@
+package com.example.demo.service;
+
+import com.example.demo.model.User;
+import com.example.demo.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
+
+    // 로그인 메서드 (이메일을 사용)
+    public boolean login(String email, String password) {
+        // 이메일로 사용자 조회
+        User user = userRepository.findByEmail(email);
+        if (user == null) {
+            System.out.println("⚠️ 로그인 실패: 사용자가 존재하지 않습니다.");
+            return false;
+        }
+
+        // 비밀번호 비교
+        if (user.getPassword() != null && passwordEncoder.matches(password, user.getPassword())) {
+            return true;
+        } else {
+            System.out.println("⚠️ 로그인 실패: 비밀번호 불일치");
+            return false;
+        }
+    }
+
+    // 회원가입 메서드
+    public String register(User user) {
+        // 필수 정보 체크
+        if (user.getEmail() == null || user.getEmail().isEmpty()) {
+            return "Email cannot be empty!";
+        }
+
+        if (user.getUsername() == null || user.getUsername().isEmpty()) {
+            return "Username cannot be empty!";
+        }
+
+        if (user.getPassword() == null || user.getPassword().isEmpty()) {
+            return "Password cannot be empty!";
+        }
+
+        // 이메일 중복 체크
+        if (userRepository.findByEmail(user.getEmail()) != null) {
+            return "Email already exists!";
+        }
+
+        // 사용자 이름 중복 체크
+        if (userRepository.findByUsername(user.getUsername()) != null) {
+            return "Username already exists!";
+        }
+
+        // 비밀번호 해시화 후 저장
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
+
+        // 사용자 저장
+        userRepository.save(user);
+        return "User registered successfully!";
+    }
+
+    // 비밀번호 변경 메서드
+    public String changePassword(String email, String oldPassword, String newPassword) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) {
+            return "User not found!";
+        }
+
+        // 기존 비밀번호 확인
+        if (user.getPassword() != null && passwordEncoder.matches(oldPassword, user.getPassword())) {
+            // 새 비밀번호가 유효한지 확인
+            if (newPassword == null || newPassword.isEmpty()) {
+                return "New password cannot be empty!";
+            }
+            
+            // 비밀번호 변경
+            user.setPassword(passwordEncoder.encode(newPassword));
+            userRepository.save(user);
+            return "Password changed successfully!";
+        } else {
+            return "Old password does not match!";
+        }
+    }
+    
+}
