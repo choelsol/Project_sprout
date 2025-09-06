@@ -43,7 +43,7 @@ $ npm start
    - JWT 토큰으로 세션 관리  
   <img width="154" height="358" alt="Image" src="https://github.com/user-attachments/assets/9addb956-70c4-482f-87d1-179abc7b469f" />
 
-<img width="158" height="371" alt="Image" src="https://github.com/user-attachments/assets/2c299c82-6f58-47ca-811f-1a55ff20ce3f" />
+<img width="154" height="358" alt="Image" src="https://github.com/user-attachments/assets/2c299c82-6f58-47ca-811f-1a55ff20ce3f" />
 
 2. **초기 사용자 맞춤 식물 추천**  
    - 3가지 질문에 따라 적합한 3종의 식물 추천
