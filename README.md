@@ -41,21 +41,12 @@ $ npm start
 1. **회원가입 및 로그인**  
    - 이메일/비밀번호 기반 인증  
    - JWT 토큰으로 세션 관리  
-<div style="display: flex; justify-content: center; gap: 20px;">
-  <img 
-    src="https://github.com/user-attachments/assets/9addb956-70c4-482f-87d1-179abc7b469f"
-    alt="Image1"
-    width="154"
-    height="358"
-    style="box-shadow: 0 4px 12px rgba(0,0,0,0.3); border-radius: 12px;">
-  
-  <img 
-    src="https://github.com/user-attachments/assets/2c299c82-6f58-47ca-811f-1a55ff20ce3f"
-    alt="Image2"
-    width="154"
-    height="358"
-    style="box-shadow: 0 4px 12px rgba(0,0,0,0.3); border-radius: 12px;">
-</div>
+<p align="center">
+  <img src="..." width="154" height="358" />
+  <span style="display:inline-block; width:20px;"></span>
+  <img src="..." width="154" height="358" />
+</p>
+
 
 2. **초기 사용자 맞춤 식물 추천**  
    - 3가지 질문에 따라 적합한 3종의 식물 추천
