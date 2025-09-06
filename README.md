@@ -26,9 +26,7 @@ $ npm start
 | :------------: | :------------: |
 | <img src="https://user-images.githubusercontent.com/101047198/210518336-408da4b2-351e-4d67-86f1-91984b8fded8.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518408-1fca5791-254b-45e3-b4be-bc66a4130c3d.jpg" height=180 width=180> | 
 | **github**: [minheee0](#) | **github**: [choelsol](#) |
-| ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61)</br>| ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61) |
-
-| **🎨 민도현** | **🎨 정현오** |  
+| ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61)</br>| ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61) || **🎨 민도현** | **🎨 정현오** |  
 | :------------: | :------------: |
 | <img src="https://user-images.githubusercontent.com/101047198/210518336-408da4b2-351e-4d67-86f1-91984b8fded8.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518408-1fca5791-254b-45e3-b4be-bc66a4130c3d.jpg" height=180 width=180> | 
 | **github**: [mindo0118](#) | **github**: [hyeon-oo](#) |  
