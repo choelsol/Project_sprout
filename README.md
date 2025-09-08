@@ -25,13 +25,14 @@ $ npm start
 | **민도현** | **정현오** | **박민희** |  **최진솔**  |
 | :------------: | :------------: | :------------: | :------------: |
 | <img src="https://user-images.githubusercontent.com/101047198/210518336-408da4b2-351e-4d67-86f1-91984b8fded8.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518408-1fca5791-254b-45e3-b4be-bc66a4130c3d.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518336-408da4b2-351e-4d67-86f1-91984b8fded8.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518408-1fca5791-254b-45e3-b4be-bc66a4130c3d.jpg" height=180 width=180> | 
-| **github**: [mindo0118](#) | **github**: [hyeon-oo](#) |  **github**: [minheee0](#) | **github**: [choelsol](#) |
+| **github**: [mindo0118](https://github.com/mindo0118)
+| **github**: [hyeon-oo](https://github.com/hyeon-oo) |  **github**: [minheee0](https://github.com/minheee0) | **github**: [choelsol](https://github.com/choelsol) |
 | ![FrontEnd](https://img.shields.io/badge/FrontEnd-3f97fb)</br> ![Team%20Leader](https://img.shields.io/badge/-Team%20leader-yellow) </br> | ![FrontEnd](https://img.shields.io/badge/FrontEnd-3f97fb) |  ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61)</br>| ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61) |
 
 | **김다연**  |   **김민정**  |  
 | :------------: | :------------: |
 | <img src="https://user-images.githubusercontent.com/101047198/210518336-408da4b2-351e-4d67-86f1-91984b8fded8.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518408-1fca5791-254b-45e3-b4be-bc66a4130c3d.jpg" height=180 width=180> |  
-| **github**: [double2-22](#) | **github**: [gnujnim475](#) |  
+| **github**: [double2-22](https://github.com/double2-22) | **github**: [gnujnim475](https://github.com/gnujnim475) |  
 | ![IoT](https://img.shields.io/badge/IoT-00c853) | ![IoT](https://img.shields.io/badge/IoT-00c853) |  
 
 <br/>
