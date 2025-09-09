@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "SproutTest",
@@ -7,6 +8,9 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
+    "plugins": [
+      "expo-audio"
+    ],
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -14,10 +18,13 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.yourname.sprouttest", // 고유한 번들 식별자 추가
+      "bundleIdentifier": "com.yourname.sprouttest",
       "buildNumber": "1.0.0",
       "infoPlist": {
-        "UIBackgroundModes": ["fetch", "location"]
+        "UIBackgroundModes": [
+          "fetch",
+          "location"
+        ]
       }
     },
     "android": {
@@ -25,7 +32,9 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "permissions": ["android.permission.VIBRATE"] // 진동 권한 추가
+      "permissions": [
+        "android.permission.VIBRATE"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
