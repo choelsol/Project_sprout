@@ -1,5 +1,8 @@
 {
   "dependencies": {
-    "expo-audio": "^0.4.8"
+    "expo": "^53.0.0",
+    "expo-audio": "~0.4.9",
+    "react": "19.0.0",
+    "react-native": "0.79.5"
   }
 }
