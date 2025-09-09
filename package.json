@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "expo-audio": "^0.4.8"
+  }
+}
