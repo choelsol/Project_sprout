@@ -1,4 +1,3 @@
-
 {
   "expo": {
     "name": "SproutTest",
@@ -9,7 +8,8 @@
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "plugins": [
-      "expo-audio"
+      "expo-audio",
+      "expo-web-browser"
     ],
     "splash": {
       "image": "./assets/splash-icon.png",
