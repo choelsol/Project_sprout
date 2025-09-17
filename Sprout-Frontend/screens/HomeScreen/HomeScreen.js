@@ -57,29 +57,12 @@ export default function HomeScreen({ navigation, route }) {
       resizeMode="cover"
       imageStyle={styles.imageStyle}
     >
-   
-
-
-
-
-
-
-
-
-      <TouchableOpacity onPress={goToInitialScreen}>
-        <Text>Go</Text>
-      </TouchableOpacity> 
-
-
-
-
-
-
-
-
-
-
-
+      {/* 수정 후 코드 */}
+      <View style={styles.betaButtonContainer}>
+        <TouchableOpacity onPress={goToInitialScreen}> 
+          <Text style={styles.betaButtonText}>Beta Test</Text> 
+        </TouchableOpacity> 
+      </View>
 
       <TouchableOpacity
         onPress={handlePress}

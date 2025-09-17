@@ -15,6 +15,22 @@ const styles = StyleSheet.create({
       { translateY: 2 } // 이미지를 Y축으로 -20만큼 이동
     ],
   },
+
+  // 임시 베타 테스트 버튼
+  betaButtonContainer: {
+    paddingHorizontal: 30, // 좌우 여백
+    paddingVertical: 10,   // 상하 여백
+    borderWidth: 4,        // 테두리 두께
+    borderColor: 'white',  // 테두리 색상
+    borderRadius: 30,       // 테두리 둥글기
+    backgroundColor: '#438E1A',
+  },
+  betaButtonText: {
+    color: 'white',        // 글자 색상
+    fontWeight: 'bold',    // 글자 굵기
+    fontSize: 22,          // 글자 크기
+  },
+  ///////////////////////
   
   button: {
     position: 'absolute',
