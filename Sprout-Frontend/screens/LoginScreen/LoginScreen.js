@@ -16,7 +16,7 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
 import { useNavigation } from "@react-navigation/native";
-import styles from "./LoginScreenStyles";
+import styles from "../../styles/LoginScreenStyles";
 
 const API_BASE_URL = "http://192.168.45.248:9090";
 

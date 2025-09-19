@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { View, Image, Text } from 'react-native';
-import styles from './StartScreenStyles';
+import styles from '../../styles/StartScreenStyles';
 
 export default function StartScreen({ navigation }) {
   useEffect(() => {

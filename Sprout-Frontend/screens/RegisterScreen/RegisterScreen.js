@@ -10,7 +10,7 @@ import {
   TextInput,
   Alert
 } from 'react-native';
-import styles from './RegisterScreenStyles';
+import styles from '../../styles/RegisterScreenStyles';
 import axios from 'axios'; // ✅ axios 추가
 
 const API_BASE_URL = "http://192.168.45.248:9090"; // ✅ 백엔드 API 주소 설정

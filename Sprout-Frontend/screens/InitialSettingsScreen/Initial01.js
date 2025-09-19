@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, Image, Dimensions, SafeAreaView, Alert } 
 import LottieView from "lottie-react-native";
 import PagerView from "react-native-pager-view";
 import { useNavigation } from "@react-navigation/native";
-import styles from "./Initial01Styles"; // 스타일 파일 임포트
+import styles from "../../styles/Initial01Styles"; // 스타일 파일 임포트
 
 const { width, height } = Dimensions.get("window");
 

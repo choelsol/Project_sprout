@@ -3,7 +3,7 @@ import {
   View, Text, Image, ImageBackground, TouchableOpacity,
   ActivityIndicator, Alert, Vibration
 } from 'react-native';
-import styles from './HomeScreenStyles';
+import styles from '../../styles/HomeScreenStyles';
 
 export default function HomeScreen({ navigation, route }) {
   const [isReady, setIsReady] = useState(false);

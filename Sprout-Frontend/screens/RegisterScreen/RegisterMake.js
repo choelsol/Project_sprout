@@ -13,7 +13,7 @@ import {
   Platform,
   Alert
 } from 'react-native';
-import styles from './RegisterMakeStyles';
+import styles from '../../styles/RegisterMakeStyles';
 import axios from "axios";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
