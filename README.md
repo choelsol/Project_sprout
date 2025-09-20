@@ -160,28 +160,28 @@ SELECT * FROM users;
 ———————————————————————————————————————————————————————
 # 07. AWS 연결방법
 
-https://www.awsacademy.com/vforcesite/LMS_Login
-해당 사이트 로그인
-Student login 선택 후
-id: dyk20133@naver.com
-pwd: Ekdus2004#
-과목 -> 모든과목 -> 갈색네모lab접속 -> 모듈 -> AWS Academy Learner Lab시작 클릭 -> Start Lab누르기 -> Aws옆 버튼이 빨간색에서 초록색으로 바뀌면 Aws 글씨 클릭
+https://www.awsacademy.com/vforcesite/LMS_Login<br/>
+해당 사이트 로그인<br/>
+Student login 선택 후<br/>
+id: dyk20133@naver.com<br/>
+pwd: Ekdus2004#<br/>
+과목 -> 모든과목 -> 갈색네모lab접속 -> 모듈 -> AWS Academy Learner Lab시작 클릭 -> Start Lab누르기 -> Aws옆 버튼이 빨간색에서 초록색으로 바뀌면 Aws 글씨 클릭<br/><br/><br/>
 
-Aurora and RDS 접속
-좌측 메뉴바 데이터베이스 들어가기 sproutdatabase 선택 후 작업에서 시작 -> 꽤 오래 걸리니 미리 해두고 기다리기
+Aurora and RDS 접속<br/>
+좌측 메뉴바 데이터베이스 들어가기 sproutdatabase 선택 후 작업에서 시작 -> 꽤 오래 걸리니 미리 해두고 기다리기<br/><br/><br/>
 
-Ec2 접속
-좌측 메뉴바 ec2의 인스턴스 들어가기 sproutec2 연결 누르면 터미널 창이 뜸
+Ec2 접속<br/>
+좌측 메뉴바 ec2의 인스턴스 들어가기 sproutec2 연결 누르면 터미널 창이 뜸<br/><br/><br/>
 
-터미널 창에 차례대로 입력
-cd Project_sprout
-cd Sprout-Backend
-nohup ./gradlew bootRun > log.txt 2>&1 &
+터미널 창에 차례대로 입력<br/>
+cd Project_sprout<br/>
+cd Sprout-Backend<br/>
+nohup ./gradlew bootRun > log.txt 2>&1 &<br/><br/><br/>
 
-후에
-http://3.219.84.242:9090/를 인터넷 주소창에 치면 white label page가 뜸 -> 프런트가 없어서 white label이 뜰뿐 백엔드가 제대로 돌고 있다는 소리
+후에<br/>
+http://3.219.84.242:9090/를 인터넷 주소창에 치면 white label page가 뜸 -> 프런트가 없어서 white label이 뜰뿐 백엔드가 제대로 돌고 있다는 소리<br/><br/><br/>
 
-**aws를 나올때 무조건 sproutdatabase 일시적으로 중지 (창이 하나 뜨는데 위에만 체크)
-                  sproutec2 인스턴스상테 -> 인스턴트중지 (삭제하면 ㅈ댐 다시만들어서 연결해야됨)
-                  기본 페이지에서 End lab 무조건 해야됨
-세가지 안함 과금폭탄맞음
+**aws를 나올때 무조건 sproutdatabase 일시적으로 중지 (창이 하나 뜨는데 위에만 체크)<br/>
+                  sproutec2 인스턴스상테 -> 인스턴트중지 (삭제하면 ㅈ댐 다시만들어서 연결해야됨)<br/>
+                  기본 페이지에서 End lab 무조건 해야됨<br/>
+세가지 안함 과금폭탄맞음<br/>
