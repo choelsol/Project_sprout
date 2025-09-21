@@ -24,19 +24,26 @@ $ npm start
 
 | **민도현** | **정현오** | **박민희** |  **최진솔**  |
 | :------------: | :------------: | :------------: | :------------: |
-| <img src="https://user-images.githubusercontent.com/101047198/210518336-408da4b2-351e-4d67-86f1-91984b8fded8.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518408-1fca5791-254b-45e3-b4be-bc66a4130c3d.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518336-408da4b2-351e-4d67-86f1-91984b8fded8.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518408-1fca5791-254b-45e3-b4be-bc66a4130c3d.jpg" height=180 width=180> | 
+| <img src="https://github.com/user-attachments/assets/7d5b65b3-3751-4c6a-b4bc-69b742cc3053" width=180> | <img src="https://github.com/user-attachments/assets/f5e6a094-960f-4bfc-9c41-1bfe87e68372" width=180> | <img src="https://github.com/user-attachments/assets/9f18cc61-6401-423b-aaed-29f02b2622a2" width=180> | <img src="https://github.com/user-attachments/assets/80a22590-80ba-47a0-9098-089839a38ebd" width=180> | 
 | **github**: [mindo0118](https://github.com/mindo0118)| **github**: [hyeon-oo](https://github.com/hyeon-oo) |  **github**: [minheee0](https://github.com/minheee0) | **github**: [choelsol](https://github.com/choelsol) |
 | ![FrontEnd](https://img.shields.io/badge/FrontEnd-3f97fb)</br> ![Team%20Leader](https://img.shields.io/badge/-Team%20leader-yellow) </br> | ![FrontEnd](https://img.shields.io/badge/FrontEnd-3f97fb) |  ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61)</br>| ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61) |
 
 | **김다연**  |   **김민정**  |  
 | :------------: | :------------: |
-| <img src="https://user-images.githubusercontent.com/101047198/210518336-408da4b2-351e-4d67-86f1-91984b8fded8.jpg" height=180 width=180> | <img src="https://user-images.githubusercontent.com/101047198/210518408-1fca5791-254b-45e3-b4be-bc66a4130c3d.jpg" height=180 width=180> |  
+| <img src="https://github.com/user-attachments/assets/47ec901d-ee5e-4259-8d4b-064f10562f17" width=180> | <img src="https://github.com/user-attachments/assets/a2effb4f-3521-48f4-8d66-512d270aeead" width=180> |  
 | **github**: [double2-22](https://github.com/double2-22) | **github**: [gnujnim475](https://github.com/gnujnim475) |  
 | ![IoT](https://img.shields.io/badge/IoT-00c853) | ![IoT](https://img.shields.io/badge/IoT-00c853) |  
 
 <br/>
 <br/>
 
+
+https://github.com/user-attachments/assets/80a22590-80ba-47a0-9098-089839a38ebd) 
+![Image](https://github.com/user-attachments/assets/f5e6a094-960f-4bfc-9c41-1bfe87e68372)
+![Image](https://github.com/user-attachments/assets/47ec901d-ee5e-4259-8d4b-064f10562f17)
+![Image](https://github.com/user-attachments/assets/a2effb4f-3521-48f4-8d66-512d270aeead)
+![Image](https://github.com/user-attachments/assets/7d5b65b3-3751-4c6a-b4bc-69b742cc3053)
+![Image](https://github.com/user-attachments/assets/9f18cc61-6401-423b-aaed-29f02b2622a2)
 # 02. 프로젝트 주요 기능
 1. **회원가입 및 로그인**  
    - 이메일/비밀번호 기반 인증  
