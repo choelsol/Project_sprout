@@ -24,7 +24,7 @@ $ npm start
 
 | **민도현** | **정현오** | **박민희** |  **최진솔**  |
 | :------------: | :------------: | :------------: | :------------: |
-| <img src="https://github.com/user-attachments/assets/7d5b65b3-3751-4c6a-b4bc-69b742cc3053" width=180> | <img src="https://github.com/user-attachments/assets/f5e6a094-960f-4bfc-9c41-1bfe87e68372" width=180> | <img src="https://github.com/user-attachments/assets/9f18cc61-6401-423b-aaed-29f02b2622a2" width=180> | <img src="https://github.com/user-attachments/assets/80a22590-80ba-47a0-9098-089839a38ebd" width=180> | 
+| <img src="https://github.com/user-attachments/assets/7d5b65b3-3751-4c6a-b4bc-69b742cc3053" width=180> | <img src="https://github.com/user-attachments/assets/f5e6a094-960f-4bfc-9c41-1bfe87e68372" width=180> | <img src="https://github.com/user-attachments/assets/9f18cc61-6401-423b-aaed-29f02b2622a2" width=180> | <img src="https://github.com/user-attachments/assets/80a22590-80ba-47a0-9098-089839a38ebd" width=190> | 
 | **github**: [mindo0118](https://github.com/mindo0118)| **github**: [hyeon-oo](https://github.com/hyeon-oo) |  **github**: [minheee0](https://github.com/minheee0) | **github**: [choelsol](https://github.com/choelsol) |
 | ![FrontEnd](https://img.shields.io/badge/FrontEnd-3f97fb)</br> ![Team%20Leader](https://img.shields.io/badge/-Team%20leader-yellow) </br> | ![FrontEnd](https://img.shields.io/badge/FrontEnd-3f97fb) |  ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61)</br>| ![BackEnd](https://img.shields.io/badge/BackEnd-ff6f61) |
 
