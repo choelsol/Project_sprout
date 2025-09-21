@@ -30,7 +30,7 @@ $ npm start
 
 | **김다연**  |   **김민정**  |  
 | :------------: | :------------: |
-| <img src="https://github.com/user-attachments/assets/47ec901d-ee5e-4259-8d4b-064f10562f17" width=170> | <img src="https://github.com/user-attachments/assets/a2effb4f-3521-48f4-8d66-512d270aeead" width=165> |  
+| <img src="https://github.com/user-attachments/assets/47ec901d-ee5e-4259-8d4b-064f10562f17" width=170> | <img src="https://github.com/user-attachments/assets/a2effb4f-3521-48f4-8d66-512d270aeead" width=160> |  
 | **github**: [double2-22](https://github.com/double2-22) | **github**: [gnujnim475](https://github.com/gnujnim475) |  
 | ![IoT](https://img.shields.io/badge/IoT-00c853) | ![IoT](https://img.shields.io/badge/IoT-00c853) |  
 
