@@ -37,13 +37,6 @@ $ npm start
 <br/>
 <br/>
 
-
-https://github.com/user-attachments/assets/80a22590-80ba-47a0-9098-089839a38ebd) 
-![Image](https://github.com/user-attachments/assets/f5e6a094-960f-4bfc-9c41-1bfe87e68372)
-![Image](https://github.com/user-attachments/assets/47ec901d-ee5e-4259-8d4b-064f10562f17)
-![Image](https://github.com/user-attachments/assets/a2effb4f-3521-48f4-8d66-512d270aeead)
-![Image](https://github.com/user-attachments/assets/7d5b65b3-3751-4c6a-b4bc-69b742cc3053)
-![Image](https://github.com/user-attachments/assets/9f18cc61-6401-423b-aaed-29f02b2622a2)
 # 02. 프로젝트 주요 기능
 1. **회원가입 및 로그인**  
    - 이메일/비밀번호 기반 인증  
