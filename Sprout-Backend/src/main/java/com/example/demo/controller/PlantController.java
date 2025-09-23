@@ -7,6 +7,9 @@ import com.example.demo.service.PlantService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+//PlantController.java 상단에 추가
+import com.example.demo.model.PlantRecommendationRequestDto;
+
 
 import java.util.List;
 import java.util.Map;
@@ -64,5 +67,9 @@ public class PlantController {
         } else {
             return ResponseEntity.badRequest().body("Plant not found or not authorized to delete (id: " + id + ")");
         }
+    }
+    @PostMapping("/recommendations")
+    public List<Plant> getRecommendedPlants(@RequestBody PlantRecommendationRequestDto dto) {
+        return plantService.recommendPlants(dto);
     }
 }
