@@ -13,7 +13,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
 import styles from '../../styles/MyPageStyles';
 
-const API_BASE_URL = "http://192.168.45.248:9090"; // ✅ 백엔드 API
+// const API_BASE_URL = "http://192.168.45.248:9090"; // ✅ 백엔드 API
+const API_BASE_URL= "http://3.219.84.242:9090"; // // ✅ NEW EC2 백엔드 API 주소 설정
+
 
 const MyPage = () => {
   const [userData, setUserData] = useState(null); // ✅ 사용자 정보 저장
