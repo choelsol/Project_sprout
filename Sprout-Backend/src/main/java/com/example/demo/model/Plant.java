@@ -19,7 +19,8 @@ public class Plant {
     @Column(nullable = false)
     private String name;
 
-    @Column(name = "image_url", nullable = false)
+    // Plant.java
+    @Column(name = "image_url", columnDefinition = "TEXT", nullable = false) // ✅ columnDefinition 추가
     private String imageUrl;
 
     @Column(name = "water_cycle_days", nullable = false)
