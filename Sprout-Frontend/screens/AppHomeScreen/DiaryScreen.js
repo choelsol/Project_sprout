@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import {
@@ -13,16 +12,13 @@ import {
   ScrollView,
   Button,
   TouchableWithoutFeedback,
-  Keyboard,
+  Keyboard, // Keyboard가 import 되어 있는지 확인
   Alert
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import * as Notifications from 'expo-notifications';
-// // ✅ NEW: 파일 시스템 접근을 위해 expo-file-system import
-// import * as FileSystem from 'expo-file-system';
-// ✅ FIX: 구형 API를 사용하도록 legacy 경로에서 import
 import * as FileSystem from 'expo-file-system/legacy';
 import { Calendar } from 'react-native-calendars';
 import { format } from 'date-fns';
@@ -132,7 +128,64 @@ export default function DiaryScreen() {
         navigation.setParams({ plant: undefined });
     }, [route.params?.plant, navigation]);
 
-    // ✅ MODIFIED: ID 존재 여부를 직접 확인하여 수정/등록을 처리하는 최종 함수
+    // // ID 존재 여부를 직접 확인하여 수정/등록을 처리하는 함수
+    // const handlePlantSubmit = async () => {
+    //     const token = await getAuthToken();
+    //     if (!token) {
+    //         Alert.alert("인증 오류", "로그인이 필요합니다.");
+    //         return;
+    //     }
+    //     if (!form.name || !form.water || !form.sun || !form.image) {
+    //         Alert.alert('알림', '모든 정보를 입력해주세요!');
+    //         return;
+    //     }
+
+    //     try {
+    //         let imageUrl = form.image;
+
+    //         if (imageUrl && imageUrl.startsWith('file://')) {
+    //             const base64 = await FileSystem.readAsStringAsync(imageUrl, {
+    //                 encoding: 'base64',
+    //             });
+    //             imageUrl = `data:image/jpeg;base64,${base64}`;
+    //         }
+            
+    //         const requestBody = {
+    //             name: form.name,
+    //             image_url: imageUrl,
+    //             water_cycle_days: form.wateringInterval,
+    //             water_cycle_code: waterIdToCode(form.water),
+    //             light_exposure_code: sunIdToCode(form.sun),
+    //         };
+
+    //         if (form.id) {
+    //             requestBody.id = parseInt(form.id, 10);
+    //         }
+
+    //         const response = await fetch(`${API_BASE_URL}/plants`, {
+    //             method: 'POST',
+    //             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+    //             body: JSON.stringify(requestBody),
+    //         });
+
+    //         if (!response.ok) {
+    //             const errorText = await response.text();
+    //             console.error('서버 응답:', errorText);
+    //             throw new Error(errorText);
+    //         }
+
+    //         Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
+    //         setModalVisible(false);
+    //         resetForm();
+    //         await loadPlantData();
+
+    //     } catch (e) {
+    //         console.error(e);
+    //         Alert.alert("서버 오류", e.message);
+    //     }
+    // };
+
+    // ✅ MODIFIED: Multipart/form-data 방식으로 서버에 데이터를 전송하는 최종 함수
 const handlePlantSubmit = async () => {
     const token = await getAuthToken();
     if (!token) {
@@ -145,33 +198,43 @@ const handlePlantSubmit = async () => {
     }
 
     try {
-        let imageUrl = form.image;
+        // 1. FormData 객체를 새로 생성합니다.
+        // 이것이 텍스트와 파일을 함께 담을 '소포 상자' 역할을 합니다.
+        const formData = new FormData();
 
-        if (imageUrl && imageUrl.startsWith('file://')) {
-            const base64 = await FileSystem.readAsStringAsync(imageUrl, {
-                encoding: 'base64',
-            });
-            imageUrl = `data:image/jpeg;base64,${base64}`;
-        }
-        
-        const requestBody = {
-            name: form.name,
-            image_url: imageUrl,
-            water_cycle_days: form.wateringInterval,
-            water_cycle_code: waterIdToCode(form.water),
-            light_exposure_code: sunIdToCode(form.sun),
-        };
+        // 2. 텍스트 데이터를 FormData에 추가합니다.
+        // JSON과 달리, 각 항목을 .append()로 하나씩 추가합니다.
+        formData.append('name', form.name);
+        formData.append('water_cycle_days', form.wateringInterval);
+        formData.append('water_cycle_code', waterIdToCode(form.water));
+        formData.append('light_exposure_code', sunIdToCode(form.sun));
 
-        // ✅ FIX: isEditing 플래그 대신 form.id의 존재 여부로 수정/등록을 구분합니다.
-        // form 객체에 id가 있으면 (null이 아니면) 수정 요청이므로 id를 포함시킵니다.
+        // 3. 수정 요청인 경우, id도 텍스트로 추가합니다.
         if (form.id) {
-            requestBody.id = parseInt(form.id, 10);
+            formData.append('id', form.id);
         }
 
+        // 4. (중요) 새 이미지를 선택한 경우에만 이미지 '파일'을 FormData에 추가합니다.
+        // form.image가 'file://'로 시작하면 사용자가 새로 선택한 이미지입니다.
+        if (form.image && form.image.startsWith('file://')) {
+            formData.append('image', {
+                uri: form.image,
+                name: `photo_${Date.now()}.jpg`,
+                type: 'image/jpeg',
+            });
+        }
+        // (참고) 이미지를 변경하지 않은 경우(기존 http URL), formData에 파일을 추가하지 않습니다.
+        // 그러면 백엔드는 파일이 없다는 것을 인지하고 기존 이미지를 그대로 유지하게 됩니다.
+
+        // 5. fetch 요청을 보냅니다.
         const response = await fetch(`${API_BASE_URL}/plants`, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-            body: JSON.stringify(requestBody),
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                // (매우 중요) Content-Type을 'multipart/form-data'로 직접 설정하지 않습니다!
+                // FormData를 body로 사용하면 자동으로 올바른 헤더가 설정됩니다.
+            },
+            body: formData, // JSON.stringify 대신 formData 객체를 그대로 넣습니다.
         });
 
         if (!response.ok) {
@@ -180,7 +243,6 @@ const handlePlantSubmit = async () => {
             throw new Error(errorText);
         }
 
-        // ✅ isEditing 대신 form.id 존재 여부로 알림 메시지를 구분합니다.
         Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
         setModalVisible(false);
         resetForm();
@@ -280,7 +342,7 @@ const handlePlantSubmit = async () => {
         const result = await ImagePicker.launchImageLibraryAsync({
           allowsEditing: true,
           aspect: [4, 3],
-          quality: 0.5, // 이미지 품질을 조정하여 Base64 문자열 길이 줄이기
+          quality: 0.5,
         });
         if (!result.canceled) {
           setForm(prev => ({ ...prev, image: result.assets[0].uri }));
@@ -361,60 +423,80 @@ const handlePlantSubmit = async () => {
                 />
             </View>
 
-            {/* Plant Add/Edit Modal */}
-            <Modal visible={modalVisible} transparent animationType="fade" onRequestClose={() => { setModalVisible(false); resetForm(); }}>
+            {/* ✅ MODIFIED: Plant Add/Edit Modal */}
+            <Modal 
+              visible={modalVisible} 
+              transparent 
+              animationType="fade" 
+              onRequestClose={() => {
+                setModalVisible(false);
+                resetForm();
+              }}
+            >
+              <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
                 <View style={styles.modalContainer}>
+                  <Pressable onPress={(e) => e.stopPropagation()}>
                     <ScrollView contentContainerStyle={styles.modalContent}>
-                        <Text style={styles.modalTitle}>{isEditing ? '식물 정보 수정' : '새 식물 등록'}</Text>
-                        <TouchableOpacity onPress={pickImage} style={styles.imageTouchable}>
-                            {form.image ? <Image source={{ uri: form.image }} style={styles.imagePreview} /> :
-                                <View style={styles.imageButton}>
-                                    <Ionicons name="image" size={24} color="white" />
-                                    <Text style={styles.imageButtonText}>식물 사진</Text>
-                                </View>
-                            }
-                        </TouchableOpacity>
-                        <Text style={styles.label}>식물 이름</Text>
-                        <TextInput style={styles.input} value={form.name} onChangeText={(text) => setForm(p => ({ ...p, name: text }))} />
-                        <Text style={styles.label}>물주기 간격</Text>
-                        <TouchableOpacity onPress={() => setWateringDayVisible(!wateringDayVisible)} style={styles.selectButton}>
-                            <Text style={styles.selectButtonText}>{form.wateringInterval ? `${form.wateringInterval}일 간격` : '물주기 간격 선택'}</Text>
-                        </TouchableOpacity>
-                        {wateringDayVisible && (
-                            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                                {[1, 2, 3, 4, 5, 6, 7, 10, 14].map(day => (
-                                    <TouchableOpacity key={day} onPress={() => { setForm(p => ({ ...p, wateringInterval: day })); setWateringDayVisible(false); }} style={styles.dayButton}>
-                                        <Text style={styles.dayText}>{day}일</Text>
-                                    </TouchableOpacity>
-                                ))}
-                            </ScrollView>
+                      <Text style={styles.modalTitle}>{isEditing ? '식물 정보 수정' : '새 식물 등록'}</Text>
+                      
+                      <TouchableOpacity onPress={pickImage} style={styles.imageTouchable}>
+                        {form.image ? (
+                          <Image source={{ uri: form.image }} style={styles.imagePreview} />
+                        ) : (
+                          <View style={styles.imageButton}>
+                            <Ionicons name="image" size={24} color="white" />
+                            <Text style={styles.imageButtonText}>식물 사진</Text>
+                          </View>
                         )}
-                        <Text style={styles.label}>물 주는 양</Text>
-                        <View style={styles.row}>
-                            {waterLevels.map(item => (
-                                <TouchableOpacity key={item.id} onPress={() => setForm(p => ({ ...p, water: item.id }))}>
-                                    <Image source={form.water === item.id ? item.on : item.off} style={styles.iconSelectable} />
-                                </TouchableOpacity>
-                            ))}
-                        </View>
-                        <Text style={styles.label}>일조량</Text>
-                        <View style={styles.row}>
-                            {sunLevels.map(item => (
-                                <TouchableOpacity key={item.id} onPress={() => setForm(p => ({ ...p, sun: item.id }))}>
-                                    <Image source={form.sun === item.id ? item.on : item.off} style={styles.iconSelectable} />
-                                </TouchableOpacity>
-                            ))}
-                        </View>
-                        <View style={styles.modalButtons}>
-                            <TouchableOpacity style={styles.cancelButton} onPress={() => { setModalVisible(false); resetForm(); }}>
-                                <Text style={styles.buttonText}>취소</Text>
+                      </TouchableOpacity>
+
+                      <Text style={styles.label}>식물 이름</Text>
+                      <TextInput style={styles.input} value={form.name} onChangeText={(text) => setForm(p => ({ ...p, name: text }))} />
+
+                      <Text style={styles.label}>물주기 간격</Text>
+                      <TouchableOpacity onPress={() => setWateringDayVisible(!wateringDayVisible)} style={styles.selectButton}>
+                        <Text style={styles.selectButtonText}>{form.wateringInterval ? `${form.wateringInterval}일 간격` : '물주기 간격 선택'}</Text>
+                      </TouchableOpacity>
+                      {wateringDayVisible && (
+                        <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                          {[1, 2, 3, 4, 5, 6, 7, 10, 14].map(day => (
+                            <TouchableOpacity key={day} onPress={() => { setForm(p => ({ ...p, wateringInterval: day })); setWateringDayVisible(false); }} style={styles.dayButton}>
+                              <Text style={styles.dayText}>{day}일</Text>
                             </TouchableOpacity>
-                            <TouchableOpacity style={styles.addButton} onPress={handlePlantSubmit}>
-                                <Text style={styles.buttonText}>{isEditing ? '수정' : '등록'}</Text>
-                            </TouchableOpacity>
-                        </View>
+                          ))}
+                        </ScrollView>
+                      )}
+
+                      <Text style={styles.label}>물 주는 양</Text>
+                      <View style={styles.row}>
+                        {waterLevels.map(item => (
+                          <TouchableOpacity key={item.id} onPress={() => setForm(p => ({ ...p, water: item.id }))}>
+                            <Image source={form.water === item.id ? item.on : item.off} style={styles.iconSelectable} />
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                      
+                      <Text style={styles.label}>일조량</Text>
+                      <View style={styles.row}>
+                        {sunLevels.map(item => (
+                          <TouchableOpacity key={item.id} onPress={() => setForm(p => ({ ...p, sun: item.id }))}>
+                            <Image source={form.sun === item.id ? item.on : item.off} style={styles.iconSelectable} />
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+
+                      <View style={styles.modalButtons}>
+                        <TouchableOpacity style={styles.cancelButton} onPress={() => { setModalVisible(false); resetForm(); }}>
+                          <Text style={styles.buttonText}>취소</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={styles.addButton} onPress={handlePlantSubmit}>
+                          <Text style={styles.buttonText}>{isEditing ? '수정' : '등록'}</Text>
+                        </TouchableOpacity>
+                      </View>
                     </ScrollView>
+                  </Pressable>
                 </View>
+              </TouchableWithoutFeedback>
             </Modal>
             
             {/* Detail Modal */}
@@ -437,7 +519,7 @@ const handlePlantSubmit = async () => {
                         <Text style={styles.label}>물주는 양</Text>
                         <Image source={waterLevels.find(w => w.id === selectedPlant?.water)?.on} style={styles.iconSelectable} />
                         <Text style={styles.label}>일조량</Text>
-                        <Image source={sunLevels.find(s => s.id === selectedPlant?.sun)?.on} style={styles.iconSelectable} />
+                        <Image source={sunLevels.find(s => s.id === selectedPlant?.sun)?.on} style={styles.iconSelectable} />              
                     </Pressable>
                 </Pressable>
             </Modal>
