@@ -4,153 +4,50 @@
 #include <Adafruit_ST7735.h>
 #include <Adafruit_NeoPixel.h>
 #include <DHT.h>
-#include <WebServer.h> // ESP32 웹 서버 라이브러리
+#include <WebServer.h>
 #include <WiFi.h>
 #include <ArduinoJson.h>
 
-// SoftAP 모드 설정
-const char* ap_ssid = "ESP32_Setup";
+// --- 기본 설정 ---
+const char* ap_ssid = "ESP32_Setup"; // SoftAP 모드일 때의 Wi-Fi 이름
+const char* ec2_serverUrl = "http://3.219.84.242:9090"; // EC2 서버 주소
+const char* deviceId = "living_room_pot_1"; // 이 기기의 고유 ID
+const char* apiKey = "esp32-project-secret-key-123"; // EC2 서버와 약속한 비밀 API 키
 
-// AWS EC2 서버 주소
-const char* ec2_serverUrl = "http://3.219.84.242:9090/api/sensor"; 
-// 기기를 식별하기 위한 고유 ID
-const char* deviceId = "living_room_pot_1";
-
-// 사용자가 앱에서 보낸 SSID, PW를 저장할 변수
-String inputSSID = "";
-String inputPassword = "";
-
-// 핀 설정
+// --- 핀 설정 ---
 #define SOIL_PIN    34
 #define DHTPIN      15
 #define DHTTYPE     DHT22
-#define LIGHT_PIN   35 //Brightness(lux)
-#define LED_PIN     16 //led on/off
+#define LIGHT_PIN   35
+#define LED_PIN     16
 #define NUM_PIXELS  12
 #define TFT_CS      5
 #define TFT_DC      2
 #define TFT_RST     4
 
+// --- 객체 선언 ---
 DHT dht(DHTPIN, DHTTYPE);
 Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
 Adafruit_NeoPixel strip(NUM_PIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
-WebServer server(8090);  // 웹 서버 인스턴스 생성
+WebServer server(8090);
 
-// 센서 값을 저장할 전역 변수
+// --- 전역 변수 ---
 float temp, hum;
 int soil, light;
+String inputSSID = "";
+String inputPassword = "";
 
-// Wi-Fi 설정 웹 페이지 HTML
-const char* htmlPage = R"rawliteral(
-<!DOCTYPE html>
-<html>
-  <body>
-    <h1>ESP32 WiFi 설정</h1>
-    <form action="/wifi" method="post">
-      SSID: <input type="text" name="ssid"><br>
-      Password: <input type="text" name="password"><br>
-      <input type="submit" value="Submit">
-    </form>
-  </body>
-</html>
-)rawliteral";
+// --- 함수 선언 ---
+void handleRoot();
+void handleWiFiConfig();
+void connectToWiFi(const char* ssid, const char* password);
+void handleSensorRequest();
+void drawHappyFace();
+void drawSadFace();
+void clearStrip();
+void printPublicIP();
 
 
-// 루트 경로 핸들러
-void handleRoot() {
-  server.send(200, "text/html", htmlPage);
-}
-
-// Wi-Fi 정보 수신 핸들러
-void handleWiFiConfig() {
-  if (server.hasArg("ssid") && server.hasArg("password")) {
-    inputSSID = server.arg("ssid");
-    inputPassword = server.arg("password");
-
-    server.send(200, "text/plain", "WiFi 정보 수신 완료. 연결 시도 중...");
-
-    Serial.println("🔐 받은 SSID: " + inputSSID);
-    Serial.println("🔐 받은 PW  : " + inputPassword);
-
-    connectToWiFi(inputSSID.c_str(), inputPassword.c_str());
-  } else {
-    server.send(400, "text/plain", "요청 오류");
-  }
-}
-
-// Wi-Fi 연결 실패 시 SoftAP를 재시작하여 복구.
-void connectToWiFi(const char* ssid, const char* password) {
-  WiFi.softAPdisconnect(true);  // SoftAP 종료
-  delay(1000);
-
-  WiFi.begin(ssid, password);
-
-  Serial.println("📡 WiFi 연결 시도 중...");
-  int maxAttempts = 20; // 약 10초간 시도
-  while (WiFi.status() != WL_CONNECTED && maxAttempts-- > 0) {
-    delay(500);
-    Serial.print(".");
-  }
-
-  if (WiFi.status() == WL_CONNECTED) {
-    Serial.println("\n✅ 연결 성공!");
-    Serial.print("IP 주소: ");
-    Serial.println(WiFi.localIP());
-  } else {
-    Serial.println("\n❌ 연결 실패. 설정 모드로 돌아갑니다.");
-    WiFi.disconnect(true); // 진행 중이던 연결 시도 완전 종료
-    
-    // 다시 SoftAP 모드를 시작하여 사용자가 재시도할 수 있도록 함
-    WiFi.softAP(ap_ssid);
-    IPAddress IP = WiFi.softAPIP();
-    Serial.print("🔧 SoftAP 재시작됨, IP 주소: ");
-    Serial.println(IP);
-  }
-}
-
-
-// 로컬 네트워크에서 센서 데이터 요청 시 응답하는 핸들러
-void handleSensorRequest() {
-  StaticJsonDocument<200> doc;
-
-  doc["temp"] = temp;
-  doc["hum"] = hum;
-  doc["soil"] = soil;
-  doc["light"] = light;
-
-  String json;
-  serializeJson(doc, json);
-
-  server.send(200, "application/json", json);
-}
-
-// 행복한 얼굴 그리기 함수
-void drawHappyFace() {
-  tft.fillScreen(ST77XX_YELLOW);
-  tft.fillCircle(40, 60, 5, ST77XX_BLACK);
-  tft.fillCircle(88, 60, 5, ST77XX_BLACK);
-  tft.fillRect(48, 95, 32, 8, ST77XX_BLACK);
-  tft.fillCircle(48, 95, 4, ST77XX_BLACK);
-  tft.fillCircle(80, 95, 4, ST77XX_BLACK);
-}
-
-// 슬픈 얼굴 그리기 함수
-void drawSadFace() {
-  tft.fillScreen(ST77XX_YELLOW);
-  tft.fillCircle(40, 60, 5, ST77XX_BLACK);
-  tft.fillCircle(88, 60, 5, ST77XX_BLACK);
-  tft.drawLine(48, 110, 64, 100, ST77XX_BLACK);
-  tft.drawLine(64, 100, 80, 110, ST77XX_BLACK);
-}
-
-// 모든 LED 끄는 함수 정의
-void clearStrip() {
-  for (int i = 0; i < NUM_PIXELS; i++) {
-    strip.setPixelColor(i, strip.Color(0, 0, 0));
-  }
-}
-
-// 초기 설정
 void setup() {
   Serial.begin(115200);
   dht.begin();
@@ -160,18 +57,20 @@ void setup() {
   tft.setRotation(3);
   tft.fillScreen(ST77XX_BLACK);
 
-  // SoftAP 시작
+  // SoftAP 모드로 시작하여 Wi-Fi 설정을 기다림
   WiFi.softAP(ap_ssid);
   IPAddress IP = WiFi.softAPIP();
   Serial.print("🔧 SoftAP 시작됨, IP 주소: ");
   Serial.println(IP);
+  Serial.println("스마트폰/PC에서 'ESP32_Setup' Wi-Fi에 연결 후, 웹 브라우저에서 192.168.4.1:8090으로 접속하세요.");
 
-  // 서버 엔드포인트 등록
-  server.on("/", HTTP_GET, handleRoot);            // (선택) 테스트용 웹페이지
-  server.on("/wifi", HTTP_POST, handleWiFiConfig); // 앱에서 Wi-Fi 정보 전송
-  server.on("/api/sensor", handleSensorRequest);   // 센서 데이터 요청
 
-  // LED OFF 핸들러
+  // --- 웹 서버 엔드포인트 등록 ---
+  server.on("/", HTTP_GET, handleRoot);
+  server.on("/wifi", HTTP_POST, handleWiFiConfig);
+  server.on("/api/sensor", handleSensorRequest); // 로컬 앱용 센서 API
+
+  // LED 제어 핸들러
   server.on("/api/led/off", []() {
     clearStrip();
     strip.show();
@@ -179,20 +78,14 @@ void setup() {
     Serial.println("LED OFF command received");
   });
 
-  // 반복적인 LED 핸들러를 하나로 통합
   server.on("/api/led/on", HTTP_GET, []() {
     clearStrip();
-    int level = 0;
-    if (server.hasArg("level")) {
-      level = server.arg("level").toInt(); // "level" 파라미터 값을 정수로 변환
-    }
-
+    int level = server.hasArg("level") ? server.arg("level").toInt() : 0;
     int ledsToTurnOn = 0;
     if (level == 1) ledsToTurnOn = 4;
     else if (level == 2) ledsToTurnOn = 8;
     else if (level == 3) ledsToTurnOn = 12;
-
-    // NUM_PIXELS를 초과하지 않도록 제한
+    
     ledsToTurnOn = min(ledsToTurnOn, NUM_PIXELS); 
 
     for (int i = 0; i < ledsToTurnOn; i++) {
@@ -205,27 +98,28 @@ void setup() {
     Serial.println(message);
   });
 
-  server.begin(); // 서버 시작
+  server.begin(); // 웹 서버 시작
 }
 
 void loop() {
-  server.handleClient(); // 클라이언트 요청 처리
+  server.handleClient(); // SoftAP 또는 로컬 네트워크 클라이언트 요청 처리
 
   static unsigned long lastTime = 0;
   unsigned long currentMillis = millis();
 
-  if (currentMillis - lastTime < 5000) {  // 5초 주기로 센서 읽기 및 HTTP 요청
+  // 5초마다 센서 데이터 읽고 서버로 전송
+  if (currentMillis - lastTime < 5000) {
     return;
   }
   lastTime = currentMillis;
 
-  temp  = dht.readTemperature();
-  hum   = dht.readHumidity();
+  // 센서 값 읽기
+  temp = dht.readTemperature();
+  hum  = dht.readHumidity();
 
-  // 센서 값 유효성 검사
   if (isnan(temp) || isnan(hum)) {
     Serial.println("❌ DHT 센서 읽기 실패!");
-    return; // 센서 읽기에 실패했으면 이번 주기는 데이터 전송 없이 넘어감
+    return;
   }
   
   soil  = analogRead(SOIL_PIN);
@@ -233,33 +127,31 @@ void loop() {
 
   Serial.printf("Temp: %.1f C, Hum: %.1f %%, Soil: %d, Light: %d\n", temp, hum, soil, light);
 
+  // 식물 상태에 따라 TFT 화면 변경
   bool healthy = (temp > 18 && temp < 30) && (hum > 30 && hum < 70) && (soil > 300 && soil < 3000);
   if (healthy) drawHappyFace();
-  else         drawSadFace();
+  else       drawSadFace();
 
-  // 와이파이가 인터넷에 연결된 상태인지 확인
+  // Wi-Fi가 인터넷에 연결된 경우에만 EC2 서버로 데이터 전송
   if (WiFi.status() == WL_CONNECTED) {
-    
     HTTPClient http;
     http.begin(ec2_serverUrl);
     http.addHeader("Content-Type", "application/json");
+    http.addHeader("X-API-Key", apiKey); // 보안을 위한 API 키 헤더 추가
 
-    // 보낼 데이터를 JSON으로 만들기
-    StaticJsonDocument<256> doc; // deviceId를 위해 용량 약간 증가
-    doc["deviceId"] = deviceId; // 어느 기기에서 보낸 데이터인지 식별
+    StaticJsonDocument<256> doc;
+    doc["deviceId"] = deviceId;
     doc["temperature"] = temp;
     doc["humidity"] = hum;
-    doc["soilMoisture"] = soil; // raw analog value
+    doc["soilMoisture"] = soil;
     doc["lightLevel"] = light;
 
     String jsonPayload;
     serializeJson(doc, jsonPayload);
 
-    // POST 요청으로 JSON 데이터 전송
     Serial.println("서버로 데이터 전송 시도...");
     int httpCode = http.POST(jsonPayload);
 
-    // 서버 응답 확인
     if (httpCode > 0) {
       String response = http.getString();
       Serial.printf("HTTP 응답 코드: %d\n", httpCode);
@@ -267,10 +159,104 @@ void loop() {
     } else {
       Serial.printf("HTTP 요청 실패, 오류: %s\n", http.errorToString(httpCode).c_str());
     }
-
-    // 연결 종료
     http.end();
   } else {
     Serial.println("와이파이 연결 안됨. 데이터 전송 건너뜀.");
   }
+}
+
+// --- 이하 함수 정의 ---
+
+const char* htmlPage = R"rawliteral(
+<!DOCTYPE html><html><body><h1>ESP32 WiFi 설정</h1><form action="/wifi" method="post">SSID: <input type="text" name="ssid"><br>Password: <input type="password" name="password"><br><input type="submit" value="Submit"></form></body></html>
+)rawliteral";
+
+void handleRoot() {
+  server.send(200, "text/html", htmlPage);
+}
+
+void handleWiFiConfig() {
+  if (server.hasArg("ssid") && server.hasArg("password")) {
+    inputSSID = server.arg("ssid");
+    inputPassword = server.arg("password");
+    server.send(200, "text/plain", "WiFi 정보 수신 완료. 연결 시도 중...");
+    Serial.println("🔐 받은 SSID: " + inputSSID);
+    Serial.println("🔐 받은 PW  : " + inputPassword);
+    connectToWiFi(inputSSID.c_str(), inputPassword.c_str());
+  } else {
+    server.send(400, "text/plain", "요청 오류");
+  }
+}
+
+void connectToWiFi(const char* ssid, const char* password) {
+  WiFi.softAPdisconnect(true);
+  delay(1000);
+  WiFi.begin(ssid, password);
+  Serial.println("📡 WiFi 연결 시도 중...");
+  int maxAttempts = 20;
+  while (WiFi.status() != WL_CONNECTED && maxAttempts-- > 0) {
+    delay(500);
+    Serial.print(".");
+  }
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.println("\n✅ 연결 성공!");
+    Serial.print("IP 주소 (사설): ");
+    Serial.println(WiFi.localIP());
+    printPublicIP(); // 공인 IP 조회 함수 호출
+  } else {
+    Serial.println("\n❌ 연결 실패. 설정 모드로 돌아갑니다.");
+    WiFi.disconnect(true);
+    WiFi.softAP(ap_ssid);
+    IPAddress IP = WiFi.softAPIP();
+    Serial.print("🔧 SoftAP 재시작됨, IP 주소: ");
+    Serial.println(IP);
+  }
+}
+
+void handleSensorRequest() {
+  StaticJsonDocument<200> doc;
+  doc["temp"] = temp;
+  doc["hum"] = hum;
+  doc["soil"] = soil;
+  doc["light"] = light;
+  String json;
+  serializeJson(doc, json);
+  server.send(200, "application/json", json);
+}
+
+void drawHappyFace() {
+  tft.fillScreen(ST77XX_YELLOW);
+  tft.fillCircle(40, 60, 5, ST77XX_BLACK);
+  tft.fillCircle(88, 60, 5, ST77XX_BLACK);
+  tft.fillRect(48, 95, 32, 8, ST77XX_BLACK);
+  tft.fillCircle(48, 95, 4, ST77XX_BLACK);
+  tft.fillCircle(80, 95, 4, ST77XX_BLACK);
+}
+
+void drawSadFace() {
+  tft.fillScreen(ST77XX_YELLOW);
+  tft.fillCircle(40, 60, 5, ST77XX_BLACK);
+  tft.fillCircle(88, 60, 5, ST77XX_BLACK);
+  tft.drawLine(48, 110, 64, 100, ST77XX_BLACK);
+  tft.drawLine(64, 100, 80, 110, ST77XX_BLACK);
+}
+
+void clearStrip() {
+  for (int i = 0; i < NUM_PIXELS; i++) {
+    strip.setPixelColor(i, strip.Color(0, 0, 0));
+  }
+}
+
+void printPublicIP() {
+  HTTPClient http;
+  http.begin("http://api.ipify.org"); 
+  int httpCode = http.GET();
+  if (httpCode == HTTP_CODE_OK) {
+    String publicIp = http.getString();
+    Serial.print("🌐 나의 공인 IP 주소: ");
+    Serial.println(publicIp);
+  } else {
+    Serial.printf("❌ 공인 IP 조회 실패, 오류 코드: %d\n", httpCode);
+  }
+  http.end();
 }
