@@ -208,6 +208,185 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 4,
   },
+
+  // DiaryScreenStyles.js에 추가할 스타일
+dateInfoContainer: {
+  backgroundColor: 'white',
+  borderRadius: 15,
+  padding: 15,
+  margin: 10,
+  marginTop: 0,
+  shadowColor: '#000',
+  shadowOffset: {
+    width: 0,
+    height: 2,
+  },
+  shadowOpacity: 0.1,
+  shadowRadius: 3,
+  elevation: 3,
+},
+
+dateInfoHeader: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  marginBottom: 15,
+  borderBottomWidth: 1,
+  borderBottomColor: '#f0f0f0',
+  paddingBottom: 10,
+},
+
+dateInfoTitle: {
+  fontSize: 16,
+  fontWeight: 'bold',
+  color: '#333',
+},
+
+plantInfoCard: {
+  backgroundColor: '#f9f9f9',
+  borderRadius: 10,
+  padding: 15,
+},
+
+plantCardHeader: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: 15,
+},
+
+plantCardImage: {
+  width: 60,
+  height: 60,
+  borderRadius: 30,
+  marginRight: 15,
+},
+
+plantCardImagePlaceholder: {
+  width: 60,
+  height: 60,
+  borderRadius: 30,
+  backgroundColor: '#e0e0e0',
+  justifyContent: 'center',
+  alignItems: 'center',
+  marginRight: 15,
+},
+
+plantCardInfo: {
+  flex: 1,
+},
+
+plantCardName: {
+  fontSize: 18,
+  fontWeight: 'bold',
+  color: '#333',
+  marginBottom: 5,
+},
+
+plantCardDetail: {
+  fontSize: 14,
+  color: '#666',
+},
+
+observationSection: {
+  marginBottom: 15,
+},
+
+observationTitle: {
+  fontSize: 16,
+  fontWeight: 'bold',
+  color: '#333',
+  marginBottom: 10,
+},
+
+observationText: {
+  fontSize: 14,
+  color: '#555',
+  lineHeight: 20,
+  backgroundColor: 'white',
+  padding: 10,
+  borderRadius: 8,
+  borderLeftWidth: 3,
+  borderLeftColor: '#4CAF50',
+},
+
+plantCardActions: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+},
+
+editButton: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  backgroundColor: '#e8f5e8',
+  paddingHorizontal: 15,
+  paddingVertical: 8,
+  borderRadius: 20,
+  borderWidth: 1,
+  borderColor: '#4CAF50',
+},
+
+editButtonText: {
+  marginLeft: 5,
+  color: '#4CAF50',
+  fontWeight: '500',
+},
+
+deleteButton: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  backgroundColor: '#ffe8e8',
+  paddingHorizontal: 15,
+  paddingVertical: 8,
+  borderRadius: 20,
+  borderWidth: 1,
+  borderColor: '#FF6B6B',
+},
+
+deleteButtonText: {
+  marginLeft: 5,
+  color: '#FF6B6B',
+  fontWeight: '500',
+},
+
+noDataCard: {
+  alignItems: 'center',
+  padding: 20,
+  backgroundColor: '#f9f9f9',
+  borderRadius: 10,
+},
+
+noDataText: {
+  fontSize: 16,
+  color: '#666',
+  marginTop: 10,
+  textAlign: 'center',
+},
+
+noDataSubText: {
+  fontSize: 14,
+  color: '#999',
+  marginTop: 5,
+  textAlign: 'center',
+},
+
+inputWithLabel: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  marginBottom: 15,
+},
+
+inputLabel: {
+  width: 100,
+  fontSize: 16,
+  fontWeight: 'bold',
+  color: '#333',
+},
+
+inputUnit: {
+  marginLeft: 10,
+  fontSize: 16,
+  color: '#333',
+},
 });
 
 export default styles;
