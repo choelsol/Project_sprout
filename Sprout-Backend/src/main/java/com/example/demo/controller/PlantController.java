@@ -1,16 +1,10 @@
 package com.example.demo.controller;
 
-import com.example.demo.model.Plant;
-import com.example.demo.model.PlantRequestDto;
-import com.example.demo.model.User;
+import com.example.demo.model.*;
 import com.example.demo.service.PlantService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
-//PlantController.java 상단에 추가
-import com.example.demo.model.PlantRecommendationRequestDto;
-
-
 import java.util.List;
 import java.util.Map;
 
@@ -24,14 +18,14 @@ public class PlantController {
         this.plantService = plantService;
     }
 
-    // 식물 등록 또는 수정
+    // ✅ 식물 등록 API (기존 유지)
     @PostMapping
     public Plant registerOrUpdatePlant(@RequestBody PlantRequestDto dto, Authentication authentication) {
         User user = (User) authentication.getPrincipal();
         return plantService.savePlant(dto, user);
     }
 
-    // 로그인한 사용자의 식물 목록 조회
+    // ✅ 사용자 식물 목록 조회 API (기존 유지)
     @GetMapping
     public List<Plant> getUserPlants(Authentication authentication) {
         User user = (User) authentication.getPrincipal();
@@ -68,8 +62,22 @@ public class PlantController {
             return ResponseEntity.badRequest().body("Plant not found or not authorized to delete (id: " + id + ")");
         }
     }
+
+    // ✅ 추천 식물을 저장하는 새로운 API
     @PostMapping("/recommendations")
-    public List<Plant> getRecommendedPlants(@RequestBody PlantRecommendationRequestDto dto) {
-        return plantService.recommendPlants(dto);
+    public ResponseEntity<List<RecommendedPlant>> saveRecommendedPlants(@RequestBody PlantRecommendationRequestDto dto,
+                                                                        Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        List<Plant> recommendedPlants = plantService.recommendPlants(dto);
+        List<RecommendedPlant> savedPlants = plantService.saveRecommendedPlants(recommendedPlants, user);
+
+        return ResponseEntity.ok(savedPlants);
+    }
+
+    // ✅ 저장된 추천 식물 목록을 조회하는 API
+    @GetMapping("/recommendations")
+    public List<RecommendedPlant> getSavedRecommendedPlants(Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+        return plantService.getSavedRecommendedPlants(user);
     }
 }

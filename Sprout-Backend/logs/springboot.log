@@ -1,62 +1,85 @@
-2025-09-22T12:02:17.455+09:00  INFO 81106 --- [main] com.example.demo.PlantAppApplication     : Starting PlantAppApplication using Java 17.0.12 with PID 81106 (/Users/choejinsol/Project_sprout/Sprout-Backend/build/classes/java/main started by choejinsol in /Users/choejinsol/Project_sprout/Sprout-Backend)
-2025-09-22T12:02:17.457+09:00 DEBUG 81106 --- [main] com.example.demo.PlantAppApplication     : Running with Spring Boot v3.2.5, Spring v6.1.6
-2025-09-22T12:02:17.457+09:00  INFO 81106 --- [main] com.example.demo.PlantAppApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-09-22T12:02:17.458+09:00 DEBUG 81106 --- [main] o.s.boot.SpringApplication               : Loading source class com.example.demo.PlantAppApplication
-2025-09-22T12:02:17.474+09:00 DEBUG 81106 --- [main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@13df2a8c
-2025-09-22T12:02:17.701+09:00  INFO 81106 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
-2025-09-22T12:02:17.701+09:00  INFO 81106 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-22T12:02:17.707+09:00 DEBUG 81106 --- [main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.example.demo'. Automatic @Repository and @Entity scanning is enabled.
-2025-09-22T12:02:17.758+09:00  INFO 81106 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 54 ms. Found 3 JPA repository interfaces.
-2025-09-22T12:02:17.764+09:00  INFO 81106 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
-2025-09-22T12:02:17.765+09:00  INFO 81106 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2025-09-22T12:02:17.770+09:00  INFO 81106 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.GrowthLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:02:17.770+09:00  INFO 81106 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.PlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:02:17.770+09:00  INFO 81106 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:02:17.770+09:00  INFO 81106 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Redis repository interfaces.
-2025-09-22T12:02:17.969+09:00 DEBUG 81106 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
-2025-09-22T12:02:17.969+09:00 DEBUG 81106 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
-2025-09-22T12:02:17.969+09:00 DEBUG 81106 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
-2025-09-22T12:02:17.977+09:00  INFO 81106 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
-2025-09-22T12:02:17.982+09:00  INFO 81106 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-09-22T12:02:17.982+09:00  INFO 81106 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
-2025-09-22T12:02:18.003+09:00  INFO 81106 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2025-09-22T12:02:18.003+09:00 DEBUG 81106 --- [main] w.s.c.ServletWebServerApplicationContext : Published root WebApplicationContext as ServletContext attribute with name [org.springframework.web.context.WebApplicationContext.ROOT]
-2025-09-22T12:02:18.003+09:00  INFO 81106 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 529 ms
-2025-09-22T12:02:18.046+09:00  INFO 81106 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-22T12:02:18.062+09:00  INFO 81106 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
-2025-09-22T12:02:18.072+09:00  INFO 81106 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2025-09-22T12:02:18.150+09:00  INFO 81106 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-22T12:02:18.159+09:00  INFO 81106 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2025-09-22T12:02:18.223+09:00  INFO 81106 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@70884875
-2025-09-22T12:02:18.223+09:00  INFO 81106 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2025-09-22T12:02:18.256+09:00  WARN 81106 --- [main] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-22T12:02:18.256+09:00  WARN 81106 --- [main] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
-2025-09-22T12:02:18.534+09:00  INFO 81106 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-22T12:02:18.594+09:00  INFO 81106 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-22T12:02:18.679+09:00  INFO 81106 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
-2025-09-22T12:02:18.796+09:00 DEBUG 81106 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: springSecurityFilterChain urls=[/*] order=-100, characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105, jwtAuthenticationFilter urls=[/*] order=2147483647
-2025-09-22T12:02:18.796+09:00 DEBUG 81106 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: dispatcherServlet urls=[/]
-2025-09-22T12:02:18.805+09:00 DEBUG 81106 --- [main] o.s.b.w.s.f.OrderedRequestContextFilter  : Filter 'requestContextFilter' configured for use
-2025-09-22T12:02:18.806+09:00 DEBUG 81106 --- [main] c.e.d.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
-2025-09-22T12:02:18.806+09:00 DEBUG 81106 --- [main] s.b.w.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
-2025-09-22T12:02:18.806+09:00 DEBUG 81106 --- [main] .DelegatingFilterProxyRegistrationBean$1 : Filter 'springSecurityFilterChain' configured for use
-2025-09-22T12:02:18.806+09:00 DEBUG 81106 --- [main] o.s.b.w.s.f.OrderedFormContentFilter     : Filter 'formContentFilter' configured for use
-2025-09-22T12:02:18.850+09:00  WARN 81106 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-09-22T12:02:18.861+09:00  WARN 81106 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+2025-09-24T00:06:42.298+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h16m58s30ms).
+2025-09-24T00:15:06.347+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=8m24s49ms).
+2025-09-24T01:40:07.643+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=58s548ms).
+2025-09-24T01:55:29.982+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m52s328ms).
+2025-09-24T02:23:28.580+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m28s416ms).
+2025-09-24T03:40:38.239+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=16m38s904ms).
+2025-09-24T03:45:21.243+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m43s4ms).
+2025-09-24T03:50:33.382+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m42s133ms).
+2025-09-24T05:08:18.973+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=17m44s839ms).
+2025-09-24T05:24:41.568+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=15m52s583ms).
+2025-09-24T06:57:19.666+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=32m7s68ms).
+2025-09-24T07:36:40.432+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=39m20s766ms).
+2025-09-24T08:15:45.240+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=39m4s808ms).
+2025-09-24T08:54:37.915+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=38m52s674ms).
+2025-09-24T08:58:02.874+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=3m24s960ms).
+2025-09-24T08:59:10.834+09:00  WARN 91828 --- [HikariPool-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1m7s960ms).
+2025-09-24T09:52:07.469+09:00 DEBUG 91828 --- [SpringApplicationShutdownHook] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed from ACCEPTING_TRAFFIC to REFUSING_TRAFFIC
+2025-09-24T09:52:07.470+09:00 DEBUG 91828 --- [SpringApplicationShutdownHook] ConfigServletWebServerApplicationContext : Closing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@5d12a356, started on Tue Sep 23 20:09:18 KST 2025
+2025-09-24T09:52:07.504+09:00  INFO 91828 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-24T09:52:07.506+09:00  INFO 91828 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-09-24T09:52:07.508+09:00  INFO 91828 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-09-24T15:19:56.752+09:00  INFO 97432 --- [main] com.example.demo.PlantAppApplication     : Starting PlantAppApplication using Java 17.0.12 with PID 97432 (/Users/choejinsol/Project_sprout/Sprout-Backend/build/classes/java/main started by choejinsol in /Users/choejinsol/Project_sprout/Sprout-Backend)
+2025-09-24T15:19:56.753+09:00 DEBUG 97432 --- [main] com.example.demo.PlantAppApplication     : Running with Spring Boot v3.2.5, Spring v6.1.6
+2025-09-24T15:19:56.754+09:00  INFO 97432 --- [main] com.example.demo.PlantAppApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-09-24T15:19:56.754+09:00 DEBUG 97432 --- [main] o.s.boot.SpringApplication               : Loading source class com.example.demo.PlantAppApplication
+2025-09-24T15:19:56.772+09:00 DEBUG 97432 --- [main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@5d12a356
+2025-09-24T15:19:57.129+09:00  INFO 97432 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-24T15:19:57.130+09:00  INFO 97432 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-24T15:19:57.145+09:00 DEBUG 97432 --- [main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.example.demo'. Automatic @Repository and @Entity scanning is enabled.
+2025-09-24T15:19:57.239+09:00  INFO 97432 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 102 ms. Found 4 JPA repository interfaces.
+2025-09-24T15:19:57.248+09:00  INFO 97432 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-24T15:19:57.249+09:00  INFO 97432 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-24T15:19:57.256+09:00  INFO 97432 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.GrowthLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T15:19:57.256+09:00  INFO 97432 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.PlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T15:19:57.256+09:00  INFO 97432 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.RecommendedPlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T15:19:57.257+09:00  INFO 97432 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T15:19:57.257+09:00  INFO 97432 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Redis repository interfaces.
+2025-09-24T15:19:57.495+09:00 DEBUG 97432 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
+2025-09-24T15:19:57.496+09:00 DEBUG 97432 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
+2025-09-24T15:19:57.496+09:00 DEBUG 97432 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
+2025-09-24T15:19:57.504+09:00  INFO 97432 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2025-09-24T15:19:57.510+09:00  INFO 97432 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-24T15:19:57.510+09:00  INFO 97432 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2025-09-24T15:19:57.532+09:00  INFO 97432 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-24T15:19:57.532+09:00 DEBUG 97432 --- [main] w.s.c.ServletWebServerApplicationContext : Published root WebApplicationContext as ServletContext attribute with name [org.springframework.web.context.WebApplicationContext.ROOT]
+2025-09-24T15:19:57.532+09:00  INFO 97432 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 760 ms
+2025-09-24T15:19:57.588+09:00  INFO 97432 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-24T15:19:57.619+09:00  INFO 97432 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-09-24T15:19:57.633+09:00  INFO 97432 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-24T15:19:57.728+09:00  INFO 97432 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-24T15:19:57.740+09:00  INFO 97432 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-24T15:19:57.811+09:00  INFO 97432 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1a4930cf
+2025-09-24T15:19:57.812+09:00  INFO 97432 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-24T15:19:57.852+09:00  WARN 97432 --- [main] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-24T15:19:57.853+09:00  WARN 97432 --- [main] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2025-09-24T15:19:58.210+09:00  INFO 97432 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-24T15:19:58.284+09:00  INFO 97432 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-24T15:19:58.361+09:00  INFO 97432 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-24T15:19:58.500+09:00 DEBUG 97432 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: springSecurityFilterChain urls=[/*] order=-100, characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105, jwtAuthenticationFilter urls=[/*] order=2147483647
+2025-09-24T15:19:58.500+09:00 DEBUG 97432 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: dispatcherServlet urls=[/]
+2025-09-24T15:19:58.510+09:00 DEBUG 97432 --- [main] o.s.b.w.s.f.OrderedRequestContextFilter  : Filter 'requestContextFilter' configured for use
+2025-09-24T15:19:58.511+09:00 DEBUG 97432 --- [main] c.e.d.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
+2025-09-24T15:19:58.511+09:00 DEBUG 97432 --- [main] s.b.w.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
+2025-09-24T15:19:58.511+09:00 DEBUG 97432 --- [main] .DelegatingFilterProxyRegistrationBean$1 : Filter 'springSecurityFilterChain' configured for use
+2025-09-24T15:19:58.511+09:00 DEBUG 97432 --- [main] o.s.b.w.s.f.OrderedFormContentFilter     : Filter 'formContentFilter' configured for use
+2025-09-24T15:19:58.566+09:00  WARN 97432 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-24T15:19:58.579+09:00  WARN 97432 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: 833d7d6b-ea8c-424f-b671-ad12ae751192
+Using generated security password: bc347e91-6c0e-496a-8bd4-dc72ed893e8e
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-09-22T12:02:18.910+09:00 DEBUG 81106 --- [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 19 mappings in 'requestMappingHandlerMapping'
-2025-09-22T12:02:18.938+09:00 DEBUG 81106 --- [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
-2025-09-22T12:02:18.949+09:00  INFO 81106 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@27311c99, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@76ac3ad0, org.springframework.security.web.context.SecurityContextHolderFilter@35d31e1c, org.springframework.security.web.header.HeaderWriterFilter@2acbbee4, org.springframework.web.filter.CorsFilter@1e6be9f0, org.springframework.security.web.authentication.logout.LogoutFilter@1c12f0f4, com.example.demo.security.JwtAuthenticationFilter@50ac63b2, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@644eed73, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@253a8bdb, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@4ff5711b, org.springframework.security.web.session.SessionManagementFilter@500d4de8, org.springframework.security.web.access.ExceptionTranslationFilter@4194a77f, org.springframework.security.web.access.intercept.AuthorizationFilter@26fee641]
-2025-09-22T12:02:18.970+09:00 DEBUG 81106 --- [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
-2025-09-22T12:02:18.983+09:00 DEBUG 81106 --- [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
-2025-09-22T12:02:18.992+09:00  WARN 81106 --- [main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
-2025-09-22T12:02:19.040+09:00 ERROR 81106 --- [main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
-2025-09-22T12:02:19.177+09:00  INFO 81106 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path ''
-2025-09-22T12:02:19.183+09:00 DEBUG 81106 --- [main] .s.b.a.l.ConditionEvaluationReportLogger : 
+2025-09-24T15:19:58.632+09:00 DEBUG 97432 --- [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 20 mappings in 'requestMappingHandlerMapping'
+2025-09-24T15:19:58.663+09:00 DEBUG 97432 --- [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-09-24T15:19:58.673+09:00  INFO 97432 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5915ab69, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@1d63f6be, org.springframework.security.web.context.SecurityContextHolderFilter@bc85538, org.springframework.security.web.header.HeaderWriterFilter@3a72b2c9, org.springframework.web.filter.CorsFilter@23a0c7f3, org.springframework.security.web.authentication.logout.LogoutFilter@57421e4e, com.example.demo.security.JwtAuthenticationFilter@4be6531a, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@21a09c5a, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@18d76c14, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@21b96db, org.springframework.security.web.session.SessionManagementFilter@106e816c, org.springframework.security.web.access.ExceptionTranslationFilter@1985f8e3, org.springframework.security.web.access.intercept.AuthorizationFilter@7356ec91]
+2025-09-24T15:19:58.696+09:00 DEBUG 97432 --- [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-09-24T15:19:58.709+09:00 DEBUG 97432 --- [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-09-24T15:19:58.724+09:00  WARN 97432 --- [main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-09-24T15:19:58.737+09:00 DEBUG 97432 --- [main] inMXBeanRegistrar$SpringApplicationAdmin : Application Admin MBean registered with name 'org.springframework.boot:type=Admin,name=SpringApplication'
+2025-09-24T15:19:58.788+09:00 ERROR 97432 --- [main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+2025-09-24T15:19:58.968+09:00  INFO 97432 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path ''
+2025-09-24T15:19:58.974+09:00 DEBUG 97432 --- [main] .s.b.a.l.ConditionEvaluationReportLogger : 
 
 
 ============================
@@ -264,6 +287,19 @@ Positive matches:
    JdbcTemplateConfiguration matched:
       - @ConditionalOnMissingBean (types: org.springframework.jdbc.core.JdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
+   JmxAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
+      - @ConditionalOnProperty (spring.jmx.enabled=true) matched (OnPropertyCondition)
+
+   JmxAutoConfiguration#mbeanExporter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jmx.export.MBeanExporter; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   JmxAutoConfiguration#mbeanServer matched:
+      - @ConditionalOnMissingBean (types: javax.management.MBeanServer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JmxAutoConfiguration#objectNamingStrategy matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jmx.export.naming.ObjectNamingStrategy; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
    JpaBaseConfiguration#entityManagerFactory matched:
       - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
@@ -429,6 +465,12 @@ Positive matches:
 
    SimpleCacheConfiguration matched:
       - Cache org.springframework.boot.autoconfigure.cache.SimpleCacheConfiguration automatic cache type (CacheCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration matched:
+      - @ConditionalOnProperty (spring.application.admin.enabled=true) matched (OnPropertyCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration#springApplicationAdminRegistrar matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
    SpringBootWebSecurityConfiguration matched:
       - found 'session' scope (OnWebApplicationCondition)
@@ -893,12 +935,6 @@ Negative matches:
       Did not match:
          - @ConditionalOnClass did not find required class 'jakarta.jms.Message' (OnClassCondition)
 
-   JmxAutoConfiguration:
-      Did not match:
-         - @ConditionalOnProperty (spring.jmx.enabled=true) did not find property 'enabled' (OnPropertyCondition)
-      Matched:
-         - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
-
    JndiConnectionFactoryAutoConfiguration:
       Did not match:
          - @ConditionalOnClass did not find required class 'org.springframework.jms.core.JmsTemplate' (OnClassCondition)
@@ -1168,10 +1204,6 @@ Negative matches:
       Did not match:
          - @ConditionalOnClass did not find required class 'org.springframework.session.Session' (OnClassCondition)
 
-   SpringApplicationAdminJmxAutoConfiguration:
-      Did not match:
-         - @ConditionalOnProperty (spring.application.admin.enabled=true) did not find property 'enabled' (OnPropertyCondition)
-
    SpringBootWebSecurityConfiguration.SecurityFilterChainConfiguration:
       Did not match:
          - AllNestedConditions 1 matched 1 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) found beans of type 'org.springframework.security.web.SecurityFilterChain' securityFilterChain; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
@@ -1316,264 +1348,94 @@ Unconditional classes:
 
 
 
-2025-09-22T12:02:19.186+09:00  INFO 81106 --- [main] com.example.demo.PlantAppApplication     : Started PlantAppApplication in 1.884 seconds (process running for 2.006)
-2025-09-22T12:02:19.186+09:00 DEBUG 81106 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
-2025-09-22T12:02:19.186+09:00 DEBUG 81106 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
-2025-09-22T12:03:05.544+09:00  INFO 81106 --- [http-nio-9090-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-09-22T12:03:05.545+09:00  INFO 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-09-22T12:03:05.545+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
-2025-09-22T12:03:05.545+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
-2025-09-22T12:03:05.545+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
-2025-09-22T12:03:05.546+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@36c45b54
-2025-09-22T12:03:05.546+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@29422e61
-2025-09-22T12:03:05.546+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
-2025-09-22T12:03:05.546+09:00  INFO 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2025-09-22T12:03:05.551+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /auth/login
-2025-09-22T12:03:05.554+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-09-22T12:03:05.554+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /auth/login
-2025-09-22T12:03:05.555+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/auth/login", parameters={}
-2025-09-22T12:03:05.555+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.UserController#login(Map)
-2025-09-22T12:03:05.573+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [{email=jinsol@naver.com, password=jinsol1234}]
-2025-09-22T12:03:05.611+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:03:05.726+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:03:05.727+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{message=Login successful!, username=jinsol, token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqaW5zb2xAbmF2ZXIu (truncated)...]
-2025-09-22T12:03:05.730+09:00 DEBUG 81106 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:07:03.269+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Securing POST /recommendations
-2025-09-22T12:07:03.312+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:07:03.314+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Secured POST /recommendations
-2025-09-22T12:07:03.314+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : POST "/recommendations", parameters={}
-2025-09-22T12:07:03.315+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.w.s.handler.SimpleUrlHandlerMapping  : Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/], classpath [resources/], classpath [static/], classpath [public/], ServletContext [/]]
-2025-09-22T12:07:03.316+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.w.s.r.ResourceHttpRequestHandler     : Resource not found
-2025-09-22T12:07:03.317+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource recommendations.]
-2025-09-22T12:07:03.317+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 404 NOT_FOUND
-2025-09-22T12:07:03.320+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Securing POST /error
-2025-09-22T12:07:03.320+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Secured POST /error
-2025-09-22T12:07:03.320+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/error", parameters={}
-2025-09-22T12:07:03.320+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
-2025-09-22T12:07:03.322+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:07:03.322+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Mon Sep 22 12:07:03 KST 2025, status=404, error=Not Found, path=/recommendations}]
-2025-09-22T12:07:03.325+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 404
-2025-09-22T12:07:03.325+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-09-22T12:07:48.624+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:07:48.631+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:07:48.634+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:07:48.634+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:07:48.634+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:07:48.652+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@32401ef7]
-2025-09-22T12:07:48.659+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=01&grwhstleChkVal=01&waterCycleSel=01
-2025-09-22T12:07:48.662+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:07:49.289+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:07:49.291+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:07:49.330+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:07:49.330+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:07:49.332+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:09:00.563+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:09:00.571+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:09:00.573+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:09:00.573+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:09:00.574+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:09:00.575+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@7bd9b1ec]
-2025-09-22T12:09:00.576+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=055001&grwhstleChkVal=01&waterCycleSel=01
-2025-09-22T12:09:00.576+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:09:00.734+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:09:00.735+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:09:00.739+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:09:00.740+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:09:00.742+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:10:00.067+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:10:00.072+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:10:00.075+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:10:00.075+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:10:00.076+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:10:00.078+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@25e55bd8]
-2025-09-22T12:10:00.079+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=055001&grwhstleChkVal=01&waterCycleSel=01
-2025-09-22T12:10:00.079+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:10:01.541+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:10:01.543+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:10:01.549+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:10:01.550+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:10:01.553+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:12:52.110+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:12:52.118+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:12:52.121+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:12:52.121+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:12:52.121+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:12:52.122+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@5f70fa2e]
-2025-09-22T12:12:52.123+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=01&grwhstleChkVal=05&waterCycleSel=04
-2025-09-22T12:12:52.123+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:12:52.306+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:12:52.307+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:12:52.313+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:12:52.313+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:12:52.315+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:13:32.518+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:13:32.525+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:13:32.528+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:13:32.529+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:13:32.529+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:13:32.531+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@63e89e25]
-2025-09-22T12:13:32.531+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=01&grwhstleChkVal=03&waterCycleSel=04
-2025-09-22T12:13:32.532+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:13:32.694+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:13:32.696+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:13:32.701+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:13:32.702+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:13:32.704+09:00 DEBUG 81106 --- [http-nio-9090-exec-5] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:13:36.206+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:13:36.214+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:13:36.217+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:13:36.217+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:13:36.217+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:13:36.218+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@2a7f3347]
-2025-09-22T12:13:36.219+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=02&grwhstleChkVal=03&waterCycleSel=04
-2025-09-22T12:13:36.219+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:13:36.355+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:13:36.355+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:13:36.359+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:13:36.359+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:13:36.361+09:00 DEBUG 81106 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:13:42.597+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:13:42.604+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:13:42.606+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:13:42.606+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:13:42.606+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:13:42.607+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@4f674ccf]
-2025-09-22T12:13:42.608+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=02&grwhstleChkVal=02&waterCycleSel=04
-2025-09-22T12:13:42.608+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:13:42.794+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:13:42.794+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:13:42.799+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:13:42.799+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:13:42.800+09:00 DEBUG 81106 --- [http-nio-9090-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:13:46.342+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:13:46.349+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:13:46.351+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:13:46.352+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:13:46.352+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:13:46.353+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@66f97cb5]
-2025-09-22T12:13:46.353+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=02&grwhstleChkVal=02&waterCycleSel=02
-2025-09-22T12:13:46.354+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:13:46.488+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:13:46.489+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:13:46.492+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:13:46.492+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:13:46.493+09:00 DEBUG 81106 --- [http-nio-9090-exec-7] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:13:49.593+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:13:49.599+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:13:49.602+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:13:49.602+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:13:49.602+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:13:49.604+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@3434af4a]
-2025-09-22T12:13:49.604+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=03&grwhstleChkVal=02&waterCycleSel=02
-2025-09-22T12:13:49.605+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:13:49.734+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:13:49.734+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:13:49.738+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:13:49.738+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:13:49.740+09:00 DEBUG 81106 --- [http-nio-9090-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:13:54.251+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:13:54.257+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:13:54.259+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:13:54.260+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:13:54.260+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:13:54.261+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@6f774619]
-2025-09-22T12:13:54.262+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=03&grwhstleChkVal=01&waterCycleSel=02
-2025-09-22T12:13:54.263+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:13:54.394+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:13:54.394+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:13:54.398+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:13:54.398+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:13:54.399+09:00 DEBUG 81106 --- [http-nio-9090-exec-9] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:14:36.539+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:14:36.547+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:14:36.549+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:14:36.549+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:14:36.549+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:14:36.550+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@3f2bc948]
-2025-09-22T12:14:36.551+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=01&grwhstleChkVal=01&waterCycleSel=02
-2025-09-22T12:14:36.551+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:14:37.245+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:14:37.246+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:14:37.249+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:14:37.250+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] m.m.a.RequestResponseBodyMethodProcessor : Writing [[]]
-2025-09-22T12:14:37.252+09:00 DEBUG 81106 --- [http-nio-9090-exec-10] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:17:15.844+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:17:15.854+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:17:15.856+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:17:15.857+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:17:15.857+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:17:15.858+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@d29cb4d]
-2025-09-22T12:17:15.859+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=055001&grwhstleChkVal=054001&waterCycleSel=053002
-2025-09-22T12:17:15.859+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:17:16.049+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:17:16.049+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:17:16.063+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:17:16.063+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Writing [[com.example.demo.model.Plant@122d2d8c, com.example.demo.model.Plant@5ffecb47, com.example.demo.mode (truncated)...]
-2025-09-22T12:17:16.073+09:00 DEBUG 81106 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:23:54.163+09:00 DEBUG 81106 --- [SpringApplicationShutdownHook] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed from ACCEPTING_TRAFFIC to REFUSING_TRAFFIC
-2025-09-22T12:23:54.164+09:00 DEBUG 81106 --- [SpringApplicationShutdownHook] ConfigServletWebServerApplicationContext : Closing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@13df2a8c, started on Mon Sep 22 12:02:17 KST 2025
-2025-09-22T12:23:54.195+09:00  INFO 81106 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-22T12:23:54.197+09:00  INFO 81106 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2025-09-22T12:23:54.200+09:00  INFO 81106 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2025-09-22T12:29:30.842+09:00  INFO 81766 --- [main] com.example.demo.PlantAppApplication     : Starting PlantAppApplication using Java 17.0.12 with PID 81766 (/Users/choejinsol/Project_sprout/Sprout-Backend/build/classes/java/main started by choejinsol in /Users/choejinsol/Project_sprout/Sprout-Backend)
-2025-09-22T12:29:30.843+09:00 DEBUG 81766 --- [main] com.example.demo.PlantAppApplication     : Running with Spring Boot v3.2.5, Spring v6.1.6
-2025-09-22T12:29:30.843+09:00  INFO 81766 --- [main] com.example.demo.PlantAppApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-09-22T12:29:30.844+09:00 DEBUG 81766 --- [main] o.s.boot.SpringApplication               : Loading source class com.example.demo.PlantAppApplication
-2025-09-22T12:29:30.859+09:00 DEBUG 81766 --- [main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@13df2a8c
-2025-09-22T12:29:31.130+09:00  INFO 81766 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
-2025-09-22T12:29:31.131+09:00  INFO 81766 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-22T12:29:31.138+09:00 DEBUG 81766 --- [main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.example.demo'. Automatic @Repository and @Entity scanning is enabled.
-2025-09-22T12:29:31.195+09:00  INFO 81766 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 60 ms. Found 3 JPA repository interfaces.
-2025-09-22T12:29:31.203+09:00  INFO 81766 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
-2025-09-22T12:29:31.203+09:00  INFO 81766 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2025-09-22T12:29:31.211+09:00  INFO 81766 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.GrowthLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:29:31.211+09:00  INFO 81766 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.PlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:29:31.211+09:00  INFO 81766 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:29:31.211+09:00  INFO 81766 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Redis repository interfaces.
-2025-09-22T12:29:31.425+09:00 DEBUG 81766 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
-2025-09-22T12:29:31.425+09:00 DEBUG 81766 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
-2025-09-22T12:29:31.425+09:00 DEBUG 81766 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
-2025-09-22T12:29:31.434+09:00  INFO 81766 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
-2025-09-22T12:29:31.439+09:00  INFO 81766 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-09-22T12:29:31.439+09:00  INFO 81766 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
-2025-09-22T12:29:31.463+09:00  INFO 81766 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2025-09-22T12:29:31.463+09:00 DEBUG 81766 --- [main] w.s.c.ServletWebServerApplicationContext : Published root WebApplicationContext as ServletContext attribute with name [org.springframework.web.context.WebApplicationContext.ROOT]
-2025-09-22T12:29:31.463+09:00  INFO 81766 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 604 ms
-2025-09-22T12:29:31.513+09:00  INFO 81766 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-22T12:29:31.537+09:00  INFO 81766 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
-2025-09-22T12:29:31.550+09:00  INFO 81766 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2025-09-22T12:29:31.644+09:00  INFO 81766 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-22T12:29:31.654+09:00  INFO 81766 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2025-09-22T12:29:31.715+09:00  INFO 81766 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@1d7f2f0a
-2025-09-22T12:29:31.716+09:00  INFO 81766 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2025-09-22T12:29:31.737+09:00  WARN 81766 --- [main] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-22T12:29:31.737+09:00  WARN 81766 --- [main] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
-2025-09-22T12:29:32.046+09:00  INFO 81766 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-22T12:29:32.102+09:00  INFO 81766 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-22T12:29:32.171+09:00  INFO 81766 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
-2025-09-22T12:29:32.311+09:00 DEBUG 81766 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: springSecurityFilterChain urls=[/*] order=-100, characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105, jwtAuthenticationFilter urls=[/*] order=2147483647
-2025-09-22T12:29:32.311+09:00 DEBUG 81766 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: dispatcherServlet urls=[/]
-2025-09-22T12:29:32.322+09:00 DEBUG 81766 --- [main] o.s.b.w.s.f.OrderedRequestContextFilter  : Filter 'requestContextFilter' configured for use
-2025-09-22T12:29:32.323+09:00 DEBUG 81766 --- [main] c.e.d.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
-2025-09-22T12:29:32.323+09:00 DEBUG 81766 --- [main] s.b.w.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
-2025-09-22T12:29:32.323+09:00 DEBUG 81766 --- [main] .DelegatingFilterProxyRegistrationBean$1 : Filter 'springSecurityFilterChain' configured for use
-2025-09-22T12:29:32.323+09:00 DEBUG 81766 --- [main] o.s.b.w.s.f.OrderedFormContentFilter     : Filter 'formContentFilter' configured for use
-2025-09-22T12:29:32.369+09:00  WARN 81766 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-09-22T12:29:32.381+09:00  WARN 81766 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+2025-09-24T15:19:58.976+09:00  INFO 97432 --- [main] com.example.demo.PlantAppApplication     : Started PlantAppApplication in 2.39 seconds (process running for 2.715)
+2025-09-24T15:19:58.976+09:00 DEBUG 97432 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
+2025-09-24T15:19:58.977+09:00 DEBUG 97432 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
+2025-09-24T15:20:04.252+09:00  INFO 97432 --- [http-nio-9090-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-24T15:20:04.252+09:00  INFO 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-09-24T15:20:04.252+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
+2025-09-24T15:20:04.252+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
+2025-09-24T15:20:04.252+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
+2025-09-24T15:20:04.253+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@42000298
+2025-09-24T15:20:04.253+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@5078e308
+2025-09-24T15:20:04.253+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-09-24T15:20:04.253+09:00  INFO 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-09-24T15:20:04.263+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /auth/login
+2025-09-24T15:20:04.266+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-09-24T15:20:04.267+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /auth/login
+2025-09-24T15:20:04.269+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/auth/login", parameters={}
+2025-09-24T15:20:04.270+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.UserController#login(Map)
+2025-09-24T15:20:04.293+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [{email=jin@naver.com, password=jin1234}]
+2025-09-24T15:20:04.332+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
+2025-09-24T15:20:04.445+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
+2025-09-24T15:20:04.445+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{message=Login successful!, username=jin, token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqaW5AbmF2ZXIuY29tIiw (truncated)...]
+2025-09-24T15:20:04.448+09:00 DEBUG 97432 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2025-09-24T15:20:22.736+09:00 DEBUG 97432 --- [SpringApplicationShutdownHook] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed from ACCEPTING_TRAFFIC to REFUSING_TRAFFIC
+2025-09-24T15:20:22.736+09:00 DEBUG 97432 --- [SpringApplicationShutdownHook] ConfigServletWebServerApplicationContext : Closing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@5d12a356, started on Wed Sep 24 15:19:56 KST 2025
+2025-09-24T15:20:22.754+09:00  INFO 97432 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2025-09-24T15:20:22.755+09:00  INFO 97432 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2025-09-24T15:20:22.757+09:00  INFO 97432 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-09-24T16:40:37.406+09:00  INFO 97631 --- [main] com.example.demo.PlantAppApplication     : Starting PlantAppApplication using Java 17.0.12 with PID 97631 (/Users/choejinsol/Project_sprout/Sprout-Backend/build/classes/java/main started by choejinsol in /Users/choejinsol/Project_sprout/Sprout-Backend)
+2025-09-24T16:40:37.407+09:00 DEBUG 97631 --- [main] com.example.demo.PlantAppApplication     : Running with Spring Boot v3.2.5, Spring v6.1.6
+2025-09-24T16:40:37.407+09:00  INFO 97631 --- [main] com.example.demo.PlantAppApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-09-24T16:40:37.407+09:00 DEBUG 97631 --- [main] o.s.boot.SpringApplication               : Loading source class com.example.demo.PlantAppApplication
+2025-09-24T16:40:37.425+09:00 DEBUG 97631 --- [main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@5d12a356
+2025-09-24T16:40:37.808+09:00  INFO 97631 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-24T16:40:37.809+09:00  INFO 97631 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-24T16:40:37.817+09:00 DEBUG 97631 --- [main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.example.demo'. Automatic @Repository and @Entity scanning is enabled.
+2025-09-24T16:40:37.876+09:00  INFO 97631 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 63 ms. Found 4 JPA repository interfaces.
+2025-09-24T16:40:37.885+09:00  INFO 97631 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-24T16:40:37.886+09:00  INFO 97631 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-24T16:40:37.892+09:00  INFO 97631 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.GrowthLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T16:40:37.892+09:00  INFO 97631 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.PlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T16:40:37.892+09:00  INFO 97631 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.RecommendedPlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T16:40:37.892+09:00  INFO 97631 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T16:40:37.892+09:00  INFO 97631 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Redis repository interfaces.
+2025-09-24T16:40:38.122+09:00 DEBUG 97631 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
+2025-09-24T16:40:38.122+09:00 DEBUG 97631 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
+2025-09-24T16:40:38.122+09:00 DEBUG 97631 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
+2025-09-24T16:40:38.131+09:00  INFO 97631 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2025-09-24T16:40:38.136+09:00  INFO 97631 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-24T16:40:38.136+09:00  INFO 97631 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2025-09-24T16:40:38.163+09:00  INFO 97631 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-24T16:40:38.163+09:00 DEBUG 97631 --- [main] w.s.c.ServletWebServerApplicationContext : Published root WebApplicationContext as ServletContext attribute with name [org.springframework.web.context.WebApplicationContext.ROOT]
+2025-09-24T16:40:38.163+09:00  INFO 97631 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 739 ms
+2025-09-24T16:40:38.216+09:00  INFO 97631 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-24T16:40:38.250+09:00  INFO 97631 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-09-24T16:40:38.263+09:00  INFO 97631 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-24T16:40:38.363+09:00  INFO 97631 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-24T16:40:38.375+09:00  INFO 97631 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-24T16:40:38.439+09:00  INFO 97631 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@2ffa91dc
+2025-09-24T16:40:38.440+09:00  INFO 97631 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-24T16:40:38.462+09:00  WARN 97631 --- [main] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-24T16:40:38.462+09:00  WARN 97631 --- [main] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2025-09-24T16:40:38.840+09:00  INFO 97631 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-24T16:40:38.895+09:00  INFO 97631 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-24T16:40:38.995+09:00  INFO 97631 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-24T16:40:39.175+09:00 DEBUG 97631 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: springSecurityFilterChain urls=[/*] order=-100, characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105, jwtAuthenticationFilter urls=[/*] order=2147483647
+2025-09-24T16:40:39.176+09:00 DEBUG 97631 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: dispatcherServlet urls=[/]
+2025-09-24T16:40:39.186+09:00 DEBUG 97631 --- [main] o.s.b.w.s.f.OrderedRequestContextFilter  : Filter 'requestContextFilter' configured for use
+2025-09-24T16:40:39.187+09:00 DEBUG 97631 --- [main] c.e.d.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
+2025-09-24T16:40:39.187+09:00 DEBUG 97631 --- [main] s.b.w.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
+2025-09-24T16:40:39.187+09:00 DEBUG 97631 --- [main] .DelegatingFilterProxyRegistrationBean$1 : Filter 'springSecurityFilterChain' configured for use
+2025-09-24T16:40:39.187+09:00 DEBUG 97631 --- [main] o.s.b.w.s.f.OrderedFormContentFilter     : Filter 'formContentFilter' configured for use
+2025-09-24T16:40:39.244+09:00  WARN 97631 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-24T16:40:39.257+09:00  WARN 97631 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: 049ed2f0-b395-48a5-bddf-01eda1b53ac8
+Using generated security password: afdf694a-aed7-459c-ab9b-ce4641ba075f
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-09-22T12:29:32.434+09:00 DEBUG 81766 --- [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 19 mappings in 'requestMappingHandlerMapping'
-2025-09-22T12:29:32.464+09:00 DEBUG 81766 --- [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
-2025-09-22T12:29:32.475+09:00  INFO 81766 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@3dc70aa0, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@39153b05, org.springframework.security.web.context.SecurityContextHolderFilter@2acbbee4, org.springframework.security.web.header.HeaderWriterFilter@2afe263, org.springframework.web.filter.CorsFilter@26fee641, org.springframework.security.web.authentication.logout.LogoutFilter@63f609a4, com.example.demo.security.JwtAuthenticationFilter@3d5b2c1e, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@500d4de8, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@43851574, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@32fb4a87, org.springframework.security.web.session.SessionManagementFilter@5988e36e, org.springframework.security.web.access.ExceptionTranslationFilter@1314ccc1, org.springframework.security.web.access.intercept.AuthorizationFilter@81198ed]
-2025-09-22T12:29:32.497+09:00 DEBUG 81766 --- [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
-2025-09-22T12:29:32.509+09:00 DEBUG 81766 --- [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
-2025-09-22T12:29:32.522+09:00  WARN 81766 --- [main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
-2025-09-22T12:29:32.568+09:00 ERROR 81766 --- [main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
-2025-09-22T12:29:32.719+09:00  INFO 81766 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path ''
-2025-09-22T12:29:32.726+09:00 DEBUG 81766 --- [main] .s.b.a.l.ConditionEvaluationReportLogger : 
+2025-09-24T16:40:39.315+09:00 DEBUG 97631 --- [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 20 mappings in 'requestMappingHandlerMapping'
+2025-09-24T16:40:39.346+09:00 DEBUG 97631 --- [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-09-24T16:40:39.358+09:00  INFO 97631 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@70ba01be, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@2b3fd4d2, org.springframework.security.web.context.SecurityContextHolderFilter@5beda06e, org.springframework.security.web.header.HeaderWriterFilter@18d76c14, org.springframework.web.filter.CorsFilter@3020f22, org.springframework.security.web.authentication.logout.LogoutFilter@5ea24702, com.example.demo.security.JwtAuthenticationFilter@3577e37c, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@46977829, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@24eb71f6, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@6a40e660, org.springframework.security.web.session.SessionManagementFilter@7011eee0, org.springframework.security.web.access.ExceptionTranslationFilter@6fc9c0cc, org.springframework.security.web.access.intercept.AuthorizationFilter@7475f57e]
+2025-09-24T16:40:39.380+09:00 DEBUG 97631 --- [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-09-24T16:40:39.400+09:00 DEBUG 97631 --- [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-09-24T16:40:39.415+09:00  WARN 97631 --- [main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-09-24T16:40:39.428+09:00 DEBUG 97631 --- [main] inMXBeanRegistrar$SpringApplicationAdmin : Application Admin MBean registered with name 'org.springframework.boot:type=Admin,name=SpringApplication'
+2025-09-24T16:40:39.475+09:00 ERROR 97631 --- [main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+2025-09-24T16:40:39.645+09:00  INFO 97631 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path ''
+2025-09-24T16:40:39.651+09:00 DEBUG 97631 --- [main] .s.b.a.l.ConditionEvaluationReportLogger : 
 
 
 ============================
@@ -1781,6 +1643,19 @@ Positive matches:
    JdbcTemplateConfiguration matched:
       - @ConditionalOnMissingBean (types: org.springframework.jdbc.core.JdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
+   JmxAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
+      - @ConditionalOnProperty (spring.jmx.enabled=true) matched (OnPropertyCondition)
+
+   JmxAutoConfiguration#mbeanExporter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jmx.export.MBeanExporter; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   JmxAutoConfiguration#mbeanServer matched:
+      - @ConditionalOnMissingBean (types: javax.management.MBeanServer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JmxAutoConfiguration#objectNamingStrategy matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jmx.export.naming.ObjectNamingStrategy; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
    JpaBaseConfiguration#entityManagerFactory matched:
       - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
@@ -1946,6 +1821,12 @@ Positive matches:
 
    SimpleCacheConfiguration matched:
       - Cache org.springframework.boot.autoconfigure.cache.SimpleCacheConfiguration automatic cache type (CacheCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration matched:
+      - @ConditionalOnProperty (spring.application.admin.enabled=true) matched (OnPropertyCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration#springApplicationAdminRegistrar matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
    SpringBootWebSecurityConfiguration matched:
       - found 'session' scope (OnWebApplicationCondition)
@@ -2410,12 +2291,6 @@ Negative matches:
       Did not match:
          - @ConditionalOnClass did not find required class 'jakarta.jms.Message' (OnClassCondition)
 
-   JmxAutoConfiguration:
-      Did not match:
-         - @ConditionalOnProperty (spring.jmx.enabled=true) did not find property 'enabled' (OnPropertyCondition)
-      Matched:
-         - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
-
    JndiConnectionFactoryAutoConfiguration:
       Did not match:
          - @ConditionalOnClass did not find required class 'org.springframework.jms.core.JmsTemplate' (OnClassCondition)
@@ -2685,10 +2560,6 @@ Negative matches:
       Did not match:
          - @ConditionalOnClass did not find required class 'org.springframework.session.Session' (OnClassCondition)
 
-   SpringApplicationAdminJmxAutoConfiguration:
-      Did not match:
-         - @ConditionalOnProperty (spring.application.admin.enabled=true) did not find property 'enabled' (OnPropertyCondition)
-
    SpringBootWebSecurityConfiguration.SecurityFilterChainConfiguration:
       Did not match:
          - AllNestedConditions 1 matched 1 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) found beans of type 'org.springframework.security.web.SecurityFilterChain' securityFilterChain; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
@@ -2833,116 +2704,132 @@ Unconditional classes:
 
 
 
-2025-09-22T12:29:32.728+09:00  INFO 81766 --- [main] com.example.demo.PlantAppApplication     : Started PlantAppApplication in 2.048 seconds (process running for 2.192)
-2025-09-22T12:29:32.728+09:00 DEBUG 81766 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
-2025-09-22T12:29:32.729+09:00 DEBUG 81766 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
-2025-09-22T12:29:38.916+09:00  INFO 81766 --- [http-nio-9090-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-09-22T12:29:38.916+09:00  INFO 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-09-22T12:29:38.916+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
-2025-09-22T12:29:38.916+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
-2025-09-22T12:29:38.917+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
-2025-09-22T12:29:38.917+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@2be49c8c
-2025-09-22T12:29:38.918+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@446dc997
-2025-09-22T12:29:38.918+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
-2025-09-22T12:29:38.918+09:00  INFO 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
-2025-09-22T12:29:38.928+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:29:38.954+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-09-22T12:29:38.955+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
-2025-09-22T12:29:38.958+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /error
-2025-09-22T12:29:38.958+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /error
-2025-09-22T12:29:38.959+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/error", parameters={}
-2025-09-22T12:29:38.960+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
-2025-09-22T12:29:38.971+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:29:38.971+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Mon Sep 22 12:29:38 KST 2025, status=403, error=Forbidden, path=/plants/recommendations}]
-2025-09-22T12:29:38.982+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 403
-2025-09-22T12:29:38.982+09:00 DEBUG 81766 --- [http-nio-9090-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-09-22T12:29:45.892+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Securing POST /auth/login
-2025-09-22T12:29:45.893+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-09-22T12:29:45.894+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Secured POST /auth/login
-2025-09-22T12:29:45.894+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/auth/login", parameters={}
-2025-09-22T12:29:45.895+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.UserController#login(Map)
-2025-09-22T12:29:45.907+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [{email=jinsol@naver.com, password=jinsol1234}]
-2025-09-22T12:29:45.968+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:29:46.067+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:29:46.067+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{message=Login successful!, username=jinsol, token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqaW5zb2xAbmF2ZXIu (truncated)...]
-2025-09-22T12:29:46.068+09:00 DEBUG 81766 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:29:59.057+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:29:59.096+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:29:59.098+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:29:59.098+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:29:59.098+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:29:59.112+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@3465e190]
-2025-09-22T12:29:59.122+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=055001&grwhstleChkVal=054001&waterCycleSel=053002
-2025-09-22T12:29:59.126+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:29:59.401+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:29:59.404+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:29:59.447+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:29:59.447+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Writing [[com.example.demo.model.Plant@360dcc8c, com.example.demo.model.Plant@6c85aef8, com.example.demo.mode (truncated)...]
-2025-09-22T12:29:59.454+09:00 DEBUG 81766 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:30:10.088+09:00 DEBUG 81766 --- [SpringApplicationShutdownHook] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed from ACCEPTING_TRAFFIC to REFUSING_TRAFFIC
-2025-09-22T12:30:10.089+09:00 DEBUG 81766 --- [SpringApplicationShutdownHook] ConfigServletWebServerApplicationContext : Closing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@13df2a8c, started on Mon Sep 22 12:29:30 KST 2025
-2025-09-22T12:30:10.130+09:00  INFO 81766 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-22T12:30:10.132+09:00  INFO 81766 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2025-09-22T12:30:10.135+09:00  INFO 81766 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
-2025-09-22T12:37:03.417+09:00  INFO 82241 --- [main] com.example.demo.PlantAppApplication     : Starting PlantAppApplication using Java 17.0.12 with PID 82241 (/Users/choejinsol/Project_sprout/Sprout-Backend/build/classes/java/main started by choejinsol in /Users/choejinsol/Project_sprout/Sprout-Backend)
-2025-09-22T12:37:03.418+09:00 DEBUG 82241 --- [main] com.example.demo.PlantAppApplication     : Running with Spring Boot v3.2.5, Spring v6.1.6
-2025-09-22T12:37:03.418+09:00  INFO 82241 --- [main] com.example.demo.PlantAppApplication     : No active profile set, falling back to 1 default profile: "default"
-2025-09-22T12:37:03.418+09:00 DEBUG 82241 --- [main] o.s.boot.SpringApplication               : Loading source class com.example.demo.PlantAppApplication
-2025-09-22T12:37:03.434+09:00 DEBUG 82241 --- [main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@13df2a8c
-2025-09-22T12:37:03.712+09:00  INFO 82241 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
-2025-09-22T12:37:03.712+09:00  INFO 82241 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2025-09-22T12:37:03.718+09:00 DEBUG 82241 --- [main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.example.demo'. Automatic @Repository and @Entity scanning is enabled.
-2025-09-22T12:37:03.776+09:00  INFO 82241 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 61 ms. Found 3 JPA repository interfaces.
-2025-09-22T12:37:03.785+09:00  INFO 82241 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
-2025-09-22T12:37:03.785+09:00  INFO 82241 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
-2025-09-22T12:37:03.792+09:00  INFO 82241 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.GrowthLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:37:03.792+09:00  INFO 82241 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.PlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:37:03.792+09:00  INFO 82241 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
-2025-09-22T12:37:03.793+09:00  INFO 82241 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Redis repository interfaces.
-2025-09-22T12:37:04.010+09:00 DEBUG 82241 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
-2025-09-22T12:37:04.010+09:00 DEBUG 82241 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
-2025-09-22T12:37:04.011+09:00 DEBUG 82241 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
-2025-09-22T12:37:04.021+09:00  INFO 82241 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
-2025-09-22T12:37:04.026+09:00  INFO 82241 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2025-09-22T12:37:04.027+09:00  INFO 82241 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
-2025-09-22T12:37:04.050+09:00  INFO 82241 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2025-09-22T12:37:04.050+09:00 DEBUG 82241 --- [main] w.s.c.ServletWebServerApplicationContext : Published root WebApplicationContext as ServletContext attribute with name [org.springframework.web.context.WebApplicationContext.ROOT]
-2025-09-22T12:37:04.050+09:00  INFO 82241 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 617 ms
-2025-09-22T12:37:04.106+09:00  INFO 82241 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
-2025-09-22T12:37:04.130+09:00  INFO 82241 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
-2025-09-22T12:37:04.143+09:00  INFO 82241 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
-2025-09-22T12:37:04.237+09:00  INFO 82241 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2025-09-22T12:37:04.248+09:00  INFO 82241 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2025-09-22T12:37:04.307+09:00  INFO 82241 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@31f7eb8
-2025-09-22T12:37:04.308+09:00  INFO 82241 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2025-09-22T12:37:04.329+09:00  WARN 82241 --- [main] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2025-09-22T12:37:04.329+09:00  WARN 82241 --- [main] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
-2025-09-22T12:37:04.638+09:00  INFO 82241 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2025-09-22T12:37:04.687+09:00  INFO 82241 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2025-09-22T12:37:04.759+09:00  INFO 82241 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
-2025-09-22T12:37:04.900+09:00 DEBUG 82241 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: springSecurityFilterChain urls=[/*] order=-100, characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105, jwtAuthenticationFilter urls=[/*] order=2147483647
-2025-09-22T12:37:04.900+09:00 DEBUG 82241 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: dispatcherServlet urls=[/]
-2025-09-22T12:37:04.910+09:00 DEBUG 82241 --- [main] o.s.b.w.s.f.OrderedRequestContextFilter  : Filter 'requestContextFilter' configured for use
-2025-09-22T12:37:04.911+09:00 DEBUG 82241 --- [main] c.e.d.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
-2025-09-22T12:37:04.912+09:00 DEBUG 82241 --- [main] s.b.w.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
-2025-09-22T12:37:04.912+09:00 DEBUG 82241 --- [main] .DelegatingFilterProxyRegistrationBean$1 : Filter 'springSecurityFilterChain' configured for use
-2025-09-22T12:37:04.912+09:00 DEBUG 82241 --- [main] o.s.b.w.s.f.OrderedFormContentFilter     : Filter 'formContentFilter' configured for use
-2025-09-22T12:37:04.961+09:00  WARN 82241 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2025-09-22T12:37:04.973+09:00  WARN 82241 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+2025-09-24T16:40:39.652+09:00  INFO 97631 --- [main] com.example.demo.PlantAppApplication     : Started PlantAppApplication in 2.409 seconds (process running for 2.692)
+2025-09-24T16:40:39.652+09:00 DEBUG 97631 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
+2025-09-24T16:40:39.653+09:00 DEBUG 97631 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
+2025-09-24T16:40:43.143+09:00  INFO 97631 --- [http-nio-9090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-24T16:40:43.144+09:00  INFO 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-09-24T16:40:43.144+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
+2025-09-24T16:40:43.144+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
+2025-09-24T16:40:43.144+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
+2025-09-24T16:40:43.145+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@1b61a646
+2025-09-24T16:40:43.145+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@6cf47d05
+2025-09-24T16:40:43.145+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-09-24T16:40:43.145+09:00  INFO 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2025-09-24T16:40:43.152+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.security.web.FilterChainProxy        : Securing POST /auth/login
+2025-09-24T16:40:43.154+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-09-24T16:40:43.155+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.security.web.FilterChainProxy        : Secured POST /auth/login
+2025-09-24T16:40:43.157+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/auth/login", parameters={}
+2025-09-24T16:40:43.157+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.UserController#login(Map)
+2025-09-24T16:40:43.177+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [{email=jin@naver.com, password=jin1234}]
+2025-09-24T16:40:43.210+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
+2025-09-24T16:40:43.326+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
+2025-09-24T16:40:43.326+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{message=Login successful!, username=jin, token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqaW5AbmF2ZXIuY29tIiw (truncated)...]
+2025-09-24T16:40:43.330+09:00 DEBUG 97631 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2025-09-24T16:42:57.013+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Securing POST /plants
+2025-09-24T16:42:57.034+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-09-24T16:42:57.035+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.s.w.a.Http403ForbiddenEntryPoint     : Pre-authenticated entry point called. Rejecting access
+2025-09-24T16:42:57.038+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Securing POST /error
+2025-09-24T16:42:57.038+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.security.web.FilterChainProxy        : Secured POST /error
+2025-09-24T16:42:57.038+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/error", parameters={}
+2025-09-24T16:42:57.039+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2025-09-24T16:42:57.041+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
+2025-09-24T16:42:57.041+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Wed Sep 24 16:42:57 KST 2025, status=403, error=Forbidden, path=/plants}]
+2025-09-24T16:42:57.044+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 403
+2025-09-24T16:42:57.044+09:00 DEBUG 97631 --- [http-nio-9090-exec-4] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-09-24T16:43:15.161+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] o.s.security.web.FilterChainProxy        : Securing POST /auth/login
+2025-09-24T16:43:15.162+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-09-24T16:43:15.163+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] o.s.security.web.FilterChainProxy        : Secured POST /auth/login
+2025-09-24T16:43:15.163+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] o.s.web.servlet.DispatcherServlet        : POST "/auth/login", parameters={}
+2025-09-24T16:43:15.163+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.UserController#login(Map)
+2025-09-24T16:43:15.164+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [{email=jin@naver.com, password=jin1234}]
+2025-09-24T16:43:15.166+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
+2025-09-24T16:43:15.278+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
+2025-09-24T16:43:15.278+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{message=Login successful!, username=jin, token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqaW5AbmF2ZXIuY29tIiw (truncated)...]
+2025-09-24T16:43:15.279+09:00 DEBUG 97631 --- [http-nio-9090-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2025-09-24T16:43:26.160+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] o.s.security.web.FilterChainProxy        : Securing POST /plants
+2025-09-24T16:43:26.186+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
+2025-09-24T16:43:26.188+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] o.s.security.web.FilterChainProxy        : Secured POST /plants
+2025-09-24T16:43:26.188+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] o.s.web.servlet.DispatcherServlet        : POST "/plants", parameters={}
+2025-09-24T16:43:26.188+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#registerOrUpdatePlant(PlantRequestDto, Authentication)
+2025-09-24T16:43:26.199+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRequestDto@154c6]
+2025-09-24T16:43:26.202+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] org.hibernate.SQL                        : select p1_0.id,p1_0.image_url,p1_0.light_exposure_code,p1_0.name,p1_0.user_id,p1_0.water_cycle_code,p1_0.water_cycle_days from plants p1_0 where p1_0.user_id=? and p1_0.name=?
+2025-09-24T16:43:26.216+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] org.hibernate.SQL                        : insert into plants (image_url,light_exposure_code,name,user_id,water_cycle_code,water_cycle_days) values (?,?,?,?,?,?)
+2025-09-24T16:43:26.239+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
+2025-09-24T16:43:26.239+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Writing [com.example.demo.model.Plant@661045f4]
+2025-09-24T16:43:26.239+09:00 DEBUG 97631 --- [http-nio-9090-exec-7] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2025-09-24T16:43:35.529+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] o.s.security.web.FilterChainProxy        : Securing POST /plants
+2025-09-24T16:43:35.535+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
+2025-09-24T16:43:35.537+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] o.s.security.web.FilterChainProxy        : Secured POST /plants
+2025-09-24T16:43:35.537+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] o.s.web.servlet.DispatcherServlet        : POST "/plants", parameters={}
+2025-09-24T16:43:35.537+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#registerOrUpdatePlant(PlantRequestDto, Authentication)
+2025-09-24T16:43:35.538+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRequestDto@38c97447]
+2025-09-24T16:43:35.540+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] org.hibernate.SQL                        : select p1_0.id,p1_0.image_url,p1_0.light_exposure_code,p1_0.name,p1_0.user_id,p1_0.water_cycle_code,p1_0.water_cycle_days from plants p1_0 where p1_0.user_id=? and p1_0.name=?
+2025-09-24T16:43:35.542+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] org.hibernate.SQL                        : insert into plants (image_url,light_exposure_code,name,user_id,water_cycle_code,water_cycle_days) values (?,?,?,?,?,?)
+2025-09-24T16:43:35.545+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
+2025-09-24T16:43:35.545+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] m.m.a.RequestResponseBodyMethodProcessor : Writing [com.example.demo.model.Plant@50df2d3e]
+2025-09-24T16:43:35.546+09:00 DEBUG 97631 --- [http-nio-9090-exec-8] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2025-09-24T17:25:57.284+09:00  INFO 97975 --- [main] com.example.demo.PlantAppApplication     : Starting PlantAppApplication using Java 17.0.12 with PID 97975 (/Users/choejinsol/Project_sprout/Sprout-Backend/build/classes/java/main started by choejinsol in /Users/choejinsol/Project_sprout/Sprout-Backend)
+2025-09-24T17:25:57.284+09:00 DEBUG 97975 --- [main] com.example.demo.PlantAppApplication     : Running with Spring Boot v3.2.5, Spring v6.1.6
+2025-09-24T17:25:57.284+09:00  INFO 97975 --- [main] com.example.demo.PlantAppApplication     : No active profile set, falling back to 1 default profile: "default"
+2025-09-24T17:25:57.285+09:00 DEBUG 97975 --- [main] o.s.boot.SpringApplication               : Loading source class com.example.demo.PlantAppApplication
+2025-09-24T17:25:57.299+09:00 DEBUG 97975 --- [main] ConfigServletWebServerApplicationContext : Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@134d26af
+2025-09-24T17:25:57.583+09:00  INFO 97975 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-24T17:25:57.584+09:00  INFO 97975 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-24T17:25:57.590+09:00 DEBUG 97975 --- [main] o.s.b.a.AutoConfigurationPackages        : @EnableAutoConfiguration was declared on a class in the package 'com.example.demo'. Automatic @Repository and @Entity scanning is enabled.
+2025-09-24T17:25:57.649+09:00  INFO 97975 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 61 ms. Found 4 JPA repository interfaces.
+2025-09-24T17:25:57.656+09:00  INFO 97975 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2025-09-24T17:25:57.657+09:00  INFO 97975 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2025-09-24T17:25:57.662+09:00  INFO 97975 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.GrowthLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T17:25:57.663+09:00  INFO 97975 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.PlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T17:25:57.663+09:00  INFO 97975 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.RecommendedPlantRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T17:25:57.663+09:00  INFO 97975 --- [main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.example.demo.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2025-09-24T17:25:57.663+09:00  INFO 97975 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 0 Redis repository interfaces.
+2025-09-24T17:25:57.877+09:00 DEBUG 97975 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
+2025-09-24T17:25:57.877+09:00 DEBUG 97975 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : Code archive: /Users/choejinsol/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.2.5/eec72431f6f56a50c9919129665ba3359ca02104/spring-boot-3.2.5.jar
+2025-09-24T17:25:57.877+09:00 DEBUG 97975 --- [main] .s.b.w.e.t.TomcatServletWebServerFactory : None of the document roots [src/main/webapp, public, static] point to a directory and will be ignored.
+2025-09-24T17:25:57.887+09:00  INFO 97975 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 9090 (http)
+2025-09-24T17:25:57.892+09:00  INFO 97975 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-09-24T17:25:57.892+09:00  INFO 97975 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2025-09-24T17:25:57.916+09:00  INFO 97975 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-09-24T17:25:57.916+09:00 DEBUG 97975 --- [main] w.s.c.ServletWebServerApplicationContext : Published root WebApplicationContext as ServletContext attribute with name [org.springframework.web.context.WebApplicationContext.ROOT]
+2025-09-24T17:25:57.916+09:00  INFO 97975 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 617 ms
+2025-09-24T17:25:57.965+09:00  INFO 97975 --- [main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-24T17:25:57.991+09:00  INFO 97975 --- [main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.4.1.Final
+2025-09-24T17:25:58.002+09:00  INFO 97975 --- [main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2025-09-24T17:25:58.084+09:00  INFO 97975 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2025-09-24T17:25:58.095+09:00  INFO 97975 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-09-24T17:25:58.159+09:00  INFO 97975 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@7856f41a
+2025-09-24T17:25:58.159+09:00  INFO 97975 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-09-24T17:25:58.180+09:00  WARN 97975 --- [main] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2025-09-24T17:25:58.180+09:00  WARN 97975 --- [main] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2025-09-24T17:25:58.516+09:00  INFO 97975 --- [main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2025-09-24T17:25:58.573+09:00  INFO 97975 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-09-24T17:25:58.653+09:00  INFO 97975 --- [main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2025-09-24T17:25:58.787+09:00 DEBUG 97975 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping filters: springSecurityFilterChain urls=[/*] order=-100, characterEncodingFilter urls=[/*] order=-2147483648, formContentFilter urls=[/*] order=-9900, requestContextFilter urls=[/*] order=-105, jwtAuthenticationFilter urls=[/*] order=2147483647
+2025-09-24T17:25:58.787+09:00 DEBUG 97975 --- [main] o.s.b.w.s.ServletContextInitializerBeans : Mapping servlets: dispatcherServlet urls=[/]
+2025-09-24T17:25:58.797+09:00 DEBUG 97975 --- [main] o.s.b.w.s.f.OrderedRequestContextFilter  : Filter 'requestContextFilter' configured for use
+2025-09-24T17:25:58.797+09:00 DEBUG 97975 --- [main] c.e.d.security.JwtAuthenticationFilter   : Filter 'jwtAuthenticationFilter' configured for use
+2025-09-24T17:25:58.798+09:00 DEBUG 97975 --- [main] s.b.w.s.f.OrderedCharacterEncodingFilter : Filter 'characterEncodingFilter' configured for use
+2025-09-24T17:25:58.798+09:00 DEBUG 97975 --- [main] .DelegatingFilterProxyRegistrationBean$1 : Filter 'springSecurityFilterChain' configured for use
+2025-09-24T17:25:58.798+09:00 DEBUG 97975 --- [main] o.s.b.w.s.f.OrderedFormContentFilter     : Filter 'formContentFilter' configured for use
+2025-09-24T17:25:58.847+09:00  WARN 97975 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-09-24T17:25:58.858+09:00  WARN 97975 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
 
-Using generated security password: f92b6788-4eb7-48ef-82e9-778b93baa174
+Using generated security password: b39564d8-48d5-494c-9560-8367644746d6
 
 This generated password is for development use only. Your security configuration must be updated before running your application in production.
 
-2025-09-22T12:37:05.027+09:00 DEBUG 82241 --- [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 19 mappings in 'requestMappingHandlerMapping'
-2025-09-22T12:37:05.057+09:00 DEBUG 82241 --- [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
-2025-09-22T12:37:05.068+09:00  INFO 82241 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@77e2a5d3, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@3687f6b6, org.springframework.security.web.context.SecurityContextHolderFilter@5c519da4, org.springframework.security.web.header.HeaderWriterFilter@35d31e1c, org.springframework.web.filter.CorsFilter@521e34d4, org.springframework.security.web.authentication.logout.LogoutFilter@42e14655, com.example.demo.security.JwtAuthenticationFilter@74b13aa, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@3ef2f84c, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@14f8fdae, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@49c74506, org.springframework.security.web.session.SessionManagementFilter@644eed73, org.springframework.security.web.access.ExceptionTranslationFilter@43851574, org.springframework.security.web.access.intercept.AuthorizationFilter@1e6be9f0]
-2025-09-22T12:37:05.099+09:00 DEBUG 82241 --- [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
-2025-09-22T12:37:05.116+09:00 DEBUG 82241 --- [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
-2025-09-22T12:37:05.130+09:00  WARN 82241 --- [main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
-2025-09-22T12:37:05.178+09:00 ERROR 82241 --- [main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
-2025-09-22T12:37:05.337+09:00  INFO 82241 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path ''
-2025-09-22T12:37:05.343+09:00 DEBUG 82241 --- [main] .s.b.a.l.ConditionEvaluationReportLogger : 
+2025-09-24T17:25:58.910+09:00 DEBUG 97975 --- [main] s.w.s.m.m.a.RequestMappingHandlerMapping : 20 mappings in 'requestMappingHandlerMapping'
+2025-09-24T17:25:58.941+09:00 DEBUG 97975 --- [main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-09-24T17:25:58.956+09:00  INFO 97975 --- [main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5a75bad4, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@77227b1f, org.springframework.security.web.context.SecurityContextHolderFilter@19203ff3, org.springframework.security.web.header.HeaderWriterFilter@3ca43e5d, org.springframework.web.filter.CorsFilter@73136174, org.springframework.security.web.authentication.logout.LogoutFilter@1d0fae45, com.example.demo.security.JwtAuthenticationFilter@caee26e, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@75dc995f, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@51c660c8, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@34e4a136, org.springframework.security.web.session.SessionManagementFilter@33d75081, org.springframework.security.web.access.ExceptionTranslationFilter@5acc6ca1, org.springframework.security.web.access.intercept.AuthorizationFilter@55bf08a5]
+2025-09-24T17:25:58.982+09:00 DEBUG 97975 --- [main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-09-24T17:25:58.994+09:00 DEBUG 97975 --- [main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-09-24T17:25:59.008+09:00  WARN 97975 --- [main] ion$DefaultTemplateResolverConfiguration : Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-09-24T17:25:59.019+09:00 DEBUG 97975 --- [main] inMXBeanRegistrar$SpringApplicationAdmin : Application Admin MBean registered with name 'org.springframework.boot:type=Admin,name=SpringApplication'
+2025-09-24T17:25:59.061+09:00 ERROR 97975 --- [main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+2025-09-24T17:25:59.221+09:00  INFO 97975 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 9090 (http) with context path ''
+2025-09-24T17:25:59.228+09:00 DEBUG 97975 --- [main] .s.b.a.l.ConditionEvaluationReportLogger : 
 
 
 ============================
@@ -3150,6 +3037,19 @@ Positive matches:
    JdbcTemplateConfiguration matched:
       - @ConditionalOnMissingBean (types: org.springframework.jdbc.core.JdbcOperations; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
+   JmxAutoConfiguration matched:
+      - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
+      - @ConditionalOnProperty (spring.jmx.enabled=true) matched (OnPropertyCondition)
+
+   JmxAutoConfiguration#mbeanExporter matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jmx.export.MBeanExporter; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
+   JmxAutoConfiguration#mbeanServer matched:
+      - @ConditionalOnMissingBean (types: javax.management.MBeanServer; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   JmxAutoConfiguration#objectNamingStrategy matched:
+      - @ConditionalOnMissingBean (types: org.springframework.jmx.export.naming.ObjectNamingStrategy; SearchStrategy: current) did not find any beans (OnBeanCondition)
+
    JpaBaseConfiguration#entityManagerFactory matched:
       - @ConditionalOnMissingBean (types: org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean,jakarta.persistence.EntityManagerFactory; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
@@ -3315,6 +3215,12 @@ Positive matches:
 
    SimpleCacheConfiguration matched:
       - Cache org.springframework.boot.autoconfigure.cache.SimpleCacheConfiguration automatic cache type (CacheCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration matched:
+      - @ConditionalOnProperty (spring.application.admin.enabled=true) matched (OnPropertyCondition)
+
+   SpringApplicationAdminJmxAutoConfiguration#springApplicationAdminRegistrar matched:
+      - @ConditionalOnMissingBean (types: org.springframework.boot.admin.SpringApplicationAdminMXBeanRegistrar; SearchStrategy: all) did not find any beans (OnBeanCondition)
 
    SpringBootWebSecurityConfiguration matched:
       - found 'session' scope (OnWebApplicationCondition)
@@ -3779,12 +3685,6 @@ Negative matches:
       Did not match:
          - @ConditionalOnClass did not find required class 'jakarta.jms.Message' (OnClassCondition)
 
-   JmxAutoConfiguration:
-      Did not match:
-         - @ConditionalOnProperty (spring.jmx.enabled=true) did not find property 'enabled' (OnPropertyCondition)
-      Matched:
-         - @ConditionalOnClass found required class 'org.springframework.jmx.export.MBeanExporter' (OnClassCondition)
-
    JndiConnectionFactoryAutoConfiguration:
       Did not match:
          - @ConditionalOnClass did not find required class 'org.springframework.jms.core.JmsTemplate' (OnClassCondition)
@@ -4054,10 +3954,6 @@ Negative matches:
       Did not match:
          - @ConditionalOnClass did not find required class 'org.springframework.session.Session' (OnClassCondition)
 
-   SpringApplicationAdminJmxAutoConfiguration:
-      Did not match:
-         - @ConditionalOnProperty (spring.application.admin.enabled=true) did not find property 'enabled' (OnPropertyCondition)
-
    SpringBootWebSecurityConfiguration.SecurityFilterChainConfiguration:
       Did not match:
          - AllNestedConditions 1 matched 1 did not; NestedCondition on DefaultWebSecurityCondition.Beans @ConditionalOnMissingBean (types: org.springframework.security.web.SecurityFilterChain; SearchStrategy: all) found beans of type 'org.springframework.security.web.SecurityFilterChain' securityFilterChain; NestedCondition on DefaultWebSecurityCondition.Classes @ConditionalOnClass found required classes 'org.springframework.security.web.SecurityFilterChain', 'org.springframework.security.config.annotation.web.builders.HttpSecurity' (DefaultWebSecurityCondition)
@@ -4202,43 +4098,34 @@ Unconditional classes:
 
 
 
-2025-09-22T12:37:05.346+09:00  INFO 82241 --- [main] com.example.demo.PlantAppApplication     : Started PlantAppApplication in 2.087 seconds (process running for 2.227)
-2025-09-22T12:37:05.346+09:00 DEBUG 82241 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
-2025-09-22T12:37:05.347+09:00 DEBUG 82241 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
-2025-09-22T12:37:09.210+09:00  INFO 82241 --- [http-nio-9090-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2025-09-22T12:37:09.211+09:00  INFO 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2025-09-22T12:37:09.211+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
-2025-09-22T12:37:09.211+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
-2025-09-22T12:37:09.211+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
-2025-09-22T12:37:09.212+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@377a1763
-2025-09-22T12:37:09.212+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@22a89db
-2025-09-22T12:37:09.212+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
-2025-09-22T12:37:09.212+09:00  INFO 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
-2025-09-22T12:37:09.220+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /auth/login
-2025-09-22T12:37:09.224+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
-2025-09-22T12:37:09.224+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /auth/login
-2025-09-22T12:37:09.225+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/auth/login", parameters={}
-2025-09-22T12:37:09.226+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.UserController#login(Map)
-2025-09-22T12:37:09.250+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [{email=jinsol@naver.com, password=jinsol1234}]
-2025-09-22T12:37:09.284+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:37:09.397+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:37:09.397+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{message=Login successful!, username=jinsol, token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqaW5zb2xAbmF2ZXIu (truncated)...]
-2025-09-22T12:37:09.401+09:00 DEBUG 82241 --- [http-nio-9090-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:37:21.992+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Securing POST /plants/recommendations
-2025-09-22T12:37:22.046+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
-2025-09-22T12:37:22.048+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Secured POST /plants/recommendations
-2025-09-22T12:37:22.048+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : POST "/plants/recommendations", parameters={}
-2025-09-22T12:37:22.048+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getRecommendedPlants(PlantRecommendationRequestDto)
-2025-09-22T12:37:22.060+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.example.demo.model.PlantRecommendationRequestDto@a0e3cbb]
-2025-09-22T12:37:22.069+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : HTTP GET http://api.nongsaro.go.kr/service/garden/gardenList?apiKey=20250228AE7XDRGIMGFOSM9SITT2OQ&lightChkVal=055001&grwhstleChkVal=054001&waterCycleSel=053002
-2025-09-22T12:37:22.072+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Accept=[text/plain, application/xml, text/xml, application/json, application/*+xml, application/*+json, */*]
-2025-09-22T12:37:22.276+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Response 200 OK
-2025-09-22T12:37:22.279+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] o.s.web.client.RestTemplate              : Reading to [java.lang.String] as "text/xml;charset=UTF-8"
-2025-09-22T12:37:22.323+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
-2025-09-22T12:37:22.323+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Writing [[com.example.demo.model.Plant@9b13af0, com.example.demo.model.Plant@69b7e9bb, com.example.demo.model (truncated)...]
-2025-09-22T12:37:22.331+09:00 DEBUG 82241 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
-2025-09-22T12:40:21.438+09:00 DEBUG 82241 --- [SpringApplicationShutdownHook] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed from ACCEPTING_TRAFFIC to REFUSING_TRAFFIC
-2025-09-22T12:40:21.440+09:00 DEBUG 82241 --- [SpringApplicationShutdownHook] ConfigServletWebServerApplicationContext : Closing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@13df2a8c, started on Mon Sep 22 12:37:03 KST 2025
-2025-09-22T12:40:21.478+09:00  INFO 82241 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
-2025-09-22T12:40:21.479+09:00  INFO 82241 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
-2025-09-22T12:40:21.483+09:00  INFO 82241 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2025-09-24T17:25:59.230+09:00  INFO 97975 --- [main] com.example.demo.PlantAppApplication     : Started PlantAppApplication in 2.123 seconds (process running for 2.399)
+2025-09-24T17:25:59.230+09:00 DEBUG 97975 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state LivenessState changed to CORRECT
+2025-09-24T17:25:59.232+09:00 DEBUG 97975 --- [main] o.s.b.a.ApplicationAvailabilityBean      : Application availability state ReadinessState changed to ACCEPTING_TRAFFIC
+2025-09-24T17:26:08.115+09:00  INFO 97975 --- [http-nio-9090-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-09-24T17:26:08.115+09:00  INFO 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-09-24T17:26:08.115+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
+2025-09-24T17:26:08.115+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
+2025-09-24T17:26:08.115+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
+2025-09-24T17:26:08.117+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@4ae836cf
+2025-09-24T17:26:08.117+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@6f2f4b9e
+2025-09-24T17:26:08.117+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-09-24T17:26:08.117+09:00  INFO 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2025-09-24T17:26:08.124+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.security.web.FilterChainProxy        : Securing POST /auth/login
+2025-09-24T17:26:08.128+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.s.w.a.AnonymousAuthenticationFilter  : Set SecurityContextHolder to anonymous SecurityContext
+2025-09-24T17:26:08.129+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.security.web.FilterChainProxy        : Secured POST /auth/login
+2025-09-24T17:26:08.131+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/auth/login", parameters={}
+2025-09-24T17:26:08.131+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.UserController#login(Map)
+2025-09-24T17:26:08.153+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [{email=jin@naver.com, password=jin1234}]
+2025-09-24T17:26:08.191+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
+2025-09-24T17:26:08.302+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
+2025-09-24T17:26:08.302+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{message=Login successful!, username=jin, token=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqaW5AbmF2ZXIuY29tIiw (truncated)...]
+2025-09-24T17:26:08.305+09:00 DEBUG 97975 --- [http-nio-9090-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
+2025-09-24T17:26:39.036+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Securing GET /plants/recommendations
+2025-09-24T17:26:39.080+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] org.hibernate.SQL                        : select u1_0.id,u1_0.email,u1_0.password,u1_0.username from users u1_0 where u1_0.email=?
+2025-09-24T17:26:39.082+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] o.s.security.web.FilterChainProxy        : Secured GET /plants/recommendations
+2025-09-24T17:26:39.082+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : GET "/plants/recommendations", parameters={}
+2025-09-24T17:26:39.082+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.example.demo.controller.PlantController#getSavedRecommendedPlants(Authentication)
+2025-09-24T17:26:39.085+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] org.hibernate.SQL                        : select rp1_0.id,rp1_0.image_url,rp1_0.name,rp1_0.user_id from recommended_plants rp1_0 left join users u1_0 on u1_0.id=rp1_0.user_id where u1_0.id=?
+2025-09-24T17:26:39.091+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/xml;charset=UTF-8, text/xml;charset=UTF-8, application/*+xml;charset=UTF-8]
+2025-09-24T17:26:39.091+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] m.m.a.RequestResponseBodyMethodProcessor : Writing [[com.example.demo.model.RecommendedPlant@59ea2054, com.example.demo.model.RecommendedPlant@38f27e0b, (truncated)...]
+2025-09-24T17:26:39.097+09:00 DEBUG 97975 --- [http-nio-9090-exec-3] o.s.web.servlet.DispatcherServlet        : Completed 200 OK
