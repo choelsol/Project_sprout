@@ -10,7 +10,7 @@
 
 // --- 기본 설정 ---
 const char* ap_ssid = "ESP32_Setup"; // SoftAP 모드일 때의 Wi-Fi 이름
-const char* ec2_serverUrl = "http://3.219.84.242:9090"; // EC2 서버 주소
+const char* ec2_serverUrl = "http://3.219.84.242:9090/api/sensor"; //EC2주소
 const char* deviceId = "living_room_pot_1"; // 이 기기의 고유 ID
 const char* apiKey = "esp32-project-secret-key-123"; // EC2 서버와 약속한 비밀 API 키
 

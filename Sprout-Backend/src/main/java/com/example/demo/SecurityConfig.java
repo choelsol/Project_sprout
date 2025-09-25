@@ -40,6 +40,7 @@ public class SecurityConfig {
                     "/auth/check-email",        // 이메일 중복 체크
                     "/auth/find-email/**",      // 이메일 찾기
                     "/auth/find-password",
+                    "/api/**", // ESP32가 사용할 /api/ 경로들 허용
                     "/error"// 비밀번호 찾기
                     
                 ).permitAll()
