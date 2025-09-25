@@ -46,9 +46,9 @@ void drawHappyFace();
 void drawSadFace();
 void clearStrip();
 void printPublicIP();
-void checkServerForCommand(); // 🎯 [추가] 서버에 명령을 확인하는 함수 선언
+void checkServerForCommand(); // 서버에 명령을 확인하는 함수 선언
 
-
+// --- setup 및 loop 함수 ---
 void setup() {
   Serial.begin(115200);
   dht.begin();
@@ -69,6 +69,7 @@ void setup() {
   server.begin();
 }
 
+// --- 메인 루프 ---
 void loop() {
   server.handleClient();
 
@@ -79,7 +80,7 @@ void loop() {
   // Wi-Fi가 연결된 경우에만 서버와 통신
   if (WiFi.status() == WL_CONNECTED) {
 
-    // 🎯 [수정] 1초마다 서버에 새 명령이 있는지 확인
+    // 1초마다 서버에 새 명령이 있는지 확인
     if (millis() - lastCommandCheckTime > 1000) {
       lastCommandCheckTime = millis();
       checkServerForCommand();
@@ -99,8 +100,10 @@ void loop() {
         soil  = analogRead(SOIL_PIN);
         light = analogRead(LIGHT_PIN);
 
+        // 센서 값 출력
         Serial.printf("Temp: %.1f C, Hum: %.1f %%, Soil: %d, Light: %d\n", temp, hum, soil, light);
 
+        // TFT 디스플레이에 상태 표시
         bool healthy = (temp > 18 && temp < 30) && (hum > 30 && hum < 70) && (soil > 300 && soil < 3000);
         if (healthy) drawHappyFace();
         else       drawSadFace();
@@ -111,6 +114,7 @@ void loop() {
         http.addHeader("Content-Type", "application/json");
         http.addHeader("X-API-Key", apiKey);
 
+        //  JSON 페이로드 생성
         StaticJsonDocument<256> doc;
         doc["deviceId"] = deviceId;
         doc["temperature"] = temp;
@@ -118,12 +122,15 @@ void loop() {
         doc["soilMoisture"] = soil;
         doc["lightLevel"] = light;
 
+        // JSON 직렬화
         String jsonPayload;
         serializeJson(doc, jsonPayload);
 
+        // 서버로 데이터 전송
         Serial.println("서버로 데이터 전송 시도...");
         int httpCode = http.POST(jsonPayload);
 
+        // 응답 처리
         if (httpCode > 0) {
           String response = http.getString();
           Serial.printf("HTTP 응답 코드: %d\n", httpCode);
@@ -143,7 +150,7 @@ const char* htmlPage = R"rawliteral(
 <!DOCTYPE html><html><body><h1>ESP32 WiFi 설정</h1><form action="/wifi" method="post">SSID: <input type="text" name="ssid"><br>Password: <input type="password" name="password"><br><input type="submit" value="Submit"></form></body></html>
 )rawliteral";
 
-// 🎯 [추가] 서버에 새 명령이 있는지 확인하고 실행하는 함수
+// 서버에 새 명령이 있는지 확인하고 실행하는 함수
 void checkServerForCommand() {
   HTTPClient http;
   String commandUrl = "http://3.219.84.242:9090/api/command/" + String(deviceId);

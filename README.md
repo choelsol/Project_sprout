@@ -6,7 +6,7 @@
 
 # 0. 시작하기 ✅
 ```bash
-$ npm start
+$ yarn start
 ```
 
 <br/>
