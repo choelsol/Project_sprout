@@ -179,10 +179,8 @@ const IOTSettingsScreen = ({ navigation }) => {
                 </View>
               </View>
               <View key="3" style={styles.page}>
-                {/* ... 3번 페이지 내용 ... */}
               </View>
               <View key="4" style={styles.page}>
-                {/* ... 4번 페이지 내용 ... */}
                  <TouchableOpacity onPress={() => setModalVisible(false)} style={styles.closeButton}>
                    <Text style={styles.closeButtonText}>설정 완료</Text>
                  </TouchableOpacity>

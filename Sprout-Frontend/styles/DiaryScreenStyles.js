@@ -203,13 +203,6 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
   },
 
-<<<<<<< HEAD
-  optionItem: {
-    fontSize: 16,
-    paddingVertical: 6,
-    paddingHorizontal: 4,
-  },
-=======
   optionItem: {
     fontSize: 16,
     paddingVertical: 6,
@@ -394,7 +387,6 @@ inputUnit: {
   fontSize: 16,
   color: '#333',
 },
->>>>>>> 7428bd107d33d446a91bf2b29ae21c46cb6f7f09
 });
 
 export default styles;
