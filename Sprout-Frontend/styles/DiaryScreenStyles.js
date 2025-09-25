@@ -3,213 +3,206 @@ import { StyleSheet } from 'react-native';
 
 // 스타일 동일 + 추가 스타일 유지
 const styles = StyleSheet.create({
-  container: {
-    flex: 1, backgroundColor: '#8DE55D'
-  },
-  header: {
-    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    padding: 20, backgroundColor: '#4CAF50', borderRadius: 60, margin: 65,
-    marginBottom: 20, width: '90%', alignSelf: 'center'
-  },
-  title: {
-    fontSize: 18, fontWeight: 'bold', color: 'white'
-  },
-  card: {
-    backgroundColor: 'white', borderRadius: 50, padding: 20,
-    marginVertical: 12, flexDirection: 'row', alignItems: 'center'
-  },
-  infoContainer: {
-    flexDirection: 'row', alignItems: 'center'
-  },
-  imagePlaceholder: {
-    width: 70, height: 70, borderRadius: 100, backgroundColor: '#CCC',
-    marginRight: 20, resizeMode: 'cover'
-  },
-  name: {
-    fontSize: 16, fontWeight: 'bold'
-  },
-  iconsContainer: {
-    flexDirection: 'row', marginLeft: 'auto'
-  },
-  icon: {
-    width: 30, height: 30, resizeMode: 'contain', marginLeft: 10
-  },
-  modalContainer: {
-    flex: 1, justifyContent: 'center', alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)'
-  },
-  modalContent: {
-    width: 300, padding: 20, backgroundColor: 'white',
-    borderRadius: 20
-  },
-  modalTitle: {
-    fontSize: 18, fontWeight: 'bold', marginBottom: 10
-  },
-  input: {
-    width: '100%', borderWidth: 1, borderColor: '#ccc', padding: 10,
-    marginBottom: 10, borderRadius: 5
-  },
-  modalButtons: {
-    flexDirection: 'row', justifyContent: 'space-between', width: '100%'
-  },
-  cancelButton: {
-    flex: 1, backgroundColor: 'red', padding: 10, borderRadius: 5,
-    alignItems: 'center', marginRight: 5, marginTop: 10
-  },
-  addButton: {
-    flex: 1, backgroundColor: '#4CAF50', padding: 10,
-    borderRadius: 5, alignItems: 'center', marginLeft: 5, marginTop: 10
-  },
-  buttonText: {
-    color: 'white', fontWeight: 'bold'
-  },
-  imageTouchable: {
-    width: '100%', alignItems: 'center', marginBottom: 10
-  },
-  imagePreview: {
-    width: 150, height: 150, borderRadius: 10, resizeMode: 'cover'
-  },
-  imageButton: {
-    backgroundColor: '#CCC', width: '100%', padding: 20,
-    borderRadius: 5, alignItems: 'center'
-  },
-  imageButtonText: {
-    marginTop: 10, fontSize: 16, color: 'white'
-  },
-  label: {
-    fontSize: 16, fontWeight: 'bold', marginBottom: 5,
-    alignSelf: 'flex-start'
-  },
-  row: {
-    flexDirection: 'row', justifyContent: 'space-between',
-    width: '100%', marginBottom: 10
-  },
-  iconSelectable: {
-    width: 50, height: 50, marginBottom: 10, resizeMode: 'contain'
-  },
-  iotContainer: {
-    alignItems: 'center', marginVertical: 10
-  },
-  iotIcon: {
-    width: 60, height: 60, resizeMode: 'contain'
-  },
-  iotText: {
-    marginTop: 5, fontSize: 16, fontWeight: 'bold', color: '#333'
-  },
-  detailImage: {
-    width: 160, height: 160, borderRadius: 100, marginBottom: 10
-  },
-  detailName: {
-    fontSize: 20, fontWeight: 'bold', marginTop: 10
-  },
-  detailDesc: {
-    fontSize: 14, color: '#999', marginBottom: 20
-  },
-  detailText: {
-    fontSize: 16, marginBottom: 10
-  },
-  badge: {
-    backgroundColor: '#99BBFF', paddingHorizontal: 12,
-    paddingVertical: 5, borderRadius: 15, color: 'white', marginBottom: 10
-  },
-  selectButton: {
-    backgroundColor: '#DDEEFF', padding: 10,
-    borderRadius: 20, alignItems: 'center', marginBottom: 10
-  },
-  selectButtonText: {
-    color: '#333', fontWeight: 'bold'
-  },
-  dayScroll: {
-    marginBottom: 10
-  },
-  dayButton: {
-    backgroundColor: '#AACCEE', borderRadius: 15, padding: 10, marginRight: 10
-  },
-  dayText: {
-    color: 'white', fontWeight: 'bold'
-  },
+  container: {
+    flex: 1, backgroundColor: '#8DE55D'
+  },
+  header: {
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
+    padding: 20, backgroundColor: '#4CAF50', borderRadius: 60, margin: 65,
+    marginBottom: 20, width: '90%', alignSelf: 'center'
+  },
+  title: {
+    fontSize: 18, fontWeight: 'bold', color: 'white'
+  },
+  card: {
+    backgroundColor: 'white', borderRadius: 50, padding: 20,
+    marginVertical: 12, flexDirection: 'row', alignItems: 'center'
+  },
+  infoContainer: {
+    flexDirection: 'row', alignItems: 'center'
+  },
+  imagePlaceholder: {
+    width: 70, height: 70, borderRadius: 100, backgroundColor: '#CCC',
+    marginRight: 20, resizeMode: 'cover'
+  },
+  name: {
+    fontSize: 16, fontWeight: 'bold'
+  },
+  iconsContainer: {
+    flexDirection: 'row', marginLeft: 'auto'
+  },
+  icon: {
+    width: 30, height: 30, resizeMode: 'contain', marginLeft: 10
+  },
+  modalContainer: {
+    flex: 1, justifyContent: 'center', alignItems: 'center',
+    backgroundColor: 'rgba(0,0,0,0.5)'
+  },
+  modalContent: {
+    width: 300, padding: 20, backgroundColor: 'white',
+    borderRadius: 20
+  },
+  modalTitle: {
+    fontSize: 18, fontWeight: 'bold', marginBottom: 10
+  },
+  input: {
+    width: '100%', borderWidth: 1, borderColor: '#ccc', padding: 10,
+    marginBottom: 10, borderRadius: 5
+  },
+  modalButtons: {
+    flexDirection: 'row', justifyContent: 'space-between', width: '100%'
+  },
+  cancelButton: {
+    flex: 1, backgroundColor: 'red', padding: 10, borderRadius: 5,
+    alignItems: 'center', marginRight: 5, marginTop: 10
+  },
+  addButton: {
+    flex: 1, backgroundColor: '#4CAF50', padding: 10,
+    borderRadius: 5, alignItems: 'center', marginLeft: 5, marginTop: 10
+  },
+  buttonText: {
+    color: 'white', fontWeight: 'bold'
+  },
+  imageTouchable: {
+    width: '100%', alignItems: 'center', marginBottom: 10
+  },
+  imagePreview: {
+    width: 150, height: 150, borderRadius: 10, resizeMode: 'cover'
+  },
+  imageButton: {
+    backgroundColor: '#CCC', width: '100%', padding: 20,
+    borderRadius: 5, alignItems: 'center'
+  },
+  imageButtonText: {
+    marginTop: 10, fontSize: 16, color: 'white'
+  },
+  label: {
+    fontSize: 16, fontWeight: 'bold', marginBottom: 5,
+    alignSelf: 'flex-start'
+  },
+  row: {
+    flexDirection: 'row', justifyContent: 'space-between',
+    width: '100%', marginBottom: 10
+  },
+  iconSelectable: {
+    width: 50, height: 50, marginBottom: 10, resizeMode: 'contain'
+  },
+  iotContainer: {
+    alignItems: 'center', marginVertical: 10
+  },
+  iotIcon: {
+    width: 60, height: 60, resizeMode: 'contain'
+  },
+  iotText: {
+    marginTop: 5, fontSize: 16, fontWeight: 'bold', color: '#333'
+  },
+  detailImage: {
+    width: 160, height: 160, borderRadius: 100, marginBottom: 10
+  },
+  detailName: {
+    fontSize: 20, fontWeight: 'bold', marginTop: 10
+  },
+  detailDesc: {
+    fontSize: 14, color: '#999', marginBottom: 20
+  },
+  detailText: {
+    fontSize: 16, marginBottom: 10
+  },
+  badge: {
+    backgroundColor: '#99BBFF', paddingHorizontal: 12,
+    paddingVertical: 5, borderRadius: 15, color: 'white', marginBottom: 10
+  },
+  selectButton: {
+    backgroundColor: '#DDEEFF', padding: 10,
+    borderRadius: 20, alignItems: 'center', marginBottom: 10
+  },
+  selectButtonText: {
+    color: '#333', fontWeight: 'bold'
+  },
+  dayScroll: {
+    marginBottom: 10
+  },
+  dayButton: {
+    backgroundColor: '#AACCEE', borderRadius: 15, padding: 10, marginRight: 10
+  },
+  dayText: {
+    color: 'white', fontWeight: 'bold'
+  },
 
-  // 달력누를 때 스타일
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  modalView: {
-    width: '80%',
-    backgroundColor: 'white',
-    borderRadius: 10,
-    padding: 20,
-    elevation: 5,
-  },
-  modalTitle: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 10,
-  },
-  input: {
-    height: 100,
-    borderColor: '#ccc',
-    borderWidth: 1,
-    borderRadius: 5,
-    padding: 10,
-    textAlignVertical: 'top',
-  },
-  buttonRow: {
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-    marginTop: 15,
-  },
-  buttonWrapper: {
-    marginLeft: 10,
-  },
+  // 달력누를 때 스타일
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  modalView: {
+    width: '80%',
+    backgroundColor: 'white',
+    borderRadius: 10,
+    padding: 20,
+    elevation: 5,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 10,
+  },
+  input: {
+    height: 100,
+    borderColor: '#ccc',
+    borderWidth: 1,
+    borderRadius: 5,
+    padding: 10,
+    textAlignVertical: 'top',
+  },
+  buttonRow: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 15,
+  },
+  buttonWrapper: {
+    marginLeft: 10,
+  },
 
-  calendarContainer: {
-    backgroundColor: '#ffffff',
-    borderRadius: 20,
-    marginHorizontal: 20,
-    padding: 10,
-    elevation: 4,
-    marginBottom: 5,
-  },
-  plantListContainer: {
-    flex: 1,
-    marginHorizontal: 20,
-    paddingRight: 15,
-    paddingLeft: 15,
-    paddingBottom: 110
-  },
-  optionsButton: {
-  position: 'absolute',
-  top: 10,
-  right: 10,
-  zIndex: 10,
-  },
+  calendarContainer: {
+    backgroundColor: '#ffffff',
+    borderRadius: 20,
+    marginHorizontal: 20,
+    padding: 10,
+    elevation: 4,
+    marginBottom: 5,
+  },
+  plantListContainer: {
+    flex: 1,
+    marginHorizontal: 20,
+    paddingRight: 15,
+    paddingLeft: 15,
+    paddingBottom: 110
+  },
+  optionsButton: {
+  position: 'absolute',
+  top: 10,
+  right: 10,
+  zIndex: 10,
+  },
 
-  optionsMenu: {
-    position: 'absolute',
-    top: 40,
-    right: 10,
-    backgroundColor: 'white',
-    borderRadius: 8,
-    elevation: 5,
-    paddingVertical: 5,
-    paddingHorizontal: 10,
-    zIndex: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-  },
+  optionsMenu: {
+    position: 'absolute',
+    top: 40,
+    right: 10,
+    backgroundColor: 'white',
+    borderRadius: 8,
+    elevation: 5,
+    paddingVertical: 5,
+    paddingHorizontal: 10,
+    zIndex: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+  },
 
-<<<<<<< HEAD
-  optionItem: {
-    fontSize: 16,
-    paddingVertical: 6,
-    paddingHorizontal: 4,
-  },
-=======
   optionItem: {
     fontSize: 16,
     paddingVertical: 6,
@@ -394,7 +387,6 @@ inputUnit: {
   fontSize: 16,
   color: '#333',
 },
->>>>>>> 7428bd107d33d446a91bf2b29ae21c46cb6f7f09
 });
 
 export default styles;
