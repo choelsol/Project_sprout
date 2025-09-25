@@ -9,10 +9,10 @@
 #include <ArduinoJson.h>
 
 // --- 기본 설정 ---
-const char* ap_ssid = "ESP32_Setup"; // SoftAP 모드일 때의 Wi-Fi 이름
-const char* ec2_serverUrl = "http://3.219.84.242:9090/api/sensor"; //EC2주소
-const char* deviceId = "living_room_pot_1"; // 이 기기의 고유 ID
-const char* apiKey = "esp32-project-secret-key-123"; // EC2 서버와 약속한 비밀 API 키
+const char* ap_ssid = "ESP32_Setup";
+const char* ec2_serverUrl = "http://3.219.84.242:9090/api/sensor";
+const char* deviceId = "living_room_pot_1";
+const char* apiKey = "esp32-project-secret-key-123";
 
 // --- 핀 설정 ---
 #define SOIL_PIN    34
@@ -46,6 +46,7 @@ void drawHappyFace();
 void drawSadFace();
 void clearStrip();
 void printPublicIP();
+void checkServerForCommand(); // 🎯 [추가] 서버에 명령을 확인하는 함수 선언
 
 
 void setup() {
@@ -57,111 +58,82 @@ void setup() {
   tft.setRotation(3);
   tft.fillScreen(ST77XX_BLACK);
 
-  // SoftAP 모드로 시작하여 Wi-Fi 설정을 기다림
   WiFi.softAP(ap_ssid);
   IPAddress IP = WiFi.softAPIP();
   Serial.print("🔧 SoftAP 시작됨, IP 주소: ");
   Serial.println(IP);
-  Serial.println("스마트폰/PC에서 'ESP32_Setup' Wi-Fi에 연결 후, 웹 브라우저에서 192.168.4.1:8090으로 접속하세요.");
 
-
-  // --- 웹 서버 엔드포인트 등록 ---
   server.on("/", HTTP_GET, handleRoot);
   server.on("/wifi", HTTP_POST, handleWiFiConfig);
-  server.on("/api/sensor", handleSensorRequest); // 로컬 앱용 센서 API
-
-  // LED 제어 핸들러
-  server.on("/api/led/off", []() {
-    clearStrip();
-    strip.show();
-    server.send(200, "text/plain", "LED is OFF");
-    Serial.println("LED OFF command received");
-  });
-
-  server.on("/api/led/on", HTTP_GET, []() {
-    clearStrip();
-    int level = server.hasArg("level") ? server.arg("level").toInt() : 0;
-    int ledsToTurnOn = 0;
-    if (level == 1) ledsToTurnOn = 4;
-    else if (level == 2) ledsToTurnOn = 8;
-    else if (level == 3) ledsToTurnOn = 12;
-    
-    ledsToTurnOn = min(ledsToTurnOn, NUM_PIXELS); 
-
-    for (int i = 0; i < ledsToTurnOn; i++) {
-      strip.setPixelColor(i, strip.Color(255, 30, 50));
-    }
-    strip.show();
-    
-    String message = "LED ON (Level: " + String(level) + ")";
-    server.send(200, "text/plain", message);
-    Serial.println(message);
-  });
-
-  server.begin(); // 웹 서버 시작
+  server.on("/api/sensor", handleSensorRequest);
+  server.begin();
 }
 
 void loop() {
-  server.handleClient(); // SoftAP 또는 로컬 네트워크 클라이언트 요청 처리
+  server.handleClient();
 
-  static unsigned long lastTime = 0;
-  unsigned long currentMillis = millis();
+  // --- 비동기 타이머 설정 (두 가지 작업을 독립적으로 처리) ---
+  static unsigned long lastSensorSendTime = 0;
+  static unsigned long lastCommandCheckTime = 0;
 
-  // 5초마다 센서 데이터 읽고 서버로 전송
-  if (currentMillis - lastTime < 5000) {
-    return;
-  }
-  lastTime = currentMillis;
-
-  // 센서 값 읽기
-  temp = dht.readTemperature();
-  hum  = dht.readHumidity();
-
-  if (isnan(temp) || isnan(hum)) {
-    Serial.println("❌ DHT 센서 읽기 실패!");
-    return;
-  }
-  
-  soil  = analogRead(SOIL_PIN);
-  light = analogRead(LIGHT_PIN);
-
-  Serial.printf("Temp: %.1f C, Hum: %.1f %%, Soil: %d, Light: %d\n", temp, hum, soil, light);
-
-  // 식물 상태에 따라 TFT 화면 변경
-  bool healthy = (temp > 18 && temp < 30) && (hum > 30 && hum < 70) && (soil > 300 && soil < 3000);
-  if (healthy) drawHappyFace();
-  else       drawSadFace();
-
-  // Wi-Fi가 인터넷에 연결된 경우에만 EC2 서버로 데이터 전송
+  // Wi-Fi가 연결된 경우에만 서버와 통신
   if (WiFi.status() == WL_CONNECTED) {
-    HTTPClient http;
-    http.begin(ec2_serverUrl);
-    http.addHeader("Content-Type", "application/json");
-    http.addHeader("X-API-Key", apiKey); // 보안을 위한 API 키 헤더 추가
 
-    StaticJsonDocument<256> doc;
-    doc["deviceId"] = deviceId;
-    doc["temperature"] = temp;
-    doc["humidity"] = hum;
-    doc["soilMoisture"] = soil;
-    doc["lightLevel"] = light;
-
-    String jsonPayload;
-    serializeJson(doc, jsonPayload);
-
-    Serial.println("서버로 데이터 전송 시도...");
-    int httpCode = http.POST(jsonPayload);
-
-    if (httpCode > 0) {
-      String response = http.getString();
-      Serial.printf("HTTP 응답 코드: %d\n", httpCode);
-      Serial.println("응답 내용: " + response);
-    } else {
-      Serial.printf("HTTP 요청 실패, 오류: %s\n", http.errorToString(httpCode).c_str());
+    // 🎯 [수정] 1초마다 서버에 새 명령이 있는지 확인
+    if (millis() - lastCommandCheckTime > 1000) {
+      lastCommandCheckTime = millis();
+      checkServerForCommand();
     }
-    http.end();
-  } else {
-    Serial.println("와이파이 연결 안됨. 데이터 전송 건너뜀.");
+
+    // 10초마다 센서 데이터 읽고 서버로 전송
+    if (millis() - lastSensorSendTime > 10000) {
+      lastSensorSendTime = millis();
+      
+      temp = dht.readTemperature();
+      hum  = dht.readHumidity();
+
+      if (isnan(temp) || isnan(hum)) {
+        Serial.println("❌ DHT 센서 읽기 실패!");
+        // 실패 시 이번 루프는 여기서 종료
+      } else {
+        soil  = analogRead(SOIL_PIN);
+        light = analogRead(LIGHT_PIN);
+
+        Serial.printf("Temp: %.1f C, Hum: %.1f %%, Soil: %d, Light: %d\n", temp, hum, soil, light);
+
+        bool healthy = (temp > 18 && temp < 30) && (hum > 30 && hum < 70) && (soil > 300 && soil < 3000);
+        if (healthy) drawHappyFace();
+        else       drawSadFace();
+
+        // EC2 서버로 데이터 전송 로직
+        HTTPClient http;
+        http.begin(ec2_serverUrl);
+        http.addHeader("Content-Type", "application/json");
+        http.addHeader("X-API-Key", apiKey);
+
+        StaticJsonDocument<256> doc;
+        doc["deviceId"] = deviceId;
+        doc["temperature"] = temp;
+        doc["humidity"] = hum;
+        doc["soilMoisture"] = soil;
+        doc["lightLevel"] = light;
+
+        String jsonPayload;
+        serializeJson(doc, jsonPayload);
+
+        Serial.println("서버로 데이터 전송 시도...");
+        int httpCode = http.POST(jsonPayload);
+
+        if (httpCode > 0) {
+          String response = http.getString();
+          Serial.printf("HTTP 응답 코드: %d\n", httpCode);
+          Serial.println("응답 내용: " + response);
+        } else {
+          Serial.printf("HTTP 요청 실패, 오류: %s\n", http.errorToString(httpCode).c_str());
+        }
+        http.end();
+      }
+    }
   }
 }
 
@@ -170,6 +142,39 @@ void loop() {
 const char* htmlPage = R"rawliteral(
 <!DOCTYPE html><html><body><h1>ESP32 WiFi 설정</h1><form action="/wifi" method="post">SSID: <input type="text" name="ssid"><br>Password: <input type="password" name="password"><br><input type="submit" value="Submit"></form></body></html>
 )rawliteral";
+
+// 🎯 [추가] 서버에 새 명령이 있는지 확인하고 실행하는 함수
+void checkServerForCommand() {
+  HTTPClient http;
+  String commandUrl = "http://3.219.84.242:9090/api/command/" + String(deviceId);
+  http.begin(commandUrl);
+  
+  int httpCode = http.GET();
+  
+  if (httpCode == HTTP_CODE_OK) { // HTTP 200 OK: 새 명령이 있음!
+    String payload = http.getString();
+    Serial.println("새 명령 수신: " + payload);
+
+    if (payload.startsWith("on")) {
+      int level = payload.substring(payload.indexOf("=") + 1).toInt();
+      clearStrip();
+      int ledsToTurnOn = 0;
+      if (level == 1) ledsToTurnOn = 4;
+      else if (level == 2) ledsToTurnOn = 8;
+      else if (level == 3) ledsToTurnOn = 12;
+      
+      ledsToTurnOn = min(ledsToTurnOn, NUM_PIXELS); 
+      for (int i = 0; i < ledsToTurnOn; i++) {
+        strip.setPixelColor(i, strip.Color(255, 30, 50));
+      }
+      strip.show();
+    } else if (payload.equals("off")) {
+      clearStrip();
+      strip.show();
+    }
+  }
+  http.end();
+}
 
 void handleRoot() {
   server.send(200, "text/html", htmlPage);

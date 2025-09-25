@@ -106,26 +106,30 @@ const IOTSettingsScreen = ({ navigation }) => {
 
   const handleWifiSubmit = async () => {
     if (!ssid.trim()) {
-      return alert('와이파이 아이디(SSID)를 입력하세요.');
+      return Alert.alert('알림', '와이파이 아이디(SSID)를 입력하세요.');
     }
     
     try {
-      // FormData를 사용하여 ESP32의 웹 서버로 SSID와 비밀번호 전송
-      const formData = new FormData();
-      formData.append('ssid', ssid);
-      formData.append('password', password);
+      // 1. 전송할 데이터를 URL 파라미터 형식으로 만듭니다. (예: "ssid=my_wifi&password=1234")
+      const params = new URLSearchParams();
+      params.append('ssid', ssid);
+      params.append('password', password);
 
-      const response = await axios.post(`http://${ESP32_LOCAL_IP}:8090/wifi`, formData, {
-        headers: { 'Content-Type': 'multipart/form-data' },
+      // 2. axios로 전송하되, 헤더를 'application/x-www-form-urlencoded'로 지정합니다.
+      // 이 방식이 ESP32 웹 서버와 가장 호환성이 좋습니다.
+      const response = await axios.post(`http://${ESP32_LOCAL_IP}:8090/wifi`, params.toString(), {
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        timeout: 5000, // 5초 타임아웃 설정
       });
 
-      Alert.alert('성공', 'Wi-Fi 정보가 성공적으로 전송되었습니다. 기기가 네트워크에 연결됩니다.');
+      Alert.alert('성공', 'Wi-Fi 정보가 ESP32로 전송되었습니다. 기기가 잠시 후 네트워크에 연결됩니다.');
       console.log('Wi-Fi 정보 전송 성공:', response.data);
-      // 성공 후 모달을 닫거나 다음 페이지로 안내
-      // setModalVisible(false);
+      // 성공 후 모달을 다음 페이지로 넘기거나 닫는 로직을 추가할 수 있습니다.
 
     } catch (error) {
-      Alert.alert('전송 실패', 'Wi-Fi 정보 전송에 실패했습니다. ESP32와 같은 Wi-Fi에 연결되어 있는지 확인하세요.');
+      Alert.alert('전송 실패', 'Wi-Fi 정보 전송에 실패했습니다. 아래 사항을 확인해주세요:\n\n1. 스마트폰이 "ESP32_Setup" Wi-Fi에 연결되어 있나요?\n2. ESP32 기기의 전원이 켜져 있나요?');
       console.error('Wi-Fi 정보 전송 실패:', error);
     }
   };
