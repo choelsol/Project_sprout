@@ -32,7 +32,7 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                // ✅ 인증 없이 접근 허용할 경로들
+                // 인증 없이 접근 허용할 경로들
                 .requestMatchers(
                     "/auth/register",           // 회원가입
                     "/auth/login",              // 로그인
@@ -45,7 +45,7 @@ public class SecurityConfig {
                     
                 ).permitAll()
 
-                // ✅ 그 외 모든 요청은 인증 필요
+                // 그 외 모든 요청은 인증 필요
                 .anyRequest().authenticated()
             )
             .formLogin(login -> login.disable())

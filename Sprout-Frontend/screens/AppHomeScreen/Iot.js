@@ -116,7 +116,6 @@ const IOTSettingsScreen = ({ navigation }) => {
       params.append('password', password);
 
       // 2. axios로 전송하되, 헤더를 'application/x-www-form-urlencoded'로 지정합니다.
-      // 이 방식이 ESP32 웹 서버와 가장 호환성이 좋습니다.
       const response = await axios.post(`http://${ESP32_LOCAL_IP}:8090/wifi`, params.toString(), {
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
@@ -126,8 +125,6 @@ const IOTSettingsScreen = ({ navigation }) => {
 
       Alert.alert('성공', 'Wi-Fi 정보가 ESP32로 전송되었습니다. 기기가 잠시 후 네트워크에 연결됩니다.');
       console.log('Wi-Fi 정보 전송 성공:', response.data);
-      // 성공 후 모달을 다음 페이지로 넘기거나 닫는 로직을 추가할 수 있습니다.
-
     } catch (error) {
       Alert.alert('전송 실패', 'Wi-Fi 정보 전송에 실패했습니다. 아래 사항을 확인해주세요:\n\n1. 스마트폰이 "ESP32_Setup" Wi-Fi에 연결되어 있나요?\n2. ESP32 기기의 전원이 켜져 있나요?');
       console.error('Wi-Fi 정보 전송 실패:', error);
@@ -179,11 +176,31 @@ const IOTSettingsScreen = ({ navigation }) => {
                 </View>
               </View>
               <View key="3" style={styles.page}>
+                <Image
+                  source={require('../../assets/wifi.png')}
+                  style={{ width: 250, height: 250, top: 32 }}
+                  resizeMode="contain"
+                />
+                <Text style={[styles.instructionText, { marginTop: 40, textAlign: 'center', fontWeight: '700', fontSize: 17, color: '#58A72E', fontFamily: Platform.OS === 'ios' ? 'Helvetica Neue' : 'Roboto' }]}>
+                  다시 휴대기기 와이파이 검색에서 {"\n"}
+                  사용자의 기존 와이파이를 연결하세요.
+                  Sprout 기기에 보낸 와이파이 정보와
+                  일치해야합니다.{"\n"}
+                </Text>
               </View>
               <View key="4" style={styles.page}>
-                 <TouchableOpacity onPress={() => setModalVisible(false)} style={styles.closeButton}>
-                   <Text style={styles.closeButtonText}>설정 완료</Text>
-                 </TouchableOpacity>
+                <Image
+                  source={require('../../assets/Logo.png')}
+                  style={{ width: 220, height: 220, top: 32 }}
+                  resizeMode="contain"
+                />
+                <Text style={[styles.modalTitle, { fontSize: 16, lineHeight: 25, color: '#333', paddingHorizontal: 20, marginTop: 20, textAlign: 'center', fontWeight: '700', fontFamily: Platform.OS === 'ios' ? 'Helvetica Neue' : 'Roboto' }]}>
+                  Wi-Fi 연결이 완료되었습니다. {"\n"}
+                  이제 Sprout을 시작할 수 있습니다.
+                </Text>
+                <TouchableOpacity onPress={() => setModalVisible(false)} style={styles.closeButton}>
+                  <Text style={styles.closeButtonText}>설정 완료</Text>
+                </TouchableOpacity>
               </View>
             </PagerView>
           </View>
