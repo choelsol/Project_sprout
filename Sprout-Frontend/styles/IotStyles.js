@@ -94,7 +94,7 @@ const styles = StyleSheet.create({
     borderRadius: 30,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: -20,
   },
   ledOn: {
     backgroundColor: '#32720F',

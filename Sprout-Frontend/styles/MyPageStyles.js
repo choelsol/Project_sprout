@@ -26,13 +26,13 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     color: '#32720F',
-    marginBottom: 40, // 환영 메시지와 알림 칸 간격을 더 멀게
+    marginBottom: 20, // 환영 메시지와 알림 칸 간격을 더 멀게
 
     marginLeft: 10,
   },
   infoBox: {
     backgroundColor: 'white',
-    padding: 30,
+    padding: 25,
     borderRadius: 10,
     marginTop: 50,
     shadowColor: '#000',
@@ -44,10 +44,11 @@ const styles = StyleSheet.create({
     fontSize: 22,
     fontWeight: 'bold',
     color: '#333',
-    marginBottom: 40,
+    marginBottom: 20,
     marginTop: 10,
   },
   notificationBox: {
+    marginBottom: -15,
     backgroundColor: 'white',
     padding: 20,
     borderRadius: 10,
@@ -57,7 +58,7 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   infoContainer: {
-    marginBottom: 25,
+    marginBottom: 30,
   },
   label: {
     fontSize: 16,
@@ -115,7 +116,7 @@ const styles = StyleSheet.create({
     left: 5,
   },
   logoutDeleteContainer: {
-    marginTop: 70,
+    marginTop: -30,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -124,12 +125,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#A8A8A8',
     textDecorationLine: 'underline',
-    marginHorizontal: 10,
+    marginHorizontal: 20,
   },
   deleteText: {
     fontSize: 14,
     color: 'red',
     textDecorationLine: 'underline',
+    marginHorizontal: 20,
   },
   separator: {
     fontSize: 20,
