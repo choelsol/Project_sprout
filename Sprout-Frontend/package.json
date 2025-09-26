@@ -71,7 +71,8 @@
     "react-native-worklets": "0.5.1",
     "react-native-xml2js": "^1.0.3",
     "react-navigation": "^5.0.0",
-    "setimmediate": "^1.0.5"
+    "setimmediate": "^1.0.5",
+    "url-search-params-polyfill": "^8.2.5"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
