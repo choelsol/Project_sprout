@@ -1,121 +1,127 @@
 import React, { useState, useEffect } from 'react';
-// ✅ 1. ScrollView를 import 합니다.
-import { Modal, Platform, TextInput, View, Text, TouchableOpacity, StyleSheet, Alert, Image, ScrollView } from 'react-native';
+import 'url-search-params-polyfill';
+import { Modal, Platform, TextInput, View, Text, TouchableOpacity, Alert, Image, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import axios from 'axios';
 import PagerView from 'react-native-pager-view';
 import styles from '../../styles/IotStyles';
 
+// --- 기본 설정 ---
+const YOUR_EC2_PUBLIC_IP = "3.219.84.242"; // 본인의 EC2 공인 IP로 변경
+const WEBSOCKET_URL = `ws://${YOUR_EC2_PUBLIC_IP}:9090/ws`; // 웹소켓 주소
+const ESP32_LOCAL_IP = "192.168.4.1"; // ESP32 SoftAP 모드의 기본 IP
+
 const sunLevels = [
-  { id: 'a', label: '1단계', off: require('../../assets/sun-a-off.png'), on: require('../../assets/sun-a-on.png') },
-  { id: 'b', label: '2단계', off: require('../../assets/sun-b-off.png'), on: require('../../assets/sun-b-on.png') },
-  { id: 'c', label: '3단계', off: require('../../assets/sun-c-off.png'), on: require('../../assets/sun-c-on.png') },
+  { id: 'a', level: 1, label: '1단계', off: require('../../assets/sun-a-off.png'), on: require('../../assets/sun-a-on.png') },
+  { id: 'b', level: 2, label: '2단계', off: require('../../assets/sun-b-off.png'), on: require('../../assets/sun-b-on.png') },
+  { id: 'c', level: 3, label: '3단계', off: require('../../assets/sun-c-off.png'), on: require('../../assets/sun-c-on.png') },
 ];
 
-
-
 const IOTSettingsScreen = ({ navigation }) => {
+  // --- 상태 변수 (State) ---
   const [modalVisible, setModalVisible] = useState(false);
   const [soilMoisture, setSoilMoisture] = useState(0);
   const [temperature, setTemperature] = useState(0);
   const [lightLevel, setLightLevel] = useState(0);
   const [ledStatus, setLedStatus] = useState(false);
-  const [selectedId, setSelectedId] = useState(null);
-
-
-  useEffect(() => {
-    const fetchSensorData = async () => {
-      try {
-        const res = await fetch("http://192.168.0.236:8090/api/sensor");
-        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
-        const data = await res.json();
-
-        setTemperature(Number(data.temp));
-        setSoilMoisture(Math.round(((4095 - Number(data.soil)) / 4095) * 100));
-        setLightLevel(Number(data.light));
-
-        await AsyncStorage.setItem('temperature', JSON.stringify(Number(data.temp)));
-        await AsyncStorage.setItem('soilMoisture', JSON.stringify(Math.round(((4095 - Number(data.soil)) / 4095) * 100)));
-        await AsyncStorage.setItem('lightLevel', JSON.stringify(Number(data.light)));
-
-      } catch (err) {
-        console.warn("센서 데이터 가져오기 실패:", err);
-      }
-    };
-
-    fetchSensorData();
-    const intervalId = setInterval(fetchSensorData, 5000);
-
-    return () => clearInterval(intervalId);
-  }, []);
-
-  useEffect(() => {
-    const loadStoredValues = async () => {
-      const storedLed = await AsyncStorage.getItem('ledStatus');
-      const storedSelectedId = await AsyncStorage.getItem('selectedId');
-      const storedSoil = await AsyncStorage.getItem('soilMoisture');
-      const storedTemp = await AsyncStorage.getItem('temperature');
-      const storedLight = await AsyncStorage.getItem('lightLevel');
-
-      if (storedLed !== null) setLedStatus(storedLed === 'true');
-      if (storedSelectedId) setSelectedId(storedSelectedId);
-      if (storedSoil !== null) setSoilMoisture(JSON.parse(storedSoil));
-      if (storedTemp !== null) setTemperature(JSON.parse(storedTemp));
-      if (storedLight !== null) setLightLevel(JSON.parse(storedLight));
-    };
-    loadStoredValues();
-  }, []);
-
-  const handleBackPress = () => navigation.goBack();
-
-  const toggleLedStatus = async () => {
-    const newStatus = !ledStatus;
-    try {
-      const modeMap = { a: 'on1', b: 'on2', c: 'on3' };
-      if (!ledStatus && !modeMap[selectedId]) {
-        Alert.alert('경고', '햇빛 단계를 먼저 선택하세요.');
-        return;
-      }
-      const url = `http://192.168.0.236:8090/api/led/${ledStatus ? 'off' : modeMap[selectedId]}`;
-      axios.get(url);
-      setLedStatus(newStatus);
-      await AsyncStorage.setItem('ledStatus', newStatus.toString());
-    } catch (error) {
-      console.warn(error);
-    }
-  };
-
+  const [selectedSunLevel, setSelectedSunLevel] = useState(null);
   const [pageIndex, setPageIndex] = useState(0);
   const [ssid, setSsid] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleSubmit = async () => {
+  // --- 🎯 [수정] 실시간 데이터 수신 및 초기값 로드 ---
+  useEffect(() => {
+    // 1. 실시간 데이터 수신을 위한 웹소켓 연결
+    const ws = new WebSocket(WEBSOCKET_URL);
+
+    ws.onopen = () => console.log("✅ 웹소켓 서버에 연결되었습니다.");
+    ws.onclose = () => console.log("❌ 웹소켓 연결이 종료되었습니다.");
+    ws.onerror = (error) => console.error("웹소켓 에러:", error);
+
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        console.log("실시간 데이터 수신:", data);
+
+        // 수신한 데이터로 상태 업데이트
+        if (data.temperature !== undefined) setTemperature(Number(data.temperature));
+        if (data.soilMoisture !== undefined) setSoilMoisture(Number(data.soilMoisture));
+        if (data.lightLevel !== undefined) setLightLevel(Number(data.lightLevel));
+
+      } catch (e) {
+        console.error("실시간 데이터 처리 오류:", e);
+      }
+    };
+    
+    // 2. AsyncStorage에서 이전 제어 상태 값 로드
+    const loadStoredValues = async () => {
+      const storedLed = await AsyncStorage.getItem('ledStatus');
+      const storedSunLevel = await AsyncStorage.getItem('selectedSunLevel');
+      if (storedLed !== null) setLedStatus(storedLed === 'true');
+      if (storedSunLevel !== null) setSelectedSunLevel(JSON.parse(storedSunLevel));
+    };
+
+    loadStoredValues();
+
+    // 컴포넌트 언마운트 시 웹소켓 연결 정리
+    return () => ws.close();
+  }, []);
+
+  // --- 핸들러 함수 ---
+  const handleBackPress = () => navigation.goBack();
+
+  const handleLedLevelSelect = async (level) => {
+    setSelectedSunLevel(level);
+    await AsyncStorage.setItem('selectedSunLevel', JSON.stringify(level));
+
+    if (ledStatus) {
+      try {
+        await axios.get(`http://${YOUR_EC2_PUBLIC_IP}:9090/api/led/on?level=${level.level}`);
+      } catch (error) {
+        console.warn("LED 레벨 변경 실패:", error);
+      }
+    }
+  };
+
+  const toggleLedStatus = async () => {
+    if (!ledStatus && !selectedSunLevel) {
+      return Alert.alert('알림', '먼저 햇빛 단계를 선택해주세요.');
+    }
+    
+    const newStatus = !ledStatus;
+    const command = newStatus ? `on?level=${selectedSunLevel.level}` : 'off';
+
+    try {
+      await axios.get(`http://${YOUR_EC2_PUBLIC_IP}:9090/api/led/${command}`);
+      setLedStatus(newStatus);
+      await AsyncStorage.setItem('ledStatus', String(newStatus));
+    } catch (error) {
+      Alert.alert('오류', 'LED 상태 변경에 실패했습니다.');
+      console.warn("LED 상태 변경 실패:", error);
+    }
+  };
+
+  const handleWifiSubmit = async () => {
     if (!ssid.trim()) {
       return Alert.alert('알림', '와이파이 아이디(SSID)를 입력하세요.');
     }
     
     try {
-      // 1. 전송할 데이터를 URL 파라미터 형식으로 만듭니다. (예: "ssid=my_wifi&password=1234")
       const params = new URLSearchParams();
       params.append('ssid', ssid);
       params.append('password', password);
 
-      // 2. axios로 전송하되, 헤더를 'application/x-www-form-urlencoded'로 지정합니다.
       const response = await axios.post(`http://${ESP32_LOCAL_IP}:8090/wifi`, params.toString(), {
-        headers: {
-          'Content-Type': 'application/x-www-form-urlencoded',
-        },
-        timeout: 5000, // 5초 타임아웃 설정
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        timeout: 5000,
       });
 
-      Alert.alert('성공', 'Wi-Fi 정보가 ESP32로 전송되었습니다. 기기가 잠시 후 네트워크에 연결됩니다.');
+      Alert.alert('성공', 'Wi-Fi 정보가 전송되었습니다. 기기가 네트워크에 연결됩니다.');
       console.log('Wi-Fi 정보 전송 성공:', response.data);
     } catch (error) {
-      Alert.alert('전송 실패', 'Wi-Fi 정보 전송에 실패했습니다. 아래 사항을 확인해주세요:\n\n1. 스마트폰이 "ESP32_Setup" Wi-Fi에 연결되어 있나요?\n2. ESP32 기기의 전원이 켜져 있나요?');
+      Alert.alert('전송 실패', 'Wi-Fi 정보 전송에 실패했습니다.\n스마트폰이 "ESP32_Setup" Wi-Fi에 연결되어 있는지 확인하세요.');
       console.error('Wi-Fi 정보 전송 실패:', error);
     }
-    console.log('SSID:', ssid);
-    console.log('Password:', password);
   };
 
 
@@ -202,7 +208,7 @@ const IOTSettingsScreen = ({ navigation }) => {
                     value={password}
                     onChangeText={setPassword}
                   />
-                  <TouchableOpacity style={styles.sendButton} onPress={handleSubmit}>
+                  <TouchableOpacity style={styles.sendButton} onPress={handleWifiSubmit}>
                     <Text style={styles.sendButtonText}>보내기</Text>
                   </TouchableOpacity>
                 </View>
