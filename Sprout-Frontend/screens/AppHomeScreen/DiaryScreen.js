@@ -243,18 +243,19 @@ const handlePlantSubmit = async () => {
         ]);
     };
   
-    // ✅ MODIFIED: 날짜 클릭 시 가져온 메모를 '사용자별'로 저장
     const onDayPress = async (day) => {
         const dateStr = day.dateString;
         setSelectedDate(dateStr);
         const token = await getAuthToken();
-        const userId = await getUserId();
-        if (!token || !userId) {
+
+        // 수정 1: 가장 중요한 인증 수단인 '토큰'의 존재 여부만 확인합니다.
+        if (!token) {
             Alert.alert("인증 오류", "로그인이 필요합니다.");
             return;
         }
         
         try {
+            // 서버에서 메모 가져오기 (토큰 사용)
             const response = await fetch(`${API_BASE_URL}/growth-logs?date=${dateStr}`, {
                 method: 'GET',
                 headers: { 'Authorization': `Bearer ${token}` },
@@ -263,31 +264,40 @@ const handlePlantSubmit = async () => {
             const memoFromServer = response.ok ? (await response.json()).memo || '' : '';
             setMemoText(memoFromServer);
 
+            // 화면에 즉시 반영
             const newMemos = { ...memos, [dateStr]: memoFromServer };
             setMemos(newMemos);
-
-            const storageKey = `memos_${userId}`;
-            await AsyncStorage.setItem(storageKey, JSON.stringify(newMemos));
+            
+            // 수정 2: userId가 있을 경우에만 로컬 저장소(AsyncStorage)에 저장합니다.
+            // 이렇게 하면 userId가 없어도 기능이 멈추지 않습니다.
+            const userId = await getUserId();
+            if (userId) {
+                const storageKey = `memos_${userId}`;
+                await AsyncStorage.setItem(storageKey, JSON.stringify(newMemos));
+            }
 
         } catch (e) {
             console.error('Failed to fetch memo.', e);
+            // 서버 통신 실패 시, 기존에 저장된 메모라도 보여줍니다.
             setMemoText(memos[dateStr] || '');
         } finally {
+            // 정상적으로 모달을 띄웁니다.
             setShowModal(true);
         }
     };
 
-    // ✅ MODIFIED: 새로 저장한 메모를 '사용자별'로 저장
     const handleMemoSave = async () => {
         const token = await getAuthToken();
-        const userId = await getUserId();
-        if (!token || !userId) {
+
+        // 수정 1: 인증 확인을 토큰으로만 진행합니다.
+        if (!token) {
             Alert.alert("인증 오류", "로그인이 필요합니다.");
             return;
         }
         if (!selectedDate) return;
 
         try {
+            // 서버에 메모 저장 (POST 요청)
             const response = await fetch(`${API_BASE_URL}/growth-logs`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
@@ -295,11 +305,16 @@ const handlePlantSubmit = async () => {
             });
             if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
 
+            // 화면에 즉시 반영
             const newMemos = { ...memos, [selectedDate]: memoText };
             setMemos(newMemos);
 
-            const storageKey = `memos_${userId}`;
-            await AsyncStorage.setItem(storageKey, JSON.stringify(newMemos));
+            // 수정 2: userId가 있을 경우에만 로컬(AsyncStorage)에 저장합니다.
+            const userId = await getUserId();
+            if (userId) {
+                const storageKey = `memos_${userId}`;
+                await AsyncStorage.setItem(storageKey, JSON.stringify(newMemos));
+            }
 
             setShowModal(false);
         } catch(e) {
