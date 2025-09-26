@@ -341,9 +341,7 @@ const SearchScreen = ({ navigation }) => {
                   <Image source={{ uri: getImageUrl(item.rtnFileUrl) }} style={styles.itemImage} />
                   <Text style={getItemTitleStyle(item.cntntsSj)}>{item.cntntsSj}</Text>
 
-                  <TouchableOpacity onPress={() => handleAddToDiary(item)} style={styles.addButton}>
-                      <Text style={styles.addButtonText}>추가</Text>
-                  </TouchableOpacity>
+                  
 
                 </TouchableOpacity>
               </View>

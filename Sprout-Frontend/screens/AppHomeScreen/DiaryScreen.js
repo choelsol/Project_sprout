@@ -31,8 +31,7 @@ const getAuthToken = async () => {
   return await AsyncStorage.getItem('authToken'); 
 };
 
-// ✅ NEW: 로그인한 사용자의 ID를 가져오는 함수
-// (주의: 'userId'는 로그인 시 저장하는 실제 키 이름으로 변경해야 합니다)
+// 로그인한 사용자의 ID를 가져오는 함수
 const getUserId = async () => {
     return await AsyncStorage.getItem('userId');
 };
@@ -75,31 +74,7 @@ export default function DiaryScreen() {
     const [showOptions, setShowOptions] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
 
-    const loadPlantData = async () => {
-        try {
-            const token = await getAuthToken();
-            if (!token) {
-                setPlantData([]); // 로그아웃 시 식물 데이터 초기화
-                return;
-            }
-            const response = await fetch(`${API_BASE_URL}/plants`, {
-                method: 'GET',
-                headers: { 'Authorization': `Bearer ${token}` },
-            });
-            if (!response.ok) throw new Error('Failed to fetch plants.');
-            const plantsFromApi = await response.json();
-            const formattedPlants = plantsFromApi.map(plant => ({
-                id: plant.id.toString(), name: plant.name, image: plant.imageUrl,
-                wateringInterval: plant.waterCycleDays, water: waterCodeToId(plant.waterCycleCode),
-                sun: sunCodeToId(plant.lightExposureCode), isIotConnected: false,
-            }));
-            setPlantData(formattedPlants);
-        } catch (e) {
-            console.error('Failed to load plant data from server.', e);
-        }
-    };
-  
-    // ✅ MODIFIED: AsyncStorage에서 '사용자별' 메모를 불러오는 함수
+    // ✅ ADDED: 스마트폰 저장소에서 메모를 불러오는 함수입니다.
     const loadAllMemos = async () => {
         const userId = await getUserId();
         if (!userId) {
@@ -119,8 +94,32 @@ export default function DiaryScreen() {
             console.error('Failed to load memos from storage.', e);
         }
     };
-
-    // ✅ MODIFIED: 앱 시작 시 및 화면 포커스 시 데이터 로딩 (단순화된 구조)
+    
+    const loadPlantData = async () => {
+        try {
+            const token = await getAuthToken();
+            if (!token) {
+                setPlantData([]);
+                return;
+            }
+            const response = await fetch(`${API_BASE_URL}/plants`, {
+                method: 'GET',
+                headers: { 'Authorization': `Bearer ${token}` },
+            });
+            if (!response.ok) throw new Error('Failed to fetch plants.');
+            const plantsFromApi = await response.json();
+            const formattedPlants = plantsFromApi.map(plant => ({
+                id: plant.id.toString(), name: plant.name, image: plant.imageUrl,
+                wateringInterval: plant.waterCycleDays, water: waterCodeToId(plant.waterCycleCode),
+                sun: sunCodeToId(plant.lightExposureCode), isIotConnected: false,
+            }));
+            setPlantData(formattedPlants);
+        } catch (e) {
+            console.error('Failed to load plant data from server.', e);
+        }
+    };
+  
+    // ✅ MODIFIED: 화면이 열릴 때 로컬 저장소에서 메모를 불러오도록 수정했습니다.
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             loadPlantData();
@@ -134,7 +133,6 @@ export default function DiaryScreen() {
         return unsubscribe;
     }, [navigation]);
 
-    // SearchScreen에서 식물 정보 받아오기 (기존과 동일)
     useEffect(() => {
         const plant = route.params?.plant;
         if (!plant) return;
@@ -148,71 +146,60 @@ export default function DiaryScreen() {
         navigation.setParams({ plant: undefined });
     }, [route.params?.plant, navigation]);
 
-    // ✅ MODIFIED: 사진(form.image) 유무 검사를 제거하여 사진 등록을 선택사항으로 변경
-const handlePlantSubmit = async () => {
-    const token = await getAuthToken();
-    if (!token) {
-        Alert.alert("인증 오류", "로그인이 필요합니다.");
-        return;
-    }
-    // ✅ FIX: !form.image 조건을 제거하여 사진 없이도 등록이 가능하게 함
-    if (!form.name || !form.water || !form.sun) {
-        Alert.alert('알림', '이름, 물 주는 양, 일조량은 필수 정보입니다!');
-        return;
-    }
-
-    try {
-        const formData = new FormData();
-
-        // 텍스트 데이터를 FormData에 추가
-        formData.append('name', form.name);
-        formData.append('water_cycle_days', form.wateringInterval);
-        formData.append('water_cycle_code', waterIdToCode(form.water));
-        formData.append('light_exposure_code', sunIdToCode(form.sun));
-
-        if (form.id) {
-            formData.append('id', form.id);
+    const handlePlantSubmit = async () => {
+        const token = await getAuthToken();
+        if (!token) {
+            Alert.alert("인증 오류", "로그인이 필요합니다.");
+            return;
+        }
+        if (!form.name || !form.water || !form.sun) {
+            Alert.alert('알림', '이름, 물 주는 양, 일조량은 필수 정보입니다!');
+            return;
         }
 
-        // (중요) 사용자가 새 이미지를 선택한 경우에만 이미지 '파일'을 FormData에 추가
-        // form.image가 null이거나 http로 시작하는 URL이면 파일은 추가되지 않음
-        if (form.image && form.image.startsWith('file://')) {
-            formData.append('image', {
-                uri: form.image,
-                name: `photo_${Date.now()}.jpg`,
-                type: 'image/jpeg',
+        try {
+            const formData = new FormData();
+            formData.append('name', form.name);
+            formData.append('water_cycle_days', form.wateringInterval);
+            formData.append('water_cycle_code', waterIdToCode(form.water));
+            formData.append('light_exposure_code', sunIdToCode(form.sun));
+
+            if (form.id) {
+                formData.append('id', form.id);
+            }
+
+            if (form.image && form.image.startsWith('file://')) {
+                formData.append('image', {
+                    uri: form.image,
+                    name: `photo_${Date.now()}.jpg`,
+                    type: 'image/jpeg',
+                });
+            }
+            
+            const response = await fetch(`${API_BASE_URL}/plants`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                },
+                body: formData,
             });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(errorText);
+            }
+
+            Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
+            setModalVisible(false);
+            resetForm();
+            await loadPlantData();
+
+        } catch (e) {
+            console.error(e);
+            Alert.alert("서버 오류", e.message);
         }
-        
-        // fetch 요청은 그대로 유지합니다.
-        // 사진이 있든 없든 multipart/form-data로 보내는 것이 표준 방식이며,
-        // 백엔드에서 파일의 존재 여부에 따라 분기 처리하는 것이 올바른 구조입니다.
-        const response = await fetch(`${API_BASE_URL}/plants`, {
-            method: 'POST',
-            headers: {
-                'Authorization': `Bearer ${token}`,
-            },
-            body: formData,
-        });
+    };
 
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error('서버 응답:', errorText);
-            throw new Error(errorText);
-        }
-
-        Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
-        setModalVisible(false);
-        resetForm();
-        await loadPlantData();
-
-    } catch (e) {
-        console.error(e);
-        Alert.alert("서버 오류", e.message);
-    }
-};
-
-    // 식물 삭제 API 연동 (기존과 동일)
     const deletePlant = (plantId) => {
         Alert.alert("삭제 확인", "정말로 이 식물을 삭제하시겠습니까?", [
             { text: "취소", style: "cancel" },
@@ -248,37 +235,29 @@ const handlePlantSubmit = async () => {
         setSelectedDate(dateStr);
         const token = await getAuthToken();
 
-        // 수정 1: 가장 중요한 인증 수단인 '토큰'의 존재 여부만 확인합니다.
         if (!token) {
             Alert.alert("인증 오류", "로그인이 필요합니다.");
             return;
         }
         
         try {
-            // 서버에서 메모 가져오기 (토큰 사용)
+            // 서버에서 해당 날짜의 메모를 가져옵니다.
             const response = await fetch(`${API_BASE_URL}/growth-logs?date=${dateStr}`, {
                 method: 'GET',
                 headers: { 'Authorization': `Bearer ${token}` },
             });
 
+            // 가져온 메모 내용을 모달의 입력창에 설정합니다.
             const memoFromServer = response.ok ? (await response.json()).memo || '' : '';
             setMemoText(memoFromServer);
 
-            // 화면에 즉시 반영
-            const newMemos = { ...memos, [dateStr]: memoFromServer };
-            setMemos(newMemos);
-            
-            // 수정 2: userId가 있을 경우에만 로컬 저장소(AsyncStorage)에 저장합니다.
-            // 이렇게 하면 userId가 없어도 기능이 멈추지 않습니다.
-            const userId = await getUserId();
-            if (userId) {
-                const storageKey = `memos_${userId}`;
-                await AsyncStorage.setItem(storageKey, JSON.stringify(newMemos));
-            }
+            // ❌ 아래 두 줄을 삭제하여 더 이상 상태를 업데이트하거나 저장하지 않습니다.
+            // const newMemos = { ...memos, [dateStr]: memoFromServer };
+            // setMemos(newMemos);
 
         } catch (e) {
             console.error('Failed to fetch memo.', e);
-            // 서버 통신 실패 시, 기존에 저장된 메모라도 보여줍니다.
+            // 만약 서버 통신에 실패하면, 로컬에 저장된 메모라도 보여줍니다.
             setMemoText(memos[dateStr] || '');
         } finally {
             // 정상적으로 모달을 띄웁니다.
@@ -288,8 +267,6 @@ const handlePlantSubmit = async () => {
 
     const handleMemoSave = async () => {
         const token = await getAuthToken();
-
-        // 수정 1: 인증 확인을 토큰으로만 진행합니다.
         if (!token) {
             Alert.alert("인증 오류", "로그인이 필요합니다.");
             return;
@@ -297,7 +274,6 @@ const handlePlantSubmit = async () => {
         if (!selectedDate) return;
 
         try {
-            // 서버에 메모 저장 (POST 요청)
             const response = await fetch(`${API_BASE_URL}/growth-logs`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
@@ -305,15 +281,21 @@ const handlePlantSubmit = async () => {
             });
             if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
 
-            // 화면에 즉시 반영
-            const newMemos = { ...memos, [selectedDate]: memoText };
-            setMemos(newMemos);
+            // ✅ functional update 방식으로 상태를 안전하게 업데이트합니다.
+            let updatedMemos;
+            setMemos(prevMemos => {
+                updatedMemos = {
+                    ...prevMemos,
+                    [selectedDate]: memoText,
+                };
+                return updatedMemos;
+            });
 
-            // 수정 2: userId가 있을 경우에만 로컬(AsyncStorage)에 저장합니다.
             const userId = await getUserId();
             if (userId) {
                 const storageKey = `memos_${userId}`;
-                await AsyncStorage.setItem(storageKey, JSON.stringify(newMemos));
+                // ✅ 업데이트된 전체 메모 객체를 AsyncStorage에 저장합니다.
+                await AsyncStorage.setItem(storageKey, JSON.stringify(updatedMemos));
             }
 
             setShowModal(false);
@@ -322,7 +304,6 @@ const handlePlantSubmit = async () => {
         }
     };
     
-    // 이하 헬퍼 함수 및 렌더링 로직 (기존과 동일)
     const resetForm = () => { setForm(INITIAL_FORM_STATE); setIsEditing(false); };
     const pickImage = async () => {
         const result = await ImagePicker.launchImageLibraryAsync({
@@ -350,10 +331,8 @@ const handlePlantSubmit = async () => {
         </TouchableOpacity>
     ), [openDetailModal]);
 
-    // JSX 렌더링 (기존과 동일)
     return (
         <View style={styles.container}>
-            {/* Header */}
             <View style={styles.header}>
                 <Text style={styles.title}>Daily Grow</Text>
                 <TouchableOpacity onPress={openAddModal}>
@@ -361,7 +340,6 @@ const handlePlantSubmit = async () => {
                 </TouchableOpacity>
             </View>
 
-            {/* Calendar */}
             <View style={styles.calendarContainer}>
                 <Calendar
                     onDayPress={onDayPress}
@@ -397,7 +375,6 @@ const handlePlantSubmit = async () => {
                 />
             </View>
 
-            {/* Memo Modal */}
             <Modal visible={showModal} transparent={true} animationType="slide" onRequestClose={() => setShowModal(false)}>
                 <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
                     <View style={styles.modalBackdrop}>
@@ -413,7 +390,6 @@ const handlePlantSubmit = async () => {
                 </TouchableWithoutFeedback>
             </Modal>
 
-            {/* Plant List */}
             <View style={styles.plantListContainer}>
                 <FlatList
                     data={plantData}
@@ -423,7 +399,6 @@ const handlePlantSubmit = async () => {
                 />
             </View>
 
-            {/* Plant Add/Edit Modal */}
             <Modal 
               visible={modalVisible} 
               transparent 
@@ -499,7 +474,6 @@ const handlePlantSubmit = async () => {
               </TouchableWithoutFeedback>
             </Modal>
             
-            {/* Detail Modal */}
             <Modal visible={detailVisible} transparent animationType="fade" onRequestClose={() => setDetailVisible(false)}>
                 <Pressable style={styles.modalContainer} onPress={() => setDetailVisible(false)}>
                     <Pressable style={[styles.modalContent, { alignItems: 'center' }]} onPress={(e) => e.stopPropagation()}>
