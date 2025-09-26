@@ -1,11 +1,16 @@
 package com.example.demo.service;
 
-import com.example.demo.model.*;
+import com.example.demo.model.Plant;
+import com.example.demo.model.PlantRecommendationRequestDto;
+import com.example.demo.model.PlantRequestDto;
+import com.example.demo.model.RecommendedPlant;
+import com.example.demo.model.User;
 import com.example.demo.repository.PlantRepository;
+import com.example.demo.repository.RecommendedPlantRepository;
 import com.example.demo.repository.UserRepository;
-import com.example.demo.repository.RecommendedPlantRepository; // ✅ RecommendedPlantRepository import
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.multipart.MultipartFile;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -13,9 +18,14 @@ import org.w3c.dom.NodeList;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class PlantService {
@@ -23,22 +33,34 @@ public class PlantService {
     private final PlantRepository plantRepository;
     private final RestTemplate restTemplate;
     private final UserRepository userRepository;
-    private final RecommendedPlantRepository recommendedPlantRepository; // ✅ 필드 추가
+    private final RecommendedPlantRepository recommendedPlantRepository;
 
     public PlantService(PlantRepository plantRepository, RestTemplate restTemplate, UserRepository userRepository,
                         RecommendedPlantRepository recommendedPlantRepository) {
         this.plantRepository = plantRepository;
         this.restTemplate = restTemplate;
         this.userRepository = userRepository;
-        this.recommendedPlantRepository = recommendedPlantRepository; // ✅ 생성자 주입
+        this.recommendedPlantRepository = recommendedPlantRepository;
     }
 
-    public Plant savePlant(PlantRequestDto dto, User user) {
+    // ✅ 이미지 업로드 로직을 포함한 savePlant 메서드
+    public Plant savePlant(PlantRequestDto dto, MultipartFile imageFile, User user) {
+        String imageUrl = null;
+        if (imageFile != null && !imageFile.isEmpty()) {
+            try {
+                imageUrl = saveImageFile(imageFile);
+            } catch (IOException e) {
+                throw new RuntimeException("Failed to save image file", e);
+            }
+        }
+
         Optional<Plant> optionalPlant = plantRepository.findByUserAndName(user, dto.getName());
 
         if (optionalPlant.isPresent()) {
             Plant existingPlant = optionalPlant.get();
-            existingPlant.setImageUrl(dto.getImageUrl());
+            if (imageUrl != null) {
+                existingPlant.setImageUrl(imageUrl);
+            }
             existingPlant.setWaterCycleDays(dto.getWaterCycleDays());
             existingPlant.setWaterCycleCode(dto.getWaterCycleCode());
             existingPlant.setLightExposureCode(dto.getLightExposureCode());
@@ -47,13 +69,35 @@ public class PlantService {
             Plant newPlant = new Plant(
                     user,
                     dto.getName(),
-                    dto.getImageUrl(),
+                    imageUrl,
                     dto.getWaterCycleDays(),
                     dto.getWaterCycleCode(),
                     dto.getLightExposureCode()
             );
             return plantRepository.save(newPlant);
         }
+    }
+
+    // ✅ 이미지 파일을 로컬에 저장하고 URL을 반환하는 프라이빗 메서드
+    private String saveImageFile(MultipartFile imageFile) throws IOException {
+        String uploadDir = "src/main/resources/static/images/";
+        Path uploadPath = Paths.get(uploadDir);
+
+        if (!Files.exists(uploadPath)) {
+            Files.createDirectories(uploadPath);
+        }
+
+        String originalFilename = imageFile.getOriginalFilename();
+        String fileExtension = "";
+        if (originalFilename != null && originalFilename.contains(".")) {
+            fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
+        }
+        String uniqueFilename = UUID.randomUUID().toString() + fileExtension;
+
+        Path filePath = uploadPath.resolve(uniqueFilename);
+        Files.copy(imageFile.getInputStream(), filePath);
+
+        return "/images/" + uniqueFilename;
     }
 
     public List<Plant> getPlantsByUser(User user) {
@@ -74,7 +118,6 @@ public class PlantService {
         return false;
     }
 
-    // ✅ saveRecommendedPlants 메서드 수정
     public List<RecommendedPlant> saveRecommendedPlants(List<Plant> recommendedPlants, User user) {
         if (user.getId() == null) {
             throw new IllegalArgumentException("User ID is null. Cannot save recommended plants.");
@@ -99,7 +142,6 @@ public class PlantService {
         return savedPlants;
     }
 
-    // ✅ 추천 식물 조회 메서드 추가
     public List<RecommendedPlant> getSavedRecommendedPlants(User user) {
         return recommendedPlantRepository.findByUserId(user.getId());
     }
