@@ -89,7 +89,7 @@ const IOTSettingsScreen = ({ navigation }) => {
   const [ssid, setSsid] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!ssid.trim()) {
       return Alert.alert('알림', '와이파이 아이디(SSID)를 입력하세요.');
     }
