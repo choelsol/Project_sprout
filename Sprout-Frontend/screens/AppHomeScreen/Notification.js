@@ -1,82 +1,122 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, Image, Alert, ScrollView } from 'react-native';
-import styles from '../../styles/NotificationStyles';
+import {
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  Image,
+  View,
+  ActivityIndicator,
+  Alert,
+} from 'react-native';
+// 1. import 변경: 'react-native-image-picker' 대신 'expo-image-picker'를 사용합니다.
+import * as ImagePicker from 'expo-image-picker';
+import axios from 'axios';
 
-const NotificationPage = ({ navigation }) => {
-  const [notifications, setNotifications] = useState([
-    { id: 1, title: '온도 알림', content: '온도가 너무 높습니다. 식물을 시원한 곳으로 옮겨주세요.', time: '2025-03-12 10:30', read: false },
-    { id: 2, title: '습도 알림', content: '습도가 너무 낮습니다. 물을 주어야 합니다.', time: '2025-03-12 11:00', read: false },
-    { id: 3, title: 'LED 상태 알림', content: 'LED가 꺼졌습니다.', time: '2025-03-12 12:15', read: true },
-    { id: 4, title: '조도 알림', content: '조도가 너무 낮습니다. LED를 켜주세요', time: '2025-03-12 13:30', read: false },
-    { id: 5, title: '기타 알림', content: '기타 시스템 오류 발생.', time: '2025-03-12 14:00', read: false },
-    { id: 6, title: '습도 알림', content: '습도가 너무 높습니다 물을 그만주셔도 돼요.', time: '2025-03-12 16:00', read: true },    { id: 8, title: '조도 알림', content: '조도가 너무 높습니다. LED를 키실 필요가 없어요.', time: '2025-03-12 18:15', read: false },
-    { id: 7, title: '기타 알림', content: '기타 시스템 오류 발생. 기기 확인이 필요합니다,', time: '2025-03-12 19:00', read: false },
-  ]);
+const PLANT_ID_API_KEY = 'nZiN6mNOnRxP0DRJdflQzENP8G6PBEOzWj2MHrAV3tq4BaahyI';
 
-  const handleBackPress = () => navigation.goBack();
+const App = () => {
+  const [imageUri, setImageUri] = useState(null);
+  const [plantInfo, setPlantInfo] = useState(null);
+  const [loading, setLoading] = useState(false);
 
-  const handleDeleteNotification = (id) => {
-    setNotifications(notifications.filter(notification => notification.id !== id));
-    Alert.alert('알림 삭제', '알림이 삭제되었습니다.');
+  // 2. 카메라 실행 함수 전체 변경: expo-image-picker 방식에 맞게 수정합니다.
+  const handleOpenCamera = async () => {
+    // 2-1. 카메라 접근 권한을 요청합니다.
+    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
+
+    if (permissionResult.granted === false) {
+      Alert.alert("권한 필요", "앱에서 카메라를 사용하려면 권한을 허용해야 합니다.");
+      return;
+    }
+
+    // 2-2. 카메라를 실행합니다.
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      quality: 1,
+    });
+
+    // 2-3. 사용자가 사진 선택을 취소하지 않았다면 이미지를 처리합니다.
+    if (!result.canceled) {
+      setImageUri(result.assets[0].uri);
+      identifyPlant(result.assets[0].uri);
+    }
   };
 
-  const handleReadNotification = (id) => {
-    setNotifications(
-      notifications.map(notification => 
-        notification.id === id ? { ...notification, read: true } : notification
-      )
-    );
+
+  // Plant.id API로 식물 정보 요청 함수 (이 부분은 수정할 필요 없습니다)
+  const identifyPlant = async (uri) => {
+    if (!uri) return;
+    setLoading(true);
+    setPlantInfo(null);
+
+    const formData = new FormData();
+    formData.append('images', {
+      uri: uri,
+      type: 'image/jpeg',
+      name: 'plant.jpg',
+    });
+
+    try {
+      const { data } = await axios.post(
+        'https://api.plant.id/v2/identify',
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+            'Api-Key': PLANT_ID_API_KEY,
+          },
+        }
+      );
+
+      if (data.suggestions && data.suggestions.length > 0) {
+        setPlantInfo(data.suggestions[0]);
+      } else {
+        Alert.alert('인식 실패', '식물 정보를 찾을 수 없습니다.');
+      }
+    } catch (error) {
+      console.error('API Error: ', error.response ? error.response.data : error.message);
+      Alert.alert('오류', '식물 정보를 가져오는 데 실패했습니다.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <View style={styles.container}>
-      {/* 상단 헤더 */}
-      <View style={styles.header}>
-        <TouchableOpacity onPress={handleBackPress}>
-          <Image
-            source={require('../../assets/back_icon2.png')} // back_icon2.png 경로
-            style={styles.backButton}
-          />
-        </TouchableOpacity>
-        <Text style={styles.headerText}>알림</Text>
-      </View>
-
-      {/* 알림 목록을 ScrollView로 감싸서 스크롤 가능하게 만듦 */}
-      <ScrollView contentContainerStyle={styles.notificationsContainer}>
-        {notifications.map(notification => (
-          <View
-            key={notification.id}
-            style={[
-              styles.notificationCard,
-              { backgroundColor: notification.read ? '#F1F1F1' : '#E3F2E1' }, // 읽음/안읽음 색상 구분
-            ]}
-          >
-            <View>
-              <Text style={styles.notificationTitle}>{notification.title}</Text>
-              <Text style={styles.notificationContent}>{notification.content}</Text>
-              <Text style={styles.notificationTime}>{notification.time}</Text>
-            </View>
-
-            <View style={styles.notificationActions}>
-              <TouchableOpacity 
-                style={styles.readButton}
-                onPress={() => handleReadNotification(notification.id)}
-              >
-                <Text style={styles.buttonText}>읽음</Text>
-              </TouchableOpacity>
-              <TouchableOpacity 
-                style={styles.deleteButton}
-                onPress={() => handleDeleteNotification(notification.id)}
-              >
-                <Text style={styles.buttonText}>삭제</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        ))}
-      </ScrollView>
-
-    </View>
+    <SafeAreaView style={styles.container}>
+      <Text style={styles.title}>🌱 식물 인식 AI</Text>
+      <TouchableOpacity style={styles.button} onPress={handleOpenCamera}>
+        <Text style={styles.buttonText}>카메라로 식물 촬영하기</Text>
+      </TouchableOpacity>
+      {imageUri && <Image source={{ uri: imageUri }} style={styles.image} />}
+      {loading && <ActivityIndicator size="large" color="#006400" />}
+      {plantInfo && (
+        <View style={styles.resultContainer}>
+          <Text style={styles.resultTitle}>✨ 인식 결과 ✨</Text>
+          <Text style={styles.resultText}>
+            이름: <Text style={styles.plantName}>{plantInfo.plant_name}</Text>
+          </Text>
+          <Text style={styles.resultText}>
+            확률: {(plantInfo.probability * 100).toFixed(2)}%
+          </Text>
+        </View>
+      )}
+    </SafeAreaView>
   );
 };
 
-export default NotificationPage;
+// --- 스타일 코드는 여기에 붙여넣으세요 (이전 답변 참고) ---
+const styles = StyleSheet.create({
+  container: { flex: 1, alignItems: 'center', backgroundColor: '#F5FCFF', padding: 20 },
+  title: { fontSize: 24, fontWeight: 'bold', marginVertical: 20 },
+  button: { backgroundColor: '#228B22', padding: 15, borderRadius: 10, marginBottom: 20 },
+  buttonText: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold' },
+  image: { width: 300, height: 300, borderRadius: 10, marginBottom: 20 },
+  resultContainer: { marginTop: 20, padding: 20, backgroundColor: '#FFFFFF', borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 5 },
+  resultTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 10 },
+  resultText: { fontSize: 16, marginBottom: 5 },
+  plantName: { fontWeight: 'bold', color: '#006400' }
+});
+
+export default App;

@@ -1,3 +1,47 @@
+// {
+//   "expo": {
+//     "name": "SproutTest",
+//     "slug": "SproutTest",
+//     "version": "1.0.0",
+//     "orientation": "portrait",
+//     "icon": "./assets/icon.png",
+//     "userInterfaceStyle": "light",
+//     "newArchEnabled": true,
+//     "plugins": [
+//       "expo-audio",
+//       "expo-web-browser"
+//     ],
+//     "splash": {
+//       "image": "./assets/splash-icon.png",
+//       "resizeMode": "contain",
+//       "backgroundColor": "#ffffff"
+//     },
+//     "ios": {
+//       "supportsTablet": true,
+//       "bundleIdentifier": "com.yourname.sprouttest",
+//       "buildNumber": "1.0.0",
+//       "infoPlist": {
+//         "UIBackgroundModes": [
+//           "fetch",
+//           "location"
+//         ]
+//       }
+//     },
+//     "android": {
+//       "adaptiveIcon": {
+//         "foregroundImage": "./assets/adaptive-icon.png",
+//         "backgroundColor": "#ffffff"
+//       },
+//       "permissions": [
+//         "android.permission.VIBRATE"
+//       ]
+//     },
+//     "web": {
+//       "favicon": "./assets/favicon.png"
+//     }
+//   }
+// }
+
 {
   "expo": {
     "name": "SproutTest",
@@ -9,7 +53,13 @@
     "newArchEnabled": true,
     "plugins": [
       "expo-audio",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "식물 인식을 위해 카메라 접근 권한이 필요합니다."
+        }
+      ]
     ],
     "splash": {
       "image": "./assets/splash-icon.png",
@@ -24,7 +74,8 @@
         "UIBackgroundModes": [
           "fetch",
           "location"
-        ]
+        ],
+        "NSCameraUsageDescription": "식물 인식을 위해 카메라 접근 권한이 필요합니다."
       }
     },
     "android": {
@@ -33,7 +84,8 @@
         "backgroundColor": "#ffffff"
       },
       "permissions": [
-        "android.permission.VIBRATE"
+        "android.permission.VIBRATE",
+        "android.permission.CAMERA"
       ]
     },
     "web": {
