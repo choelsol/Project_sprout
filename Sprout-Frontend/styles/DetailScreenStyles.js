@@ -6,17 +6,17 @@ const styles = StyleSheet.create({
         flex: 1,
         padding: 12,
         flexGrow: 1,
-        backgroundColor: '#12491E',
+        backgroundColor: '#405623',
     },
     backButton: {
         position: 'absolute',
-        marginTop: 45, // 버튼 위치 조정
-        left: 5,
+        marginTop: 25, // 버튼 위치 조정
+        left: -5,
         zIndex: 1, 
     },
     backButtonImage: {
-        width: 25,
-        height: 25,
+        width: 45,
+        height: 45,
     },
     imageContainer: {
         alignItems: 'center', 
@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
         borderTopRightRadius: 45, 
         borderBottomLeftRadius: 45, 
         borderBottomRightRadius: 45, 
-        backgroundColor: '#235C1F',  // 배경색 추가
+        backgroundColor: '#344221',  // 배경색 추가
         padding: 10,
         marginTop: 10,
         marginBottom: 20,
@@ -48,11 +48,11 @@ const styles = StyleSheet.create({
     },
     detailContainer: {
         borderRadius: 45,
-        backgroundColor: '#77CB4A',  // 배경색 추가
+        backgroundColor: '#E9EAC7',  // 배경색 추가
         padding: 15,
     },
     detailBox: {
-        backgroundColor: '#E3F7D9',  // 박스 배경색
+        backgroundColor: '#FBFBEA',  // 박스 배경색
         borderRadius: 40,  // 각 박스의 radius
         padding: 10,
         marginBottom: 10,
@@ -63,10 +63,10 @@ const styles = StyleSheet.create({
         elevation: 3,  // 안드로이드에서 그림자 적용
     },
     detailText: {
-        color: '#235C1F',
+        color: '#344221',
         fontWeight: '500', 
         marginBottom: 10,
-        fontSize: 19,
+        fontSize: 20,
         textAlign: 'center',
     },
 });

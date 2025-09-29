@@ -176,15 +176,16 @@ const SearchScreen = ({ navigation }) => {
           <TextInput
             style={[styles.input, { paddingLeft: 20 }]}
             placeholder="식물명을 입력하세요 (최소 두 글자)"
-            placeholderTextColor="#478C21"
+            placeholderTextColor="#FBFBEA"
             value={sText}
             onChangeText={setSText} // debounce 제거, 즉각적인 클라이언트 필터링
           />
-          <TouchableOpacity style={styles.searchButton} onPress={() => { /* 버튼 기능은 현재 불필요 */ }}>
-            <Text style={styles.searchButtonText}>검색</Text>
-          </TouchableOpacity>
+          
           <TouchableOpacity style={styles.conditionButton} onPress={() => setShowFilters(true)}>
             <Text style={styles.conditionButtonText}>+</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.searchButton} onPress={() => { /* 버튼 기능은 현재 불필요 */ }}>
+            <Text style={styles.searchButtonText}>검색</Text>
           </TouchableOpacity>
         </View>
 

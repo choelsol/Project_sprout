@@ -52,15 +52,17 @@ const SoilMoistureChart = () => {
         <Svg width={200} height={200} style={{ transform: [{ rotate: '-90deg' }] }}>
           {/* 배경 원 */}
           <Circle
-            cx="100" cy="100" r={radius}
-            stroke="#E9F7E2"
+            stroke="#E9EAC7"
             strokeWidth={strokeWidth}
-            fill="transparent"
+            fill="#E9EAC7"
+            cx="100"
+            cy="100"
+            r={radius}
           />
           {/* 진행 원 */}
           <Circle
             cx="100" cy="100" r={radius}
-            stroke="#32720F"
+            stroke="#344221"
             strokeWidth={strokeWidth}
             fill="transparent" // 배경을 투명하게 하여 겹치지 않게 함
             strokeDasharray={circumference}

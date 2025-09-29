@@ -399,8 +399,8 @@ const handlePlantSubmit = async () => {
                   <Pressable onPress={(e) => e.stopPropagation()}>
                     <ScrollView contentContainerStyle={styles.modalContent}>
                       <Text style={styles.modalTitle}>{isEditing ? '식물 정보 수정' : '새 식물 등록'}</Text>
-                      
-                      <TouchableOpacity onPress={pickImage} style={styles.imageTouchable}>
+
+                                            <TouchableOpacity onPress={pickImage} style={styles.imageTouchable}>
                         {form.image ? (
                           <Image source={{ uri: form.image }} style={styles.imagePreview} />
                         ) : (

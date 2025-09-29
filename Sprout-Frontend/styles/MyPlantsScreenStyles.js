@@ -1,7 +1,7 @@
 import { StyleSheet, Dimensions } from 'react-native';
 
 const screenWidth = Dimensions.get("window").width;
-const iconSize = screenWidth * 0.164;
+const iconSize = screenWidth * 0.132;
 
 const circleSize = screenWidth * 0.66;
 const imageSize = circleSize * 0.75;
@@ -10,7 +10,7 @@ const imageTopMargin = circleSize * (55 / 310);
 export default StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#77CB4A",
+    backgroundColor: "#FBFBEA", // 배경 기본 색상
     alignItems: "center",
     justifyContent: "center",
   },
@@ -28,7 +28,7 @@ export default StyleSheet.create({
     width: circleSize,
     height: circleSize,
     borderRadius: circleSize / 2,
-    backgroundColor: "#E9F7E2",
+    backgroundColor: "#E9EAC7",
     alignItems: "center",
     justifyContent: "center",
   },
@@ -57,21 +57,21 @@ export default StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 30,
-    backgroundColor: '#E9F7E2',
+    backgroundColor: '#E9EAC7',
     alignItems: 'center',
     justifyContent: 'center',
   },
   button: {
-    width: 30,
-    height: 30,
+    width: 40,
+    height: 40,
     borderRadius: 20,
-    backgroundColor: '#4C9923',
+    backgroundColor: '#E9EAC7',
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 22,
+    color: '#405623',
+    fontSize: 35,
     fontWeight: 'bold',
     textAlign: 'center',
     textAlignVertical: 'center',
@@ -80,13 +80,13 @@ export default StyleSheet.create({
   labelContainer: {
     position: "absolute",
     top: 15,
-    backgroundColor: "#4C9923",
+    backgroundColor: "#405623",
     paddingHorizontal: 10,
     paddingVertical: 3,
-    borderRadius: 15,
+    borderRadius: 30,
   },
   label: {
-    color: "#E9F7E2",
+    color: "#ffffffff",
     fontWeight: "bold",
   },
   chartWrapper: {
@@ -94,7 +94,7 @@ export default StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     marginVertical: 30,
-    backgroundColor: "#4C9923",
+    backgroundColor: "#405623",
     borderRadius: 250,
     padding: 10,
     elevation: 4,
@@ -110,15 +110,17 @@ export default StyleSheet.create({
   },
   sideMenuBar: {
     position: "absolute",
-    backgroundColor: "#4C9923",
-    borderRadius: 60,
+    backgroundColor: "#405623",
+    borderRadius: 55,
     alignItems: "center",
     justifyContent: "center",
-    paddingVertical: 3,
+    paddingVertical: 2.3,
+    paddingHorizontal: 4,
+    
   },
   menuButton: {
-    width: screenWidth * 0.16,
-    height: screenWidth * 0.13,
+    width: screenWidth * 0.154,
+    height: screenWidth * 0.145,
     borderRadius: screenWidth * 0.06,
     alignItems: "center",
     justifyContent: "center",
@@ -127,6 +129,11 @@ export default StyleSheet.create({
   menuIcon: {
     width: iconSize,
     height: iconSize,
+    resizeMode: "contain",
+  },
+  menuIcon2: {
+    width: iconSize*1.2,
+    height: iconSize*1.2,
     resizeMode: "contain",
   },
   // 커스텀 Modal 스타일

@@ -23,7 +23,7 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
             onPress={() => navigation.navigate(route.name)}
           >
             {options.tabBarIcon
-              ? options.tabBarIcon({ focused: isFocused, color: isFocused ? '#FFFFFF' : '#12491E' })
+              ? options.tabBarIcon({ focused: isFocused, color: isFocused ? '#FFFFFF' : '#212915ff' })
               : null}
           </TouchableOpacity>
         );

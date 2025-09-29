@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 const styles = StyleSheet.create({
   tabBarContainer: {
     flexDirection: 'row',
-    backgroundColor: '#4C9923',
+    backgroundColor: '#405623',
     height: 77,
     borderRadius: 38,
     marginHorizontal: 3,
@@ -30,7 +30,7 @@ const styles = StyleSheet.create({
     transform: [{ scale: 1.1 }],
   },
   activeTabBox: {
-    backgroundColor: '#32720F',
+    backgroundColor: '#DBDEAF',
     borderRadius: 35,
     height: 60,
     bottom: 10,

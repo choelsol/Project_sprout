@@ -23,13 +23,13 @@ const styles = StyleSheet.create({
     position: "absolute",
     fontSize: 35, // 글씨 크기 조정
     fontWeight: "bold",
-    color: "#12491E",
+    color: "#344221",
   },
   tempBox: {
     position: 'absolute',
     right: -97, // 원의 왼편에 위치
     bottom: 90, // 원과 수평 맞추기
-    backgroundColor: '#32720F', // 배경색
+    backgroundColor: '#E9EAC7', // 배경색
     paddingHorizontal: 7.5,
     paddingVertical: 4.5,
     borderRadius: 60,
@@ -39,7 +39,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: 'Roboto',
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: '#344221',
   },
 });
 

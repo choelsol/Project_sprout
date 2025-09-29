@@ -9,6 +9,7 @@ const styles = StyleSheet.create({
     height: 200,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: '#',
   },
   chartCenter: {
     position: 'absolute',
@@ -18,13 +19,13 @@ const styles = StyleSheet.create({
   chartText: {
     fontSize: 35,
     fontWeight: 'bold',
-    color: '#12491E',
+    color: '#ffffffff',
   },
   tempBox: {
     position: 'absolute',
     left: -93, // 원의 왼편에 위치
     top: 76, // 원과 수평 맞추기
-    backgroundColor: '#32720F', // 배경색
+    backgroundColor: '#344221', // 배경색
     paddingHorizontal: 7.5,
     paddingVertical: 4.5,
     borderRadius: 60,
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
   tempText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: '#FFFFFF',
+    color: '#ffffffff',
   },
 });
 

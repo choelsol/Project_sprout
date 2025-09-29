@@ -77,8 +77,8 @@ export default function MyPlantsScreen({ navigation }) {
           <Pressable
             style={[
               styles.imageContainer,
-              { borderColor: image ? "#4C9923" : "#E9F7E2" }
-            ]}
+              { borderColor: image ? "#E9EAC7" : "#E9EAC7" }
+            ]}E9EAC7
             onPress={handleImageTap}
           >
             {image ? (
@@ -116,13 +116,13 @@ export default function MyPlantsScreen({ navigation }) {
           style={styles.menuButton}
           onPress={() => navigation.navigate('Notification')}
         >
-          <Image source={require("../../assets/message.png")} style={styles.menuIcon} />
+          <Image source={require("../../assets/AI.png")} style={styles.menuIcon} />
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.menuButton}
           onPress={() => navigation.navigate('Iot')}
         >
-          <Image source={require("../../assets/IOT.png")} style={styles.menuIcon} />
+          <Image source={require("../../assets/IOT.png")} style={styles.menuIcon2} />
         </TouchableOpacity>
       </View>
 

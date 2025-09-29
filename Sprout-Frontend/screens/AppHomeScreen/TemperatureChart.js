@@ -51,16 +51,16 @@ const TemperatureChart = () => {
       <Svg width={200} height={200} style={{ transform: [{ rotate: '-90deg' }] }}>
         {/* 배경 원 */}
         <Circle
-          stroke="#E9F7E2"
+          stroke="#344221"
           strokeWidth={strokeWidth}
-          fill="transparent"
+          fill="#344221"
           cx="100"
           cy="100"
           r={radius}
         />
         {/* 진행률 원 */}
         <Circle
-          stroke="#32720F"
+          stroke="#ffffffff"
           strokeWidth={strokeWidth}
           fill="transparent"
           cx="100"

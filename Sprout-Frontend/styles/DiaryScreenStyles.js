@@ -4,11 +4,11 @@ import { StyleSheet } from 'react-native';
 // 스타일 동일 + 추가 스타일 유지
 const styles = StyleSheet.create({
   container: {
-    flex: 1, backgroundColor: '#8DE55D'
+    flex: 1, backgroundColor: '#FEF9E4'
   },
   header: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    padding: 20, backgroundColor: '#4CAF50', borderRadius: 60, margin: 65,
+    padding: 20, backgroundColor: '#405623', borderRadius: 60, margin: 65,
     marginBottom: 20, width: '90%', alignSelf: 'center'
   },
   title: {
@@ -36,11 +36,13 @@ const styles = StyleSheet.create({
   },
   modalContainer: {
     flex: 1, justifyContent: 'center', alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)'
+    backgroundColor: 'rgba(0,0,0,0.5)',
+    
   },
   modalContent: {
-    width: 300, padding: 20, backgroundColor: 'white',
-    borderRadius: 20
+    width: 300, padding: 15, backgroundColor: 'white',
+    borderRadius: 20, top:50
+    
   },
   modalTitle: {
     fontSize: 18, fontWeight: 'bold', marginBottom: 10
@@ -57,7 +59,7 @@ const styles = StyleSheet.create({
     alignItems: 'center', marginRight: 5, marginTop: 10
   },
   addButton: {
-    flex: 1, backgroundColor: '#4CAF50', padding: 10,
+    flex: 1, backgroundColor: '#405623', padding: 10,
     borderRadius: 5, alignItems: 'center', marginLeft: 5, marginTop: 10
   },
   buttonText: {
@@ -306,7 +308,7 @@ observationText: {
   padding: 10,
   borderRadius: 8,
   borderLeftWidth: 3,
-  borderLeftColor: '#4CAF50',
+  borderLeftColor: '#405623',
 },
 
 plantCardActions: {
@@ -322,12 +324,12 @@ editButton: {
   paddingVertical: 8,
   borderRadius: 20,
   borderWidth: 1,
-  borderColor: '#4CAF50',
+  borderColor: '#405623',
 },
 
 editButtonText: {
   marginLeft: 5,
-  color: '#4CAF50',
+  color: '#405623',
   fontWeight: '500',
 },
 
