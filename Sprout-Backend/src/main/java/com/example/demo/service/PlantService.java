@@ -147,8 +147,8 @@ public class PlantService {
 
     public List<Plant> recommendPlants(PlantRecommendationRequestDto dto) {
         String light = dto.getLightChkVal();
-        String growthStyle = dto.getGrwhstleChkVal();
-        String water = dto.getWaterCycleSel();
+        String growthStyle = dto.getGrowthWhistleChkVal(); // ✅ 이 부분의 메서드명이 수정되었습니다.
+        String water = dto.getWaterCycleSel(); // ✅ 이 부분의 메서드명은 DTO와 일치합니다.
 
         String apiUrl = "http://api.nongsaro.go.kr/service/garden/gardenList"
                 + "?apiKey=" + "20250228AE7XDRGIMGFOSM9SITT2OQ"

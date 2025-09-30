@@ -7,6 +7,6 @@ import lombok.Setter;
 @Setter
 public class PlantRecommendationRequestDto {
     private String lightChkVal;
-    private String grwhstleChkVal;
+    private String growthWhistleChkVal;
     private String waterCycleSel;
 }
