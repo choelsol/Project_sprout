@@ -43,41 +43,54 @@ public class PlantService {
         this.recommendedPlantRepository = recommendedPlantRepository;
     }
 
-    // 이미지 업로드 로직을 포함한 savePlant 메서드
+    // ✅ 이미지 업로드 로직과 ID를 기준으로 수정/등록 로직을 포함한 savePlant 메서드
     public Plant savePlant(PlantRequestDto dto, MultipartFile imageFile, User user) {
-        String imageUrl = dto.getImageUrl(); // DTO에서 이미지 URL을 가져오는 로직 추가
+        String imageUrl = null;
         if (imageFile != null && !imageFile.isEmpty()) {
             try {
                 imageUrl = saveImageFile(imageFile);
             } catch (IOException e) {
                 throw new RuntimeException("Failed to save image file", e);
             }
-        }
-
-        Optional<Plant> optionalPlant = plantRepository.findByUserAndName(user, dto.getName());
-
-        if (optionalPlant.isPresent()) {
-            Plant existingPlant = optionalPlant.get();
-            if (imageUrl != null) {
-                existingPlant.setImageUrl(imageUrl);
-            }
-            existingPlant.setWaterCycleDays(dto.getWaterCycleDays());
-            existingPlant.setWaterCycleCode(dto.getWaterCycleCode());
-            existingPlant.setLightExposureCode(dto.getLightExposureCode());
-            return plantRepository.save(existingPlant);
         } else {
-            Plant newPlant = new Plant(
-                    user,
-                    dto.getName(),
-                    imageUrl,
-                    dto.getWaterCycleDays(),
-                    dto.getWaterCycleCode(),
-                    dto.getLightExposureCode()
-            );
-            return plantRepository.save(newPlant);
+            // 이미지 파일이 없는 경우 DTO의 URL을 사용 (수정 시)
+            imageUrl = dto.getImageUrl();
         }
+
+        // ID가 있으면 수정, 없으면 등록 로직
+        if (dto.getId() != null) {
+            Optional<Plant> optionalPlant = plantRepository.findById(dto.getId());
+
+            if (optionalPlant.isPresent()) {
+                Plant existingPlant = optionalPlant.get();
+                if (!existingPlant.getUser().getId().equals(user.getId())) {
+                    throw new SecurityException("User not authorized to update this plant.");
+                }
+
+                if (imageUrl != null) {
+                    existingPlant.setImageUrl(imageUrl);
+                }
+                existingPlant.setName(dto.getName());
+                existingPlant.setWaterCycleDays(dto.getWaterCycleDays());
+                existingPlant.setWaterCycleCode(dto.getWaterCycleCode());
+                existingPlant.setLightExposureCode(dto.getLightExposureCode());
+                return plantRepository.save(existingPlant);
+            }
+        }
+
+        // 새로 등록 로직 (ID가 없거나 기존 식물을 찾지 못했을 경우)
+        Plant newPlant = new Plant(
+                user,
+                dto.getName(),
+                imageUrl,
+                dto.getWaterCycleDays(),
+                dto.getWaterCycleCode(),
+                dto.getLightExposureCode()
+        );
+        return plantRepository.save(newPlant);
     }
 
+    // ✅ 이미지 파일을 로컬에 저장하고 URL을 반환하는 프라이빗 메서드
     private String saveImageFile(MultipartFile imageFile) throws IOException {
         String uploadDir = "src/main/resources/static/images/";
         Path uploadPath = Paths.get(uploadDir);
@@ -147,8 +160,8 @@ public class PlantService {
 
     public List<Plant> recommendPlants(PlantRecommendationRequestDto dto) {
         String light = dto.getLightChkVal();
-        String growthStyle = dto.getGrowthWhistleChkVal(); // ✅ 이 부분의 메서드명이 수정되었습니다.
-        String water = dto.getWaterCycleSel(); // ✅ 이 부분의 메서드명은 DTO와 일치합니다.
+        String growthStyle = dto.getGrwhstleChkVal();
+        String water = dto.getWaterCycleSel();
 
         String apiUrl = "http://api.nongsaro.go.kr/service/garden/gardenList"
                 + "?apiKey=" + "20250228AE7XDRGIMGFOSM9SITT2OQ"

@@ -23,8 +23,8 @@ public class PlantController {
         this.plantService = plantService;
     }
 
-    // 식물 등록/수정 API: multipart/form-data를 받아 이미지와 DTO를 처리
-    @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    // ✅ 이미지 업로드 기능을 포함한 식물 등록/수정 API
+    @PostMapping(consumes = { MediaType.MULTIPART_FORM_DATA_VALUE })
     public Plant registerOrUpdatePlant(
             @RequestPart("dto") PlantRequestDto dto,
             @RequestPart(value = "imageFile", required = false) MultipartFile imageFile,
