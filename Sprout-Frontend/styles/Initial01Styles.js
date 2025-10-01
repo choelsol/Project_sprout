@@ -62,11 +62,30 @@ const styles = StyleSheet.create({
         left: width * 0.07,
         zIndex: 2,
     },
-    buttonContainer: {
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        paddingVertical: height * -0.01,
+
+     // ✅ 버튼들을 감싸는 컨테이너 (변경 없음)
+    buttonContainer2: {
+        flexDirection: 'row',       // 버튼들을 가로 방향으로 정렬
+        flexWrap: 'wrap',           // 컨테이너 너비를 넘어가면 다음 줄로 자동 줄바꿈
+        justifyContent: 'space-around', // 버튼들 사이에 균등한 여백을 생성
+        alignItems: 'center',       // 버튼들을 세로 중앙에 위치
+        paddingHorizontal: 10,      // 좌우 내부 여백
+        bottom: 200
+    },
+
+    // ✅ 6개 버튼 각각에 적용할 스타일
+    gridButton: {
+        // ✅ 변경된 부분: 한 줄에 2개씩 배치되도록 너비를 50%에 가깝게 수정
+        width: '45%',               
+        alignItems: 'center',       // 버튼 내부 컨텐츠 중앙 정렬
+        marginBottom: 10,           // 각 버튼의 하단 여백 (행 간의 간격)
+    },
+    
+    // ✅ 버튼 안의 이미지 스타일 (변경 없음)
+    buttonImage: {
+        width: 80,
+        height: 80,
+        resizeMode: 'contain',
     },
     button1: {
         justifyContent: "center",
@@ -94,11 +113,11 @@ const styles = StyleSheet.create({
         bottom: Platform.OS === 'ios' ? height * -0.22 : height * -0.30,
     },
 
-    buttonContainer3: {
+    buttonContainer: {
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        marginTop: Platform.OS === 'ios' ? height * -0.1 : height * -0.55,
+        marginTop: Platform.OS === 'ios' ? height * -0.05 : height * -0.2,
     },
     button3_1: {
         justifyContent: "center",

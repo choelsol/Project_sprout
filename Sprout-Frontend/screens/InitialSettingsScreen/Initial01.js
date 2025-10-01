@@ -93,22 +93,35 @@ const Initial01 = () => {
                 </View>
 
                 {/* 3번째 페이지 */}
-                <View key="3" style={styles.page}>
-                    <Text style={styles.pageText}>어떤 모양의 식물을</Text>
-                    <Text style={styles.pageText2}>키우고 싶으세요?</Text>
-                    <View style={styles.buttonContainer}>
-                        <TouchableOpacity style={styles.button1} onPress={() => goToNextPage(3)}>
-                            <Image source={require("../../assets/Lowbt.png")} style={styles.buttonImage} />
-                        </TouchableOpacity>
-                        <TouchableOpacity style={styles.button2} onPress={() => goToNextPage(3)}>
-                            <Image source={require("../../assets/Midbt.png")} style={styles.buttonImage} />
-                        </TouchableOpacity>
-                        <TouchableOpacity style={styles.button3} onPress={() => goToNextPage(3)}>
-                            <Image source={require("../../assets/Highbt.png")} style={styles.buttonImage} />
-                        </TouchableOpacity>
-                    </View>
-                </View>
+            <View key="3">
+                <Text style={styles.pageText}>어떤 모양의 식물을</Text>
+                <Text style={styles.pageText2}>키우고 싶으세요?</Text>
+                
+                {/* 3열 2행 스타일이 적용된 버튼 컨테이너 */}
+                <View style={styles.buttonContainer2}>
+                    {/* 1행 */}
+                    <TouchableOpacity style={styles.gridButton} onPress={() => goToNextPage(3)}>
+                        <Image source={require("../../assets/outdoorBt.png")} style={styles.buttonImage} />
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.gridButton} onPress={() => goToNextPage(3)}>
+                        <Image source={require("../../assets/outdoorBt.png")} style={styles.buttonImage} />
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.gridButton} onPress={() => goToNextPage(3)}>
+                        <Image source={require("../../assets/outdoorBt.png")} style={styles.buttonImage} />
+                    </TouchableOpacity>
 
+                    {/* 2행 */}
+                    <TouchableOpacity style={styles.gridButton} onPress={() => goToNextPage(3)}>
+                        <Image source={require("../../assets/outdoorBt.png")} style={styles.buttonImage} />
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.gridButton} onPress={() => goToNextPage(3)}>
+                        <Image source={require("../../assets/outdoorBt.png")} style={styles.buttonImage} />
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.gridButton} onPress={() => goToNextPage(3)}>
+                        <Image source={require("../../assets/outdoorBt.png")} style={styles.buttonImage} />
+                    </TouchableOpacity>
+                </View>
+            </View>
 
                 {/* 4번째 페이지 */}
                 <View key="4" style={styles.page}>
