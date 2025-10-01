@@ -1,5 +1,6 @@
 package com.example.demo.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore; // ✅ import 추가
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -14,6 +15,7 @@ public class GrowthLog {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
+    @JsonIgnore // ✅ JSON으로 변환할 때 이 필드를 무시하도록 설정
     private User user;
 
     @Column(columnDefinition = "TEXT", nullable = false)

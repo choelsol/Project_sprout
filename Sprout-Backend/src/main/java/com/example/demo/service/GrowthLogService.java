@@ -7,6 +7,7 @@ import com.example.demo.repository.GrowthLogRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -24,7 +25,6 @@ public class GrowthLogService {
         if (optionalLog.isPresent()) {
             GrowthLog existingLog = optionalLog.get();
             if (dto.getMemo() == null || dto.getMemo().trim().isEmpty()) {
-                // 빈 내용이면 기존 메모 삭제
                 growthLogRepository.delete(existingLog);
             } else {
                 existingLog.setMemo(dto.getMemo());
@@ -35,12 +35,15 @@ public class GrowthLogService {
                 GrowthLog newLog = new GrowthLog(user, dto.getMemo(), dto.getLogDate());
                 growthLogRepository.save(newLog);
             }
-            // 새로 만들려는 메모가 빈 내용이면 아무 동작 안 함
         }
     }
 
-    // 특정 날짜 메모 조회
     public Optional<GrowthLog> getLogByUserAndDate(User user, LocalDate logDate) {
         return growthLogRepository.findByUserAndLogDate(user, logDate);
+    }
+
+    // ✅ 사용자의 모든 일지 목록을 가져오는 메서드 추가
+    public List<GrowthLog> getAllGrowthLogsByUser(User user) {
+        return growthLogRepository.findByUser(user);
     }
 }

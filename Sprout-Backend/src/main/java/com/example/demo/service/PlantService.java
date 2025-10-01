@@ -43,7 +43,7 @@ public class PlantService {
         this.recommendedPlantRepository = recommendedPlantRepository;
     }
 
-    // ✅ 이미지 업로드 로직을 포함한 savePlant 메서드
+    // ✅ 이미지 업로드 로직과 ID를 기준으로 수정/등록 로직을 포함한 savePlant 메서드
     public Plant savePlant(PlantRequestDto dto, MultipartFile imageFile, User user) {
         String imageUrl = null;
         if (imageFile != null && !imageFile.isEmpty()) {
@@ -52,30 +52,42 @@ public class PlantService {
             } catch (IOException e) {
                 throw new RuntimeException("Failed to save image file", e);
             }
-        }
-
-        Optional<Plant> optionalPlant = plantRepository.findByUserAndName(user, dto.getName());
-
-        if (optionalPlant.isPresent()) {
-            Plant existingPlant = optionalPlant.get();
-            if (imageUrl != null) {
-                existingPlant.setImageUrl(imageUrl);
-            }
-            existingPlant.setWaterCycleDays(dto.getWaterCycleDays());
-            existingPlant.setWaterCycleCode(dto.getWaterCycleCode());
-            existingPlant.setLightExposureCode(dto.getLightExposureCode());
-            return plantRepository.save(existingPlant);
         } else {
-            Plant newPlant = new Plant(
-                    user,
-                    dto.getName(),
-                    imageUrl,
-                    dto.getWaterCycleDays(),
-                    dto.getWaterCycleCode(),
-                    dto.getLightExposureCode()
-            );
-            return plantRepository.save(newPlant);
+            // 이미지 파일이 없는 경우 DTO의 URL을 사용 (수정 시)
+            imageUrl = dto.getImageUrl();
         }
+
+        // ID가 있으면 수정, 없으면 등록 로직
+        if (dto.getId() != null) {
+            Optional<Plant> optionalPlant = plantRepository.findById(dto.getId());
+
+            if (optionalPlant.isPresent()) {
+                Plant existingPlant = optionalPlant.get();
+                if (!existingPlant.getUser().getId().equals(user.getId())) {
+                    throw new SecurityException("User not authorized to update this plant.");
+                }
+
+                if (imageUrl != null) {
+                    existingPlant.setImageUrl(imageUrl);
+                }
+                existingPlant.setName(dto.getName());
+                existingPlant.setWaterCycleDays(dto.getWaterCycleDays());
+                existingPlant.setWaterCycleCode(dto.getWaterCycleCode());
+                existingPlant.setLightExposureCode(dto.getLightExposureCode());
+                return plantRepository.save(existingPlant);
+            }
+        }
+
+        // 새로 등록 로직 (ID가 없거나 기존 식물을 찾지 못했을 경우)
+        Plant newPlant = new Plant(
+                user,
+                dto.getName(),
+                imageUrl,
+                dto.getWaterCycleDays(),
+                dto.getWaterCycleCode(),
+                dto.getLightExposureCode()
+        );
+        return plantRepository.save(newPlant);
     }
 
     // ✅ 이미지 파일을 로컬에 저장하고 URL을 반환하는 프라이빗 메서드
