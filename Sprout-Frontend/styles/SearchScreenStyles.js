@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from 'react-native-responsive-screen';
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: '#FBFBEA' },
+  container: { flex: 1, padding: 30, backgroundColor: '#FBFBEA' },
   contentBox: {
     flex: 1,
     justifyContent: 'center',
@@ -10,9 +10,9 @@ const styles = StyleSheet.create({
     marginBottom: hp('2%'),
     bottom: hp('5%'),
     marginHorizontal: wp('2%'),
-    borderRadius: wp('12%'),
+    borderRadius: wp('8%'),
     backgroundColor: '#405623',
-    padding: wp('2%'),
+    padding: wp('4%'),
     maxHeight: hp('77%'),
     shadowColor: '#000',
     shadowOpacity: 0.1,
@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
     flex: 2,
     justifyContent: 'center',
     backgroundColor: '#DBDEAF',
-    borderRadius: wp('12%'),
+    borderRadius: wp('7%'),
     padding: wp('3%'),
     marginTop: hp('1%'),
     marginBottom: hp('0%'),
@@ -42,42 +42,40 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 5 },
     elevation: 5,
   },
-  title: { color: '#ffffffff', fontSize: 24, fontWeight: 'bold', marginBottom: 3, marginTop: 2, marginLeft: 15, textAlign: 'left' },
-  sub1: { color: '#ccceccff', fontSize: 16, fontWeight: '700', marginLeft: 5, marginBottom: 15 },
+  title: { color: '#ffffffff', fontSize: 24, fontWeight: 'bold', marginBottom: 3, marginTop: 2, marginLeft: 4, textAlign: 'left' },
+  sub1: { color: '#ccceccff', fontSize: 13, fontWeight: '100', marginLeft: 6, marginBottom: 9 },
   searchRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
   input: {
     height: 40,
     backgroundColor: '#DBDEAF',
-    borderRadius: 60,
+    borderRadius: 20,
     paddingLeft: 8,
     flex: 1,
-    marginRight: 5
+    marginRight: 4
   },
   searchButton: {
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: '#0F401A',
-    borderRadius: 60,
+    backgroundColor: '#344221',
+    borderRadius: 30,
     marginRight: 5
   },
   searchButtonText: { color: '#fff', fontSize: 14 },
   conditionButton: {
-    paddingVertical: -1,
-    paddingHorizontal: 10,
-    backgroundColor: '#ffffffff',
-    borderRadius: 60,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
+  padding: 4, // 텍스트 대신 아이콘이므로 패딩을 조정하여 보기 좋게 만듭니다.
+  backgroundColor: 'transparent', // 배경을 투명하게 설정
+  borderRadius: 60,
+  alignItems: 'center',
+  justifyContent: 'center'
+},
+
+// ✅ 아래 스타일을 새로 추가합니다.
+conditionButtonImage: {
+  width: 40,  // 아이콘 너비
+  height: 40, // 아이콘 높이
+},
   
-  
-  conditionButtonText: { textAlign: 'center', color: '#405623', fontSize: 25, fontWeight: 'bold' },
-  itemContainer: {
-    flexDirection: 'row',  // 수평 배치
-    alignItems: 'center',  // 수직 중앙 정렬
-    justifyContent: 'space-between',  // 요소 사이 간격을 분배
-  },
-  item: { marginBottom: 15, backgroundColor: '#FBFBEA', padding: 5, borderRadius: 60, flexDirection: 'row', alignItems: 'center' },
+  item: { marginBottom: 17, backgroundColor: '#FBFBEA', padding: 2.5, borderRadius: 35, flexDirection: 'row', alignItems: 'center' },
   itemImage: {
     width: 100, height: 100, marginRight: 30, borderRadius: 60, shadowColor: '#000',
     shadowOpacity: 0.1,
@@ -88,20 +86,20 @@ const styles = StyleSheet.create({
   itemTitle: { color: '#344221', fontSize: 16, fontWeight: 'bold', flex: 1 },
   modalContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.5)' },
   modalContent: {
-    backgroundColor: 'white',
+    backgroundColor: '#dee0c1ff',
     padding: 20,
     width: wp('80%'),
     borderRadius: 10,
     maxHeight: hp('50%')
   },
-  modalTitle: { fontSize: 22, fontWeight: 'bold', marginBottom: 15,},
+  modalTitle: { fontSize: 22, fontWeight: 'bold', marginBottom: 15,textDecorationColor: '#405623', textAlign: 'center' },
   modalCloseButton: { marginTop: 20, alignItems: 'center', backgroundColor: '#405623', borderRadius: 5, padding: 10 },
   modalCloseButtonText: { color: '#ffff', fontSize: 16 },
 
   filterBox: {
     borderRadius: 60,
     paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingVertical: 7,
     marginVertical: 5,
     backgroundColor: '#E7E7E7'
   },

@@ -1,3 +1,4 @@
+// export default SearchScreen;
 import React, { useState, useEffect, useRef } from 'react';
 import {
   View, Text, TextInput, FlatList, Image,
@@ -8,10 +9,20 @@ import axios from 'axios';
 import xml2js from 'xml2js';
 import styles from '../../../styles/SearchScreenStyles';
 
+// ✅ 1. RecommendTab 컴포넌트 불러오기
+import RecommendTab from '../SearchTab/RecommendTab';
+
 // 안드로이드에서 LayoutAnimation 활성화
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
+
+// 임시 추천 데이터
+const mockRecommendations = [
+  { cntntsNo: 'mock1', cntntsSj: '추천 식물 1 (산세베리아)', rtnFileUrl: 'http://www.nongsaro.go.kr/cms_contents/301/13332_MF_ATTACH_01.jpg' },
+  { cntntsNo: 'mock2', cntntsSj: '추천 식물 2 (스투키)', rtnFileUrl: 'http://www.nongsaro.go.kr/cms_contents/301/13333_MF_ATTACH_01.jpg' },
+];
+
 
 const SearchScreen = ({ navigation }) => {
   // 필터 및 검색어 상태
@@ -27,6 +38,7 @@ const SearchScreen = ({ navigation }) => {
   const [allResults, setAllResults] = useState([]); // 사용자에게 보여줄 필터링된 데이터
   
   const [showFilters, setShowFilters] = useState(false);
+  const [activeTab, setActiveTab] = useState('all');
 
   // ActionSheet Ref
   const lightActionSheetRef = useRef();
@@ -40,47 +52,43 @@ const SearchScreen = ({ navigation }) => {
   const winterLowTempOptions = [ { label: "선택하세요", value: "" }, { label: "0도 이하", value: "057001" }, { label: "5도", value: "057002" }, { label: "7도", value: "057003" }, { label: "10도", value: "057004" }, { label: "13도 이상", value: "057005" }, { label: "취소", value: "cancel" }];
   const waterSupplyOptions = [ { label: "선택하세요", value: "" }, { label: "항상 축축하게", value: "053001" }, { label: "물에 잠기지 않게", value: "053002" }, { label: "토양 표면이 말랐을 때 관수함", value: "053003" }, { label: "흙이 완전히 말랐을 때 관수함", value: "053004" }, { label: "취소", value: "cancel" }];
 
-  // ✅ 1. API 통신: 조건 검색 필터(light, grwhstle 등)가 변경될 때마다 실행
+  // API 통신
   useEffect(() => {
     fetchPlantsFromAPI();
   }, [light, grwhstle, winterLowTemp, waterSupply]);
 
-  // ✅ 2. 클라이언트 필터링: 검색어(sText) 또는 원본 리스트가 바뀔 때마다 실행
+  // 클라이언트 필터링 로직
   useEffect(() => {
     const searchQuery = sText.trim();
-
+    if (searchQuery.length > 0) {
+      setActiveTab('all');
+    }
     if (searchQuery === '' || searchQuery.length < 2) {
-      setAllResults(masterPlantList); // 검색어가 없으면 원본 리스트 전체를 보여줌
+      if (activeTab === 'all') {
+        setAllResults(masterPlantList);
+      } else {
+        setAllResults(mockRecommendations);
+      }
       return;
     }
-
     const filteredData = masterPlantList.filter(item => {
       const plantName = item.cntntsSj || '';
-      
-      // 정확한 이름 일치
       if (plantName === searchQuery) return true;
-
-      // 초성 검색
       if (isInitialConsonantOnly(searchQuery)) {
         return getInitialConsonants(plantName).includes(searchQuery);
       }
-      
-      // 부분 일치 및 자소 분해 검색
       if (plantName.includes(searchQuery)) return true;
       return disassembleHangul(plantName).includes(disassembleHangul(searchQuery));
     });
-
     setAllResults(filteredData);
-  }, [sText, masterPlantList]);
+  }, [sText, masterPlantList, activeTab]);
 
   // API에서 데이터를 가져오는 함수
   const fetchPlantsFromAPI = async () => {
     setLoading(true);
     const apiKey = '20250228AE7XDRGIMGFOSM9SITT2OQ';
     const baseUrl = 'http://api.nongsaro.go.kr/service/garden/gardenList';
-    // sText는 API 요청에 포함하지 않고, numOfRows를 300으로 설정하여 모든 데이터 요청
     const url = `${baseUrl}?sType=all&sText=&lightChkVal=${light}&grwhstleChkVal=${grwhstle}&winterLwetChkVal=${winterLowTemp}&waterCycleSel=${waterSupply}&apiKey=${apiKey}&pageNo=1&numOfRows=300`;
-
     try {
       const response = await axios.get(url);
       const parser = new xml2js.Parser({ explicitArray: false });
@@ -89,11 +97,12 @@ const SearchScreen = ({ navigation }) => {
       if (!Array.isArray(items)) {
         items = items ? [items] : [];
       }
-      setMasterPlantList(items); // 원본 데이터 업데이트
+      setMasterPlantList(items);
+      setAllResults(items);
     } catch (error) {
       console.error('API 호출 실패:', error);
       Alert.alert("오류", "데이터를 불러오는 데 실패했습니다.");
-      setMasterPlantList([]); // 실패 시 초기화
+      setMasterPlantList([]);
     }
     setLoading(false);
   };
@@ -113,12 +122,10 @@ const SearchScreen = ({ navigation }) => {
     }
     return result;
   };
-
   const isInitialConsonantOnly = (str) => {
       const initials = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
       return str.split('').every(char => initials.includes(char));
   };
-
   const disassembleHangul = (str) => {
     let result = '';
     for (let i = 0; i < str.length; i++) {
@@ -136,14 +143,9 @@ const SearchScreen = ({ navigation }) => {
     }
     return result;
   };
-
-  // 모달 필터 적용 함수
-  const applyFilters = () => {
-    setShowFilters(false);
-    // 상태 변경은 useEffect에서 감지하여 API 호출을 트리거
-  };
-
-  // 이하 UI 및 핸들러 함수들 (기존과 거의 동일)
+  
+  // 기타 함수들
+  const applyFilters = () => { setShowFilters(false); };
   const handleActionSheet = (index, type) => {
     let options, setter;
     switch (type) {
@@ -156,7 +158,6 @@ const SearchScreen = ({ navigation }) => {
     if (index === options.length - 1) return;
     setter(options[index].value);
   };
-
   const getSelectedLabel = (value, options) => options.find(o => o.value === value)?.label || "선택하세요";
   const getImageUrl = (url) => {
     if (!url) return 'https://via.placeholder.com/100';
@@ -170,27 +171,39 @@ const SearchScreen = ({ navigation }) => {
     <View style={styles.container}>
       <View style={styles.contentBox}>
         <Text style={styles.title}> 식물 검색</Text>
-        <Text style={styles.sub1}> 	조건에 맞는 식물을 찾아보세요</Text>
+        <Text style={styles.sub1}>  조건에 맞는 식물을 찾아보세요</Text>
 
         <View style={styles.searchRow}>
           <TextInput
             style={[styles.input, { paddingLeft: 20 }]}
             placeholder="식물명을 입력하세요 (최소 두 글자)"
-            placeholderTextColor="#FBFBEA"
+            placeholderTextColor="#808080"
             value={sText}
-            onChangeText={setSText} // debounce 제거, 즉각적인 클라이언트 필터링
+            onChangeText={setSText}
           />
-          
           <TouchableOpacity style={styles.conditionButton} onPress={() => setShowFilters(true)}>
-            <Text style={styles.conditionButtonText}>+</Text>
+            <Image
+                source={require('../../../assets/filter_button.png')} // ✅ 사용할 이미지 경로로 수정하세요.
+                style={styles.conditionButtonImage} // ✅ 이미지에 적용할 새 스타일
+            />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.searchButton} onPress={() => { /* 버튼 기능은 현재 불필요 */ }}>
+          {/* <TouchableOpacity style={styles.searchButton} onPress={() => fetchPlantsFromAPI()}>
             <Text style={styles.searchButtonText}>검색</Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
 
+        {/* ✅ 2. 분리된 RecommendTab 컴포넌트 사용 */}
+        <RecommendTab
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          setAllResults={setAllResults}
+          masterPlantList={masterPlantList}
+          mockRecommendations={mockRecommendations}
+          setSText={setSText}
+          styles={styles}
+        />
+
         <Modal visible={showFilters} animationType="slide" transparent={true} onRequestClose={() => setShowFilters(false)}>
-          {/* 모달 JSX (기존과 동일) */}
           <View style={styles.modalContainer}>
             <View style={styles.modalContent}>
               <Text style={styles.modalTitle}>조건 검색</Text>
@@ -203,7 +216,6 @@ const SearchScreen = ({ navigation }) => {
           </View>
         </Modal>
 
-        {/* ActionSheet JSX (기존과 동일) */}
         <ActionSheet ref={lightActionSheetRef} title={"광도 요구"} options={lightOptions.map(o => o.label)} cancelButtonIndex={4} onPress={(i) => handleActionSheet(i, 'light')} />
         <ActionSheet ref={grwhstleActionSheetRef} title={"생육 형태"} options={grwhstleOptions.map(o => o.label)} cancelButtonIndex={7} onPress={(i) => handleActionSheet(i, 'grwhstle')} />
         <ActionSheet ref={winterLowTempActionSheetRef} title={"겨울 최저온도"} options={winterLowTempOptions.map(o => o.label)} cancelButtonIndex={6} onPress={(i) => handleActionSheet(i, 'winterLowTemp')} />
@@ -225,7 +237,6 @@ const SearchScreen = ({ navigation }) => {
                   </TouchableOpacity>
                 </View>
               )}
-              // 페이지네이션 관련 props 제거
               ListEmptyComponent={
                 <Image
                   source={require('../../../assets/Nonresult.png')}
