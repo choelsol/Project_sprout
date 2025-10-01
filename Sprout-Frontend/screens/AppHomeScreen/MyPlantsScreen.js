@@ -103,6 +103,7 @@ export default function MyPlantsScreen({ navigation }) {
           <TemperatureChart />
           <SoilMoistureChart />
         </View>
+
       </View>
 
       <View style={[styles.sideMenuBar, { top: sideMenuBarTop, right: sideMenuBarRight }]}>
@@ -114,7 +115,7 @@ export default function MyPlantsScreen({ navigation }) {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.menuButton}
-          onPress={() => navigation.navigate('Notification')}
+          onPress={() => navigation.navigate('AI_Cam')}
         >
           <Image source={require("../../assets/AI.png")} style={styles.menuIcon} />
         </TouchableOpacity>

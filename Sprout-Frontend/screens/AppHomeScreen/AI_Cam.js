@@ -32,7 +32,7 @@ const App = () => {
 
     // 2-2. 카메라를 실행합니다.
     const result = await ImagePicker.launchCameraAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      mediaTypes: ImagePicker.MediaType.Images,
       allowsEditing: true,
       quality: 1,
     });
