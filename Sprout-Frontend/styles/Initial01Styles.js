@@ -66,7 +66,7 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        marginTop: height * -0.04,
+        paddingVertical: height * -0.01,
     },
     button1: {
         justifyContent: "center",
