@@ -152,7 +152,7 @@ const Initial01 = () => {
                 <View key="5" style={styles.page}>
                     <LottieView
                         ref={lottieRef}
-                        source={require("../../assets/Logo4.json")}
+                        source={require("../../assets/Logo_5.json")}
                         autoPlay={false}
                         loop={false}
                         style={styles.logo}
@@ -166,7 +166,7 @@ const Initial01 = () => {
                 {[0, 1, 2, 3, 4].map((index) => (
                     <View
                         key={index}
-                        style={[styles.dot, { backgroundColor: pageIndex === index ? "#438E1A" : "#EEF3EB" }]}
+                        style={[styles.dot, { backgroundColor: pageIndex === index ? "#405623" : "#EEF3EB" }]}
                     />
                 ))}
             </View>

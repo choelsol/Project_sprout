@@ -34,7 +34,7 @@ imageStyle: {
   },
   headerText: {
 
-    color: '#438E1A',
+    color: '#405623',
 
     fontSize: 24,
     fontWeight: 'medium',
@@ -102,7 +102,7 @@ sideText: {
   button: {
     width: 167,
     height: 64,
-    backgroundColor: '#438E1A',
+    backgroundColor: '#405623',
 
     borderRadius: 60,
     justifyContent: 'center',

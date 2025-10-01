@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
         height: height * 0.8,
     },
     pageText: {
-        color: '#438E1A',
+        color: '#405623',
         fontSize: 35,
         fontWeight: "medium",
         position: "absolute",
@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
         zIndex: 2,
     },
     pageText2: {
-        color: '#438E1A',
+        color: '#405623',
         fontSize: 35,
         fontWeight: "medium",
         position: "absolute",
@@ -54,7 +54,7 @@ const styles = StyleSheet.create({
         zIndex: 2,
     },
     pageText3: {
-        color: '#94BF7D',
+        color: '#405623',
         fontSize: 20,
         fontWeight: "medium",
         position: "absolute",
@@ -191,11 +191,11 @@ const styles = StyleSheet.create({
     },
     hahaText1: {
         fontSize: 18,
-        color: "#80B364",
+        color: "#405623",
     },
     hahaText2: {
         fontSize: 18,
-        color: "#80B364",
+        color: "#405623",
     },
     ////////////////////////
 

@@ -55,12 +55,12 @@ const styles = StyleSheet.create({
     alignItems: 'center', 
   },
   sideText: {
-    color: '#fff',
+    color: '#405623',
     fontSize: 16,
   },
   middleText: {
     marginLeft: 5,
-    color: '#fff',
+    color: '#405623',
     fontSize: 16,
     fontWeight: 'bold',
   },
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   footerText: {
-    color: '#fff',
+    color: '#405623',
     fontSize: 14,
   },
 });

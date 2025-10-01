@@ -32,7 +32,7 @@ export default function RegisterComp({ navigation }) {
 
       {/* 기존 로고 이미지 대신 Lottie 애니메이션 사용 */}
       <LottieView
-        source={require('../../assets/Logo4.json')}
+        source={require('../../assets/Logo_5.json')}
         autoPlay
         loop={false} // 한 번만 재생 (루프 비활성화)
         style={styles.logo}
@@ -42,7 +42,7 @@ export default function RegisterComp({ navigation }) {
 
       {/* 버튼을 누르면 Initial01.js로 이동 */}
       <TouchableOpacity style={styles.button} onPress={() => navigation.navigate('Initial01')}>
-        <Image source={require('../../assets/startButton.png')} style={styles.buttonImage} />
+        <Image source={require('../../assets/Button01.png')} style={styles.buttonImage} />
       </TouchableOpacity>
 
       <Text style={styles.footer}>©sprout.company</Text>

@@ -21,13 +21,13 @@ export default StyleSheet.create({
         resizeMode: 'contain',
     },////////////////////    
     logo: {
-        width: 140,
+        width: 150,
         height: 105,
         marginTop: 30,
         marginBottom: 10,
     },
     headerText: {
-        color: '#438E1A',
+        color: '#405623',
         fontSize: 22,
         fontWeight: 'medium',
         marginBottom: 20,
@@ -102,7 +102,7 @@ export default StyleSheet.create({
         borderRadius: 15,
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: '#77CB4A', // 배경색 추가 (필수)
+        backgroundColor: '#68876A', // 배경색 추가 (필수)
         elevation: 11.5, // ✅ 안드로이드 그림자 효과
         shadowColor: '#000', // ✅ iOS 그림자 색상
         shadowOffset: { width: 0, height: 4 }, // ✅ iOS 그림자 방향
@@ -121,7 +121,7 @@ export default StyleSheet.create({
         top: 10,
         width: 50,
         height: 30,
-        backgroundColor: '#77CB4A',
+        backgroundColor: '#405623',
         borderRadius: 15,
         justifyContent: 'center',
         alignItems: 'center',
@@ -147,7 +147,7 @@ export default StyleSheet.create({
         height: 64,
         justifyContent: 'center',
         alignItems: 'center',
-      backgroundColor: '#438E1A',
+      backgroundColor: '#405623',
       paddingVertical: 12,
       paddingHorizontal: 40,
       borderRadius: 60,

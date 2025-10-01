@@ -110,7 +110,7 @@ export default function LoginScreen() {
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} scrollEnabled={true}>
           <View style={styles.container}>
             <TouchableOpacity onPress={() => navigation.navigate("Home")}>
-              <Image source={require('../../assets/Logo_2.png')} style={styles.logo} />
+              <Image source={require('../../assets/Logo.png')} style={styles.logo} />
             </TouchableOpacity>
 
             <Text style={styles.headerText}>환영해요!</Text>
