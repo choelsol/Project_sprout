@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -54,5 +55,20 @@ public class GrowthLogController {
             dto.setMemo("");
         }
         return dto;
+    }
+
+    // 전체 조회
+
+    @GetMapping("/all")
+    public List<GrowthLog> getAllGrowthLogs(Authentication authentication) {
+        System.out.println("Authentication object: " + authentication);
+        if (authentication != null) {
+            System.out.println("Principal object: " + authentication.getPrincipal());
+            if (authentication.getPrincipal() instanceof User) {
+                User user = (User) authentication.getPrincipal();
+                return growthLogService.getAllGrowthLogsByUser(user);
+            }
+        }
+        throw new IllegalStateException("Authentication failed");
     }
 }

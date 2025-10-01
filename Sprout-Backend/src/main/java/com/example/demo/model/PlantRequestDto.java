@@ -1,8 +1,19 @@
 package com.example.demo.model;
 
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+import lombok.AllArgsConstructor;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class PlantRequestDto {
+    // ✅ ID 필드 추가: 수정 시 필수적으로 사용됩니다.
+    private Long id;
+
     private String name;
 
     @JsonProperty("image_url")
@@ -16,41 +27,4 @@ public class PlantRequestDto {
 
     @JsonProperty("light_exposure_code")
     private int lightExposureCode;
-
-    public PlantRequestDto() {}
-
-    public String getName() {
-        return name;
-    }
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getImageUrl() {
-        return imageUrl;
-    }
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
-    }
-
-    public int getWaterCycleDays() {
-        return waterCycleDays;
-    }
-    public void setWaterCycleDays(int waterCycleDays) {
-        this.waterCycleDays = waterCycleDays;
-    }
-
-    public int getWaterCycleCode() {
-        return waterCycleCode;
-    }
-    public void setWaterCycleCode(int waterCycleCode) {
-        this.waterCycleCode = waterCycleCode;
-    }
-
-    public int getLightExposureCode() {
-        return lightExposureCode;
-    }
-    public void setLightExposureCode(int lightExposureCode) {
-        this.lightExposureCode = lightExposureCode;
-    }
 }
