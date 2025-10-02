@@ -20,14 +20,14 @@ const Initial01 = () => {
         setPageIndex(nextPageIndex);
 
         // 5번째 페이지로 이동할 때 Lottie 애니메이션 재생
-        if (nextPageIndex === 4 && lottieRef.current) {
+        if (nextPageIndex === 3 && lottieRef.current) {
             lottieRef.current.play();
         }
     };
 
     // 5번째 화면이면 로띠 애니메이션 실행 및 3초 후 AppHomeScreen으로 이동
     useEffect(() => {
-        if (pageIndex === 4) {
+        if (pageIndex === 3) {
             // 스와이프 등으로 5번째 페이지에 도달해도 로띠 애니메이션 실행
             if (lottieRef.current) {
                 lottieRef.current.play();
