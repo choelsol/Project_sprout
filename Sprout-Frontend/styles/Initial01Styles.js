@@ -63,30 +63,89 @@ const styles = StyleSheet.create({
         zIndex: 2,
     },
 
-     // ✅ 버튼들을 감싸는 컨테이너 (변경 없음)
-    buttonContainer2: {
-        flexDirection: 'row',       // 버튼들을 가로 방향으로 정렬
-        flexWrap: 'wrap',           // 컨테이너 너비를 넘어가면 다음 줄로 자동 줄바꿈
-        justifyContent: 'space-around', // 버튼들 사이에 균등한 여백을 생성
-        alignItems: 'center',       // 버튼들을 세로 중앙에 위치
-        paddingHorizontal: 10,      // 좌우 내부 여백
-        bottom: 200
+    /*---------------------------------------------------------*/
+
+    // ✅ 2페이지 관련 코든 컨테이너 스타일 (새로 추가)
+    columnContainer: {
+        width: '90%',
+        marginTop: height * -0.04, // 2페이지의 제목과의 전체적인 상단 간격
+        alignItems: 'center', // 내부 항목들을 중앙 정렬
     },
 
-    // ✅ 6개 버튼 각각에 적용할 스타일
-    gridButton: {
-        // ✅ 변경된 부분: 한 줄에 2개씩 배치되도록 너비를 50%에 가깝게 수정
-        width: '45%',               
-        alignItems: 'center',       // 버튼 내부 컨텐츠 중앙 정렬
-        marginBottom: 10,           // 각 버튼의 하단 여백 (행 간의 간격)
+    // 각 칸 스타일 
+    columnCell: {
+        width: '95%', // 부모 컨테이너(90%)의 전체 너비를 사용
+        marginBottom: 10, // 각 버튼 사이의 수직 간격
     },
-    
-    // ✅ 버튼 안의 이미지 스타일 (변경 없음)
-    buttonImage: {
-        width: 80,
-        height: 80,
+
+    cardButtonPage2: {
+        height: height * 0.12, // 원하는 높이로 설정 (예: 12%)
+    },
+
+    /*---------------------------------------------------------*/
+
+    // ✅ 2,3페이지 관련 코드들 (그리드 컨테이너)
+    gridContainer: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-around',
+        width: '90%',
+        marginTop: height * -0.05,// ✅ 이 값을 줄여서 제목과 버튼 그룹 사이의 간격을 좁혔습니다.
+    },
+
+    // 카드 형태의 버튼 스타일
+    cardButton: {
+        width: '100%',
+        height: height * 0.1,
+        backgroundColor: '#FFFFFF',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#F0F0F0',
+        justifyContent: 'center',
+        alignItems: 'center',
+        // iOS 그림자
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 3.84,
+        // Android 그림자
+        elevation: 5,
+    },
+
+    // 그리드 각 칸의 스타일
+    gridCell: {
+        width: '47%',
+        marginBottom: 25,
+    },
+
+    // 카드 버튼 안의 텍스트 스타일 (새로 추가)
+    cardText: {
+        fontSize: 18,
+        fontWeight: '600', // 글씨 두께 (bold 대신 600 사용)
+        color: '#405623',   // 텍스트 색상
+    },
+
+    // 카드 버튼 안의 이미지 스타일 (아이콘이라고 명칭 변경)
+    cardIcon: {
+        width: '60%', // ✅ 버튼 높이에 맞게 이미지 크기 조정
+        height: '60%', // ✅ 버튼 높이에 맞게 이미지 크기 조정
         resizeMode: 'contain',
     },
+
+    /*---------------------------------------------------------*/
+
+    // styles.js 파일에 아래 스타일을 추가하세요.
+
+    pageSubtitle: {
+        color: '#AAAAAA', 
+        fontSize: 16,     
+        fontWeight: "normal",
+        position: "absolute",
+        top: height * 0.12, 
+        left: width * 0.08,
+        zIndex: 2,
+    },
+
     button1: {
         justifyContent: "center",
         alignItems: "center",
@@ -143,7 +202,7 @@ const styles = StyleSheet.create({
         height: height * 0.19,
         bottom: Platform.OS === 'ios' ? height * -0.2 : height * -0.5,
     },
-    
+
     buttonImage: {
         width: "100%",
         height: "100%",
@@ -234,7 +293,7 @@ const styles = StyleSheet.create({
         height: 300,
         top: Platform.OS === 'ios' ? -5 : 90,
     },
-    
+
     footer: {
         position: "absolute",
         bottom: height * 0.02,
