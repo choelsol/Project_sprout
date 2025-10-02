@@ -89,20 +89,21 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'space-around',
-        width: '90%',
-        marginTop: height * -0.05,// ✅ 이 값을 줄여서 제목과 버튼 그룹 사이의 간격을 좁혔습니다.
+        width: '95%',
+        marginTop: height * -0.04,// ✅ 이 값을 줄여서 제목과 버튼 그룹 사이의 간격을 좁혔습니다.
     },
 
-    // 카드 형태의 버튼 스타일
+    // ✅ 카드 버튼 스타일 수정: 가로 정렬 추가
     cardButton: {
         width: '100%',
-        height: height * 0.1,
+        height: height * 0.12,
         backgroundColor: '#FFFFFF',
         borderRadius: 12,
         borderWidth: 1,
         borderColor: '#F0F0F0',
-        justifyContent: 'center',
         alignItems: 'center',
+        flexDirection: 'row', // ✅ 아이콘과 텍스트를 가로로 배치
+        paddingHorizontal: -1.0, // ✅ 내용물 좌우 여백 추가
         // iOS 그림자
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 2 },
@@ -112,39 +113,29 @@ const styles = StyleSheet.create({
         elevation: 5,
     },
 
+
     // 그리드 각 칸의 스타일
     gridCell: {
         width: '47%',
         marginBottom: 25,
     },
 
-    // 카드 버튼 안의 텍스트 스타일 (새로 추가)
+    // ✅ 카드 버튼 안의 텍스트 스타일 수정: 아이콘과의 간격 확보
     cardText: {
         fontSize: 18,
-        fontWeight: '600', // 글씨 두께 (bold 대신 600 사용)
-        color: '#405623',   // 텍스트 색상
+        fontWeight: '600',
+        color: '#405623',
+        marginLeft: -0.5, // ✅ 아이콘과 텍스트 사이의 간격
     },
 
-    // 카드 버튼 안의 이미지 스타일 (아이콘이라고 명칭 변경)
+    // ✅ 카드 버튼 안의 아이콘 스타일 수정
     cardIcon: {
-        width: '60%', // ✅ 버튼 높이에 맞게 이미지 크기 조정
-        height: '60%', // ✅ 버튼 높이에 맞게 이미지 크기 조정
+        width: 100,  // ✅ 아이콘 너비 고정
+        height: 100, // ✅ 아이콘 높이 고정
         resizeMode: 'contain',
     },
 
     /*---------------------------------------------------------*/
-
-    // styles.js 파일에 아래 스타일을 추가하세요.
-
-    pageSubtitle: {
-        color: '#AAAAAA', 
-        fontSize: 16,     
-        fontWeight: "normal",
-        position: "absolute",
-        top: height * 0.12, 
-        left: width * 0.08,
-        zIndex: 2,
-    },
 
     button1: {
         justifyContent: "center",

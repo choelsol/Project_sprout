@@ -62,8 +62,6 @@ const Initial01 = () => {
                     <Text style={styles.pageText}>식물을 어디에</Text>
                     <Text style={styles.pageText2}>두고 싶으세요?</Text>
 
-                    <Text style={styles.pageSubtitle}>※ 여러 항목 선택 가능</Text>
-                    
                     <View style={styles.buttonContainer}>
                         <TouchableOpacity style={styles.button1} onPress={() => goToNextPage(2)}>
                             <Image source={require("../../assets/indoorBt.png")} style={styles.buttonImage} />
@@ -78,101 +76,99 @@ const Initial01 = () => {
                 </View>
 
                 {/* ✅ 2번째 페이지 전체를 아래 코드로 교체 */}
-                
-<View key="2" style={styles.page}>
-    <Text style={styles.pageText}>식물에 물을 얼마나</Text>
-    <Text style={styles.pageText2}>자주 줄 수 있나요?</Text>
 
-    <Text style={styles.pageSubtitle}>※ 여러 항목 선택 가능</Text>
+                <View key="2" style={styles.page}>
+                    <Text style={styles.pageText}>식물에 물을 얼마나</Text>
+                    <Text style={styles.pageText2}>자주 줄 수 있나요?</Text>
 
-    {/* ✅ 4행 1열 버튼을 위한 새로운 컨테이너 */}
-    <View style={styles.columnContainer}>
-        {/* 버튼 1 */}
-        <View style={styles.columnCell}>
-            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
-                <Text style={styles.cardText}>매일 물주기 (항상 흙이 젖어있도록)</Text>
-            </TouchableOpacity>
-        </View>
+                    {/* ✅ 4행 1열 버튼을 위한 새로운 컨테이너 */}
+                    <View style={styles.columnContainer}>
+                        {/* 버튼 1 */}
+                        <View style={styles.columnCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
+                                <Text style={styles.cardText}>매일 물주기 (항상 흙이 젖어있도록)</Text>
+                            </TouchableOpacity>
+                        </View>
 
-        {/* 버튼 2 */}
-        <View style={styles.columnCell}>
-            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
-                <Text style={styles.cardText}>2~3일에 한 번 물주기 (흙을 촉촉하게 유지)</Text>
-            </TouchableOpacity>
-        </View>
+                        {/* 버튼 2 */}
+                        <View style={styles.columnCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
+                                <Text style={styles.cardText}>2~3일에 한 번 물주기 (흙을 촉촉하게 유지)</Text>
+                            </TouchableOpacity>
+                        </View>
 
-        {/* 버튼 3 */}
-        <View style={styles.columnCell}>
-            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
-                <Text style={styles.cardText}>3~5일에 한 번 물주기 (흙 표면이 말랐을 때)</Text>
-            </TouchableOpacity>
-        </View>
+                        {/* 버튼 3 */}
+                        <View style={styles.columnCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
+                                <Text style={styles.cardText}>3~5일에 한 번 물주기 (흙 표면이 말랐을 때)</Text>
+                            </TouchableOpacity>
+                        </View>
 
-        {/* 버튼 4 */}
-        <View style={styles.columnCell}>
-            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
-                <Text style={styles.cardText}>5~7일에 한 번 물주기 (흙 대부분이 말랐을 때)</Text>
-            </TouchableOpacity>
-        </View>
-    </View>
-</View>
+                        {/* 버튼 4 */}
+                        <View style={styles.columnCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
+                                <Text style={styles.cardText}>5~7일에 한 번 물주기 (흙 대부분이 말랐을 때)</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
 
 
-            
 
-{/* ✅ 3번째 페이지 전체를 아래 코드로 교체 */}
-<View key="3" style={styles.page}>
-    <Text style={styles.pageText}>어떤 모양의 식물을</Text>
-    <Text style={styles.pageText2}>키우고 싶으세요?</Text>
 
-    <Text style={styles.pageSubtitle}>※ 여러 항목 선택 가능</Text>
-    
-    <View style={styles.gridContainer}>
-        {/* 6개의 텍스트 버튼을 3행 2열 그리드로 배치 */}
-        <View style={styles.gridCell}>
-            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
-                {/* ✅ 이미지 대신 텍스트로 변경 */}
-                <Text style={styles.cardText}>직립형</Text>
-            </TouchableOpacity>
-        </View>
-        
-        <View style={styles.gridCell}>
-           <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
-                {/* ✅ 이미지 대신 텍스트로 변경 */}
-                <Text style={styles.cardText}>관목형</Text>
-            </TouchableOpacity>
-        </View>
-        
-        <View style={styles.gridCell}>
-           <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
-                {/* ✅ 이미지 대신 텍스트로 변경 */}
-                <Text style={styles.cardText}>덩굴성</Text>
-            </TouchableOpacity>
-        </View>
+                {/* ✅ 3번째 페이지 전체를 아래 코드로 교체 */}
+                <View key="3" style={styles.page}>
+                    <Text style={styles.pageText}>어떤 모양의 식물을</Text>
+                    <Text style={styles.pageText2}>키우고 싶으세요?</Text>
 
-        <View style={styles.gridCell}>
-           <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
-                {/* ✅ 이미지 대신 텍스트로 변경 */}
-                <Text style={styles.cardText}>풀모양</Text>
-            </TouchableOpacity>
-        </View>
+                    <View style={styles.gridContainer}>
+                        {/* 6개의 텍스트 버튼을 3행 2열 그리드로 배치 */}
+                        <View style={styles.gridCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
+                                <Image source={require("../../assets/icon_upright.png")} style={styles.cardIcon} />
+                                <Text style={styles.cardText}>직립형</Text>
+                            </TouchableOpacity>
+                        </View>
 
-        <View style={styles.gridCell}>
-           <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
-                {/* ✅ 이미지 대신 텍스트로 변경 */}
-                <Text style={styles.cardText}>로제트형</Text>
-            </TouchableOpacity>
-        </View>
+                        <View style={styles.gridCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
+                                
+                                <Image source={require("../../assets/icon_shrub.png")} style={styles.cardIcon} />
+                                <Text style={styles.cardText}>관목형</Text>
+                            </TouchableOpacity>
+                        </View>
 
-        <View style={styles.gridCell}>
-           <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
-                {/* ✅ 이미지 대신 텍스트로 변경 */}
-                <Text style={styles.cardText}>다육형</Text>
-            </TouchableOpacity>
-        </View>
-    </View>
-</View>
-                
+                        <View style={styles.gridCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
+                            <Image source={require("../../assets/icon_vine.png")} style={styles.cardIcon} />
+                            <Text style={styles.cardText}>덩굴성</Text>
+                            
+                            </TouchableOpacity>
+                        </View>
+
+                        <View style={styles.gridCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
+                            <Image source={require("../../assets/icon_grass.png")} style={styles.cardIcon} />
+                            <Text style={styles.cardText}>풀모양</Text>
+                            </TouchableOpacity>
+                        </View>
+
+                        <View style={styles.gridCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
+                            <Image source={require("../../assets/icon_rosette.png")} style={styles.cardIcon} />
+                            <Text style={styles.cardText}>로제트형</Text>
+                            </TouchableOpacity>
+                        </View>
+
+                        <View style={styles.gridCell}>
+                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(3)}>
+                            <Image source={require("../../assets/icon_succulent.png")} style={styles.cardIcon} />
+                            <Text style={styles.cardText}>다육형</Text>
+                            </TouchableOpacity>
+                        </View>
+                    </View>
+                </View>
+
                 {/* 4번째 페이지 */}
                 <View key="4" style={styles.page}>
                     <LottieView
@@ -182,7 +178,7 @@ const Initial01 = () => {
                         loop={false}
                         style={styles.logo}
                     />
-                    
+
                 </View>
             </PagerView>
 
