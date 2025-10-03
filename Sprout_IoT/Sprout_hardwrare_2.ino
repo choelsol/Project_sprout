@@ -9,10 +9,10 @@
 #include <ArduinoJson.h>
 
 // --- 기본 설정 ---
-const char* ap_ssid = "ESP32_Setup";
-const char* ec2_serverUrl = "http://3.219.84.242:9090/api/sensor";
-const char* deviceId = "living_room_pot_1";
-const char* apiKey = "esp32-project-secret-key-123";
+const char* AP_SSID = "ESP32_Setup";
+const char* EC2_SERVER_URL = "http://3.219.84.242:9090/api/sensor";
+const char* DEVICE_ID = "living_room_pot_1";
+const char* API_KEY = "esp32-project-secret-key-123";
 
 // --- 핀 설정 ---
 #define SOIL_PIN    34
@@ -58,7 +58,7 @@ void setup() {
   tft.setRotation(3);
   tft.fillScreen(ST77XX_BLACK);
 
-  WiFi.softAP(ap_ssid);
+  WiFi.softAP(AP_SSID);
   IPAddress IP = WiFi.softAPIP();
   Serial.print("🔧 SoftAP 시작됨, IP 주소: ");
   Serial.println(IP);
@@ -110,16 +110,22 @@ void loop() {
 
         // EC2 서버로 데이터 전송 로직
         HTTPClient http;
-        http.begin(ec2_serverUrl);
+        http.begin(EC2_SERVER_URL);
         http.addHeader("Content-Type", "application/json");
-        http.addHeader("X-API-Key", apiKey);
+        http.addHeader("X-API-Key", API_KEY);
 
         //  JSON 페이로드 생성
         StaticJsonDocument<256> doc;
-        doc["deviceId"] = deviceId;
+        doc["deviceId"] = DEVICE_ID;
         doc["temperature"] = temp;
         doc["humidity"] = hum;
-        doc["soilMoisture"] = soil;
+        
+        // 예: 4095(완전 건조) -> 0%, 1000(완전 습함) -> 100%
+        int mappedSoil = map(soil, 4095, 1000, 0, 100);
+        mappedSoil = constrain(mappedSoil, 0, 100); // 0~100 범위를 벗어나지 않도록 함
+
+        // JSON에 추가
+        doc["soilMoisture"] = mappedSoil;
         doc["lightLevel"] = light;
 
         // JSON 직렬화
@@ -153,7 +159,7 @@ const char* htmlPage = R"rawliteral(
 // 서버에 새 명령이 있는지 확인하고 실행하는 함수
 void checkServerForCommand() {
   HTTPClient http;
-  String commandUrl = "http://3.219.84.242:9090/api/command/" + String(deviceId);
+  String commandUrl = String(EC2_SERVER_URL).substring(0, String(EC2_SERVER_URL).lastIndexOf('/')) + "/command/" + String(DEVICE_ID);
   http.begin(commandUrl);
   
   int httpCode = http.GET();
@@ -163,7 +169,12 @@ void checkServerForCommand() {
     Serial.println("새 명령 수신: " + payload);
 
     if (payload.startsWith("on")) {
-      int level = payload.substring(payload.indexOf("=") + 1).toInt();
+      int level = 0;
+      int eqIndex = payload.indexOf("=");
+      if (eqIndex != -1) {
+        level = payload.substring(eqIndex + 1).toInt();
+      }
+      
       clearStrip();
       int ledsToTurnOn = 0;
       if (level == 1) ledsToTurnOn = 4;
@@ -218,7 +229,7 @@ void connectToWiFi(const char* ssid, const char* password) {
   } else {
     Serial.println("\n❌ 연결 실패. 설정 모드로 돌아갑니다.");
     WiFi.disconnect(true);
-    WiFi.softAP(ap_ssid);
+    WiFi.softAP(AP_SSID);
     IPAddress IP = WiFi.softAPIP();
     Serial.print("🔧 SoftAP 재시작됨, IP 주소: ");
     Serial.println(IP);

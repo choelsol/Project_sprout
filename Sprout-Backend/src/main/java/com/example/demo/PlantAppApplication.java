@@ -13,10 +13,13 @@ public class PlantAppApplication {
         SpringApplication.run(PlantAppApplication.class, args);
     }
 
+    // 이전에 있던 BCryptPasswordEncoder 빈 정의는 삭제합니다.
+    /*
     @Bean
     public BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+    */
     
     // 이전에 있던 RestTemplate 빈 정의는 삭제합니다.
     /*

@@ -22,9 +22,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { Calendar } from 'react-native-calendars';
 import { format } from 'date-fns';
 import styles from '../../styles/DiaryScreenStyles';
-
-// 백엔드 API 주소
-const API_BASE_URL = "http://98.90.112.208:9090";
+import { API_BASE_URL } from "../../constants/auth"; // ✅ 중앙 관리 주소 가져오기
 
 // 로그인된 사용자의 인증 토큰을 가져오는 함수
 const getAuthToken = async () => {
@@ -381,7 +379,7 @@ const handlePlantSubmit = async () => {
                     data={plantData}
                     renderItem={renderItem}
                     keyExtractor={(item) => item.id}
-                    ListEmptyComponent={<Text style={styles.emptyListText}>식물을 추가하여 다이어리를 시작하세요!</Text>}
+                    ListEmptyComponent={<Text style={styles.emptyListText}>이거 왜 안되는 거야야야야</Text>}
                 />
             </View>
 

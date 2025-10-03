@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ActivityIndicator, TouchableOpacity, ScrollView } from 'react-native';
+import { View, Text, Image, ActivityIndicator, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import axios from 'axios';
-import xml2js from 'xml2js';  // xml2js 라이브러리 임포트
+import xml2js from 'xml2js'; // xml2js 라이브러리를 다시 import 합니다.
 import styles from '../../../styles/DetailScreenStyles';
 
 const DetailScreen = ({ route, navigation }) => {
@@ -16,35 +16,32 @@ const DetailScreen = ({ route, navigation }) => {
         return imageUrls[0].startsWith('http') ? imageUrls[0] : `http://nongsaro.go.kr${imageUrls[0]}`;
     };
 
-    // 상세 정보를 가져오는 함수
+    // 상세 정보를 가져오는 함수 (수정된 부분)
     const fetchPlantDetails = async () => {
         setLoading(true);
-        const apiKey = '20250228AE7XDRGIMGFOSM9SITT2OQ'; // 발급받은 API Key
+        const apiKey = '20250228AE7XDRGIMGFOSM9SITT2OQ';
         const url = `http://api.nongsaro.go.kr/service/garden/gardenDtl?cntntsNo=${item.cntntsNo}&apiKey=${apiKey}`;
     
-        console.log('API 호출 URL:', url); // API 호출 URL 로그 추가
-
         try {
+            // XML 데이터를 받아옵니다.
             const response = await axios.get(url);
-            console.log("API 응답:", response.data); // 응답 로그 추가
 
-            // XML을 JSON으로 변환
-            xml2js.parseString(response.data, { trim: true, explicitArray: false }, (err, result) => {
-                if (err) {
-                    console.error('XML 파싱 오류:', err);
-                    setLoading(false);
-                    return;
-                }
-
-                const details = result?.response?.body?.item;
-                if (details) {
-                    setPlantDetails(details);
-                } else {
-                    console.log('상세 정보가 없습니다.');
-                }
-            });
+            // xml2js를 사용하여 XML을 JSON으로 변환합니다.
+            const parser = new xml2js.Parser({ explicitArray: false });
+            const result = await parser.parseStringPromise(response.data);
+            
+            const details = result?.response?.body?.item;
+            if (details) {
+                setPlantDetails(details);
+            } else {
+                // 상세 정보가 없는 경우, 사용자에게 알리고 이전 화면으로 돌아갑니다.
+                Alert.alert("정보 없음", "해당 식물에 대한 상세 정보가 없습니다.");
+                navigation.goBack();
+            }
         } catch (error) {
-            console.error('API 호출 실패:', error);
+            console.error('API 호출 또는 파싱 실패:', error);
+            Alert.alert("API 호출 오류", `상세 정보 로딩에 실패했습니다.`);
+            navigation.goBack(); // 오류 발생 시에도 이전 화면으로 돌아갑니다.
         } finally {
             setLoading(false);
         }
