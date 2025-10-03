@@ -39,8 +39,8 @@ dependencies {
     // ✅ Database (데이터베이스 관련)
     // =========================================================
     runtimeOnly 'com.mysql:mysql-connector-j'
-    implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
-    implementation 'org.hibernate.orm:hibernate-core:6.4.1.Final'
+    // implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+    // implementation 'org.hibernate.orm:hibernate-core:6.4.1.Final'
 
     // =========================================================
     // ✅ JWT (JSON Web Token 관련)
