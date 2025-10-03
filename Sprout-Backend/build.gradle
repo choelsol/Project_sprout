@@ -9,7 +9,7 @@ version = '0.0.1-SNAPSHOT'
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21) // Java 17을 사용하는 것이 일반적입니다. (필요 시 21로 변경)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }
 
@@ -17,89 +17,57 @@ repositories {
     mavenCentral()
 }
 
+// 특정 라이브러리의 하위 의존성 충돌을 방지하기 위한 설정
 configurations.all {
-    // Apache HttpClient 관련 중복 제거
     exclude group: "org.apache.httpcomponents", module: "httpclient"
 }
 
 dependencies {
     // =========================================================
-    // ✅ Spring Boot 스타터 의존성
+    // ✅ Spring Boot Starters (스프링 부트 핵심 기능)
     // =========================================================
-    // 데이터베이스 JPA, Hibernate 관련
     implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-
-    // 웹 개발 (REST API 등)
     implementation 'org.springframework.boot:spring-boot-starter-web'
-
-    // 스프링 시큐리티 (인증/인가)
     implementation 'org.springframework.boot:spring-boot-starter-security'
-
-    // 유효성 검사 (@Valid 등)
     implementation 'org.springframework.boot:spring-boot-starter-validation'
-
-    // Redis 연동
     implementation 'org.springframework.boot:spring-boot-starter-data-redis'
-
-    // 비동기 처리 및 WebFlux 관련
     implementation 'org.springframework.boot:spring-boot-starter-webflux'
-
-    // Thymeleaf 템플릿 엔진 (필요 시)
     implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
-
-    // 로깅
     implementation 'org.springframework.boot:spring-boot-starter-logging'
 
-
     // =========================================================
-    // ✅ 데이터베이스 드라이버
+    // ✅ Database (데이터베이스 관련)
     // =========================================================
-    // MySQL JDBC 드라이버 (runtimeOnly)
     runtimeOnly 'com.mysql:mysql-connector-j'
-    // 기존 mysql-connector-java:8.0.33과 동일한 기능
-
-    // =========================================================
-    // ✅ ORM 및 영속성 API
-    // =========================================================
     implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
     implementation 'org.hibernate.orm:hibernate-core:6.4.1.Final'
 
-
     // =========================================================
-    // ✅ JWT (JSON Web Token)
+    // ✅ JWT (JSON Web Token 관련)
     // =========================================================
     implementation 'io.jsonwebtoken:jjwt-api:0.11.5'
     runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.11.5'
     runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.11.5'
 
-
     // =========================================================
-    // ✅ 유틸리티 및 기타 라이브러리
+    // ✅ Utilities & Etc. (유틸리티 및 기타)
     // =========================================================
-    // JSON 파싱 (org.json)
     implementation 'org.json:json:20210307'
-
-    // HTTP 클라이언트
     implementation 'org.apache.httpcomponents.client5:httpclient5:5.2.1'
-    implementation 'org.apache.httpcomponents.client5:httpclient5-fluent:5.2.1'
-
-    // Jackson XML 처리 (농사로 API 등)
     implementation 'com.fasterxml.jackson.dataformat:jackson-dataformat-xml'
 
-    // Lombok (편의 기능, getter/setter 자동 생성)
+    // =========================================================
+    // ✅ Lombok (코드 자동 생성)
+    // =========================================================
     compileOnly 'org.projectlombok:lombok'
     annotationProcessor 'org.projectlombok:lombok'
 
-
     // =========================================================
-    // ✅ 테스트
+    // ✅ Test (테스트)
     // =========================================================
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
-// =========================================================
-// ✅ Task 설정
-// =========================================================
 tasks.named('test') {
     useJUnitPlatform()
 }
