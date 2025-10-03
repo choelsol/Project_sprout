@@ -17,9 +17,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
 import { useNavigation } from "@react-navigation/native";
 import styles from "../../styles/LoginScreenStyles";
-
-// const API_BASE_URL = "http://192.168.45.248:9090";
-const API_BASE_URL= "http://3.219.84.242:9090"; // // ✅ NEW EC2 백엔드 API 주소 설정
+import { API_BASE_URL } from "../../constants/auth"; // ✅ 중앙 관리 주소 가져오기
 
 
 export default function LoginScreen() {

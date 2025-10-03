@@ -673,7 +673,6 @@ const SearchScreen = ({ navigation, route }) => {
   const fetchPlantsFromNongsaroAPI = async ({ lightVal, grwhstleVal, waterVal, tempVal }) => {
     const apiKey = '20250228AE7XDRGIMGFOSM9SITT2OQ';
     const baseUrl = 'http://api.nongsaro.go.kr/service/garden/gardenList';
-<<<<<<< HEAD
     const url = `${baseUrl}?sType=all&sText=&lightChkVal=${light}&grwhstleChkVal=${grwhstle}&winterLwetChkVal=${winterLowTemp}&waterCycleSel=${waterSupply}&apiKey=${apiKey}&pageNo=1&numOfRows=300`;
     
     try {
@@ -696,19 +695,6 @@ const SearchScreen = ({ navigation, route }) => {
         setMasterPlantList([]); // 에러 발생 시 리스트를 비웁니다.
     } finally {
         setLoading(false); // try/catch/finally 구문으로 로딩 상태를 확실히 관리합니다.
-=======
-    const url = `${baseUrl}?sType=all&sText=&lightChkVal=${lightVal}&grwhstleChkVal=${grwhstleVal}&winterLwetChkVal=${tempVal}&waterCycleSel=${waterVal}&apiKey=${apiKey}&pageNo=1&numOfRows=300`;
-    try {
-      const response = await axios.get(url);
-      const parser = new xml2js.Parser({ explicitArray: false });
-      const parsed = await parser.parseStringPromise(response.data);
-      let items = parsed?.response?.body?.items?.item || [];
-      return Array.isArray(items) ? items : (items ? [items] : []);
-    } catch (error) {
-      console.error('농사로 API 호출 실패:', error);
-      Alert.alert("오류", "데이터를 불러오는 데 실패했습니다.");
-      return [];
->>>>>>> 452bc3b98d48ac044afbadc43df95146d03d12b5
     }
   };
 
