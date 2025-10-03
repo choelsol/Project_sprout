@@ -2,7 +2,7 @@ import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 // ✅ 백엔드 주소 설정 (이곳에서만 관리합니다!)
-const API_BASE_URL = "http://3.219.84.242:9090"; // ✅ NEW EC2 백엔드 API 주소로 통일
+const API_BASE_URL = "http://98.90.112.208:9090"; // ✅ NEW EC2 백엔드 API 주소로 통일
 
 // ✅ Axios 인스턴스 생성
 const api = axios.create({
