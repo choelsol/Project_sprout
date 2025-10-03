@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
 
     // 각 칸 스타일 
     columnCell: {
-        width: '95%', // 부모 컨테이너(90%)의 전체 너비를 사용
+        width: '102%', // 부모 컨테이너(90%)의 전체 너비를 사용
         marginBottom: 10, // 각 버튼 사이의 수직 간격
     },
 
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         position: 'absolute',
         marginBottom: height * 0.05,
-        width: width * 0.92,
+        width: width * 0.97,
         height: height * 0.19,
         top: Platform.OS === 'ios' ? height * -0.25 : height * -0.17,
     },
@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         position: 'absolute',
-        width: width * 0.92,
+        width: width * 0.97,
         height: height * 0.19,
         bottom: Platform.OS === 'ios' ? height * -0.08 : height * -0.16,
     },
@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         position: 'absolute',
-        width: width * 0.92,
+        width: width * 0.97,
         height: height * 0.19,
         bottom: Platform.OS === 'ios' ? height * -0.22 : height * -0.30,
     },
@@ -200,32 +200,11 @@ const styles = StyleSheet.create({
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
+
         marginTop: Platform.OS === 'ios' ? height * -0.05 : height * -0.2,
+        
     },
-    button3_1: {
-        justifyContent: "center",
-        alignItems: "center",
-        position: 'absolute',
-        width: width * 0.92,
-        height: height * 0.19,
-        bottom: Platform.OS === 'ios' ? height * -0.001 : height * -0.30,
-    },
-    button3_2: {
-        justifyContent: "center",
-        alignItems: "center",
-        position: 'absolute',
-        width: width * 0.92,
-        height: height * 0.19,
-        bottom: Platform.OS === 'ios' ? height * -0.1 : height * -0.4,
-    },
-    button3_3: {
-        justifyContent: "center",
-        alignItems: "center",
-        position: 'absolute',
-        width: width * 0.92,
-        height: height * 0.19,
-        bottom: Platform.OS === 'ios' ? height * -0.2 : height * -0.5,
-    },
+   
 
     buttonImage: {
         width: "100%",

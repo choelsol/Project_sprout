@@ -1,6 +1,9 @@
 import React from 'react';
-import { View, Image, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Image, Dimensions } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
 import MyPlantsScreen from './MyPlantsScreen';
 import SearchScreen from './SearchTab/SearchScreen';
 import DiaryScreen from './DiaryScreen';
@@ -10,35 +13,69 @@ const Tab = createBottomTabNavigator();
 
 // 커스텀 탭바 컴포넌트
 const CustomTabBar = ({ state, descriptors, navigation }) => {
-  return (
-    <View style={styles.tabBarContainer}>
-      {state.routes.map((route, index) => {
-        const isFocused = state.index === index;
-        const { options } = descriptors[route.key];
+  const insets = useSafeAreaInsets();
+  const screenWidth = Dimensions.get('window').width;
 
-        return (
-          <TouchableOpacity
-            key={route.key}
-            style={[styles.tabItem, isFocused && styles.activeTabBox]}
-            onPress={() => navigation.navigate(route.name)}
-          >
-            {options.tabBarIcon
-              ? options.tabBarIcon({ focused: isFocused, color: isFocused ? '#FFFFFF' : '#212915ff' })
-              : null}
-          </TouchableOpacity>
-        );
-      })}
+  // 탭바의 너비를 화면 너비의 80%로 설정
+  const tabBarWidth = screenWidth * 0.8;
+
+  return (
+    // ✅ 1. '투명 액자' 역할을 하는 tabBarOverlay View를 만듭니다.
+    // 여기에 하단 여백을 동적으로 적용합니다.
+    <View style={[styles.tabBarOverlay, { paddingBottom: insets.bottom > 0 ? insets.bottom : 10 }]}>
+      {/* ✅ 2. 실제 탭바 View입니다. 너비를 동적으로 설정합니다. */}
+      <View style={[styles.tabBarContainer, { width: tabBarWidth }]}>
+        {state.routes.map((route, index) => {
+          // ... (내부 로직은 이전과 동일)
+          const isFocused = state.index === index;
+          const { options } = descriptors[route.key];
+
+          const onPress = () => {
+            const event = navigation.emit({
+              type: 'tabPress',
+              target: route.key,
+              canPreventDefault: true,
+            });
+
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate(route.name, route.params);
+            }
+          };
+
+          return (
+            <TouchableOpacity
+              key={route.key}
+              style={styles.tabItem}
+              onPress={onPress}
+            >
+              <View style={[styles.iconContainer, isFocused && styles.activeTabBox]}>
+                <Image
+                  source={options.tabBarIconSource}
+                  style={[
+                    styles.tabIcon,
+                    { tintColor: isFocused ? '#212915ff' : '#FFFFFF' }
+                  ]}
+                />
+              </View>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
     </View>
   );
 };
 
-const AppHomeScreen = ({ navigation }) => {
+
+const AppHomeScreen = ({ route }) => {
+  // ✅ [로그 추가] AppHomeScreen이 route.params를 통해 데이터를 받았는지 확인합니다.
+  console.log("📮 AppHomeScreen이 받은 데이터:", route.params?.surveyData);
+
+  const { surveyData } = route.params || {};
+
   return (
-    <View style={{ flex: 1 }}>
-      <Tab.Navigator
+    <Tab.Navigator
         screenOptions={{
           headerShown: false,
-          tabBarStyle: { display: 'none' },  // 탭바 스타일을 숨기지 않음
         }}
         tabBar={(props) => <CustomTabBar {...props} />}
       >
@@ -46,40 +83,25 @@ const AppHomeScreen = ({ navigation }) => {
           name="MyPlants"
           component={MyPlantsScreen}
           options={{
-            tabBarIcon: ({ focused, color }) => (
-              <Image
-                source={require('../../assets/home.png')}
-                style={[styles.tabIcon, { tintColor: color }]}
-              />
-            ),
+            tabBarIconSource: require('../../assets/home.png'),
           }}
         />
         <Tab.Screen
           name="Search"
           component={SearchScreen}
+          initialParams={{ surveyData }}
           options={{
-            tabBarIcon: ({ focused, color }) => (
-              <Image
-                source={require('../../assets/search.png')}
-                style={[styles.tabIcon, { tintColor: color }]}
-              />
-            ),
+            tabBarIconSource: require('../../assets/search.png'),
           }}
         />
         <Tab.Screen
           name="Diary"
           component={DiaryScreen}
           options={{
-            tabBarIcon: ({ focused, color }) => (
-              <Image
-                source={require('../../assets/diary.png')}
-                style={[styles.tabIcon, { tintColor: color }]}
-              />
-            ),
+            tabBarIconSource: require('../../assets/diary.png'),
           }}
         />
       </Tab.Navigator>
-    </View>
   );
 };
 
