@@ -6,14 +6,15 @@ const styles = StyleSheet.create({
   contentBox: {
     flex: 1,
     justifyContent: 'center',
-    marginTop: hp('10%'),
+    marginTop: hp('12%'),
     marginBottom: hp('2%'),
-    bottom: hp('5%'),
-    marginHorizontal: wp('2%'),
+    bottom: hp('6.2%'),
+    marginHorizontal: wp('-3%'),
+    marginVertical: hp('1.5%'),
     borderRadius: wp('8%'),
     backgroundColor: '#405623',
     padding: wp('4%'),
-    maxHeight: hp('77%'),
+    maxHeight: hp('76%'),
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowRadius: 10,
@@ -47,7 +48,7 @@ const styles = StyleSheet.create({
   searchRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
   input: {
     height: 40,
-    backgroundColor: '#DBDEAF',
+    backgroundColor: '#FBFBEA',
     borderRadius: 20,
     paddingLeft: 8,
     flex: 1,
@@ -119,6 +120,18 @@ conditionButtonImage: {
     fontSize: 16,
     color: '#555',
     textAlign: 'right',
+  },
+  // ✅ 버튼을 고정하는 핵심 스타일
+  aiCamButton: {
+    position: 'absolute', // 1. 절대 위치 사용
+    top: 15,              // 2. 부모(contentBox)의 상단에서 20만큼 아래로
+    right: 20,            // 3. 부모(contentBox)의 오른쪽에서 25만큼 안으로
+    zIndex: 1,            // (선택사항) 다른 요소들보다 위에 보이게 함
+  },
+
+  aiCamButtonIcon: {
+    width: 45, // 아이콘 이미지의 너비
+    height: 45,// 아이콘 이미지의 높이
   },
 });
 

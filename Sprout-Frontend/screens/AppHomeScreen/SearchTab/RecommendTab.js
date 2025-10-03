@@ -1,19 +1,18 @@
-// components/RecommendTabs.js
-
 import React from 'react';
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 
-const RecommendTab = ({ activeTab, setActiveTab, setAllResults, masterPlantList, mockRecommendations, setSText }) => {
+// ✅ 1. 받는 props를 단순화합니다.
+const RecommendTab = ({ activeTab, setActiveTab, setSText }) => {
   
+  // ✅ 2. '추천' 버튼 핸들러: activeTab을 'recommend'로 변경하고 검색어를 초기화합니다.
   const handleRecommendPress = () => {
     setActiveTab('recommend');
-    setSText(''); // 추천 탭 클릭 시 검색어 초기화
-    setAllResults(mockRecommendations);
+    setSText(''); 
   };
 
+  // ✅ 3. '전체' 버튼 핸들러: activeTab을 'all'로만 변경합니다.
   const handleAllPress = () => {
     setActiveTab('all');
-    setAllResults(masterPlantList);
   };
 
   return (
@@ -41,30 +40,30 @@ const RecommendTab = ({ activeTab, setActiveTab, setAllResults, masterPlantList,
   );
 };
 
-// ✅ 아래 StyleSheet 부분이 수정되었습니다.
+// 스타일은 기존과 동일합니다.
 const styles = StyleSheet.create({
   tabContainer: {
     flexDirection: 'row',
-    justifyContent: 'center', // 버튼들을 중앙으로 모읍니다.
-    alignItems: 'center',
-    marginVertical: 5,
+    backgroundColor: '#344221',
+    borderRadius: 50,
+    padding: 6,
+    marginVertical: -1,
+    marginHorizontal: -2,
   },
   tabButton: {
-    paddingVertical: 10,
-    paddingHorizontal: 22,
-    borderRadius: 50, // 더 둥글게 만들어줍니다.
-    borderWidth: 1.5,
-    borderColor: 'transparent',
-    backgroundColor: '#344221',
-    marginHorizontal: 8, // 버튼 사이에 수평 간격을 줍니다.
+    flex: 1,
+    paddingVertical: 8,
+    borderRadius: 50,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   activeTabButton: {
     backgroundColor: '#DBDEAF',
   },
   tabButtonText: {
-    color: '#FFFFFFFF',
+    color: '#FFFFFF',
     fontWeight: 'bold',
-    fontSize: 15,
+    fontSize: 13,
   },
   activeTabButtonText: {
     color: '#344221',

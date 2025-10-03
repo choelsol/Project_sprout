@@ -62,18 +62,120 @@ const styles = StyleSheet.create({
         left: width * 0.07,
         zIndex: 2,
     },
-    buttonContainer: {
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        marginTop: height * -0.04,
+
+    /*---------------------------------------------------------*/
+
+    // ✅ 2페이지 관련 코든 컨테이너 스타일 (새로 추가)
+    columnContainer: {
+        width: '85%',
+        marginTop: height * -0.04, // 2페이지의 제목과의 전체적인 상단 간격
+        alignItems: 'center', // 내부 항목들을 중앙 정렬
     },
+
+    // 각 칸 스타일 
+    columnCell: {
+        width: '102%', // 부모 컨테이너(90%)의 전체 너비를 사용
+        marginBottom: 10, // 각 버튼 사이의 수직 간격
+    },
+
+    cardButton2: {
+        width: '100%',
+        height: height * 0.11, // 원하는 높이로 설정 (예: 12%)
+        backgroundColor: '#FFFFFF',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#F0F0F0',
+        alignItems: 'center',
+        flexDirection: 'row', // ✅ 아이콘과 텍스트를 가로로 배치
+        paddingHorizontal: -1.0, // ✅ 내용물 좌우 여백 추가
+        // iOS 그림자
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 3.84,
+        // Android 그림자
+        elevation: 5,
+    },
+    // ✅ 카드 버튼 안의 텍스트 스타일 수정: 아이콘과의 간격 확보
+    cardText2: {
+        fontSize: 18,
+        fontWeight: '600',
+        color: '#405623',
+        marginLeft: -0.5, // ✅ 아이콘과 텍스트 사이의 간격
+        paddingHorizontal: 12, // 텍스트 좌우 여백 추가
+    },
+
+    /*---------------------------------------------------------*/
+
+    // ✅ 2,3페이지 관련 코드들 (그리드 컨테이너)
+    gridContainer: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-around',
+        width: '95%',
+        marginTop: height * -0.04,// ✅ 이 값을 줄여서 제목과 버튼 그룹 사이의 간격을 좁혔습니다.
+    },
+
+    gridContainer2: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-around',
+        width: '95%',
+        marginTop: height * -0.04,// ✅ 이 값을 줄여서 제목과 버튼 그룹 사이의 간격을 좁혔습니다.
+    },
+
+    // ✅ 카드 버튼 스타일 수정: 가로 정렬 추가
+    cardButton: {
+        width: '100%',
+        height: height * 0.12,
+        backgroundColor: '#FFFFFF',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#F0F0F0',
+        alignItems: 'center',
+        flexDirection: 'row', // ✅ 아이콘과 텍스트를 가로로 배치
+        paddingHorizontal: -1.0, // ✅ 내용물 좌우 여백 추가
+        // iOS 그림자
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 3.84,
+        // Android 그림자
+        elevation: 5,
+    },
+
+
+    // 그리드 각 칸의 스타일
+    gridCell: {
+        width: '47%',
+        marginBottom: 25,
+    },
+
+    // ✅ 카드 버튼 안의 텍스트 스타일 수정: 아이콘과의 간격 확보
+    cardText: {
+        fontSize: 18,
+        fontWeight: '600',
+        color: '#405623',
+        marginLeft: -0.5, // ✅ 아이콘과 텍스트 사이의 간격
+    },
+
+    // ✅ 카드 버튼 안의 아이콘 스타일 수정
+    cardIcon: {
+        width: 100,  // ✅ 아이콘 너비 고정
+        height: 100, // ✅ 아이콘 높이 고정
+        resizeMode: 'contain',
+    },
+
+    
+
+    /*---------------------------------------------------------*/
+
     button1: {
         justifyContent: "center",
         alignItems: "center",
         position: 'absolute',
         marginBottom: height * 0.05,
-        width: width * 0.92,
+        width: width * 0.97,
         height: height * 0.19,
         top: Platform.OS === 'ios' ? height * -0.25 : height * -0.17,
     },
@@ -81,7 +183,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         position: 'absolute',
-        width: width * 0.92,
+        width: width * 0.97,
         height: height * 0.19,
         bottom: Platform.OS === 'ios' ? height * -0.08 : height * -0.16,
     },
@@ -89,42 +191,21 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
         position: 'absolute',
-        width: width * 0.92,
+        width: width * 0.97,
         height: height * 0.19,
         bottom: Platform.OS === 'ios' ? height * -0.22 : height * -0.30,
     },
 
-    buttonContainer3: {
+    buttonContainer: {
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
-        marginTop: Platform.OS === 'ios' ? height * -0.1 : height * -0.55,
+
+        marginTop: Platform.OS === 'ios' ? height * -0.05 : height * -0.2,
+        
     },
-    button3_1: {
-        justifyContent: "center",
-        alignItems: "center",
-        position: 'absolute',
-        width: width * 0.92,
-        height: height * 0.19,
-        bottom: Platform.OS === 'ios' ? height * -0.001 : height * -0.30,
-    },
-    button3_2: {
-        justifyContent: "center",
-        alignItems: "center",
-        position: 'absolute',
-        width: width * 0.92,
-        height: height * 0.19,
-        bottom: Platform.OS === 'ios' ? height * -0.1 : height * -0.4,
-    },
-    button3_3: {
-        justifyContent: "center",
-        alignItems: "center",
-        position: 'absolute',
-        width: width * 0.92,
-        height: height * 0.19,
-        bottom: Platform.OS === 'ios' ? height * -0.2 : height * -0.5,
-    },
-    
+   
+
     buttonImage: {
         width: "100%",
         height: "100%",
@@ -215,7 +296,7 @@ const styles = StyleSheet.create({
         height: 300,
         top: Platform.OS === 'ios' ? -5 : 90,
     },
-    
+
     footer: {
         position: "absolute",
         bottom: height * 0.02,
