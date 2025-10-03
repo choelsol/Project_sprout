@@ -270,26 +270,14 @@ const IOTSettingsScreen = ({ navigation }) => {
           {sunLevels.map((level) => (
             <TouchableOpacity
               key={level.id}
-              onPress={async () => {
-                setSelectedId(level.id);
-                await AsyncStorage.setItem('selectedId', level.id);
-                if (ledStatus) {
-                  const modeMap = { a: 'on1', b: 'on2', c: 'on3' };
-                  try {
-                    const url = `http://192.168.0.236:8090/api/led/${modeMap[level.id]}`;
-                    await axios.get(url);
-                  } catch (error) {
-                    console.warn(error);
-                  }
-                }
-              }}
+              onPress={() => handleLedLevelSelect(level)}
               style={styles.sunbutton}
             >
               <Image
-                source={selectedId === level.id ? level.on : level.off}
+                source={selectedSunLevel?.id === level.id ? level.on : level.off}
                 style={styles.sunimage}
               />
-              <Text style={selectedId === level.id ? styles.labelSelected : styles.label}>
+              <Text style={selectedSunLevel?.id === level.id ? styles.labelSelected : styles.label}>
                 {level.label}
               </Text>
             </TouchableOpacity>

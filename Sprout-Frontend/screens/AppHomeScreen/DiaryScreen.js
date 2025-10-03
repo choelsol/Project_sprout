@@ -381,7 +381,7 @@ const handlePlantSubmit = async () => {
                     data={plantData}
                     renderItem={renderItem}
                     keyExtractor={(item) => item.id}
-                    ListEmptyComponent={<Text style={styles.emptyListText}>식물을 추가하여 다이어리를 시작하세요!</Text>}
+                    ListEmptyComponent={<Text style={styles.emptyListText}>이거 왜 안되는 거야야야야</Text>}
                 />
             </View>
 
