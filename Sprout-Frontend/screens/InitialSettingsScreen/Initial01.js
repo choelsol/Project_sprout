@@ -76,33 +76,52 @@ const Initial01 = () => {
                 </View>
 
                 {/* 2번째 페이지: 물주기 주기 선택 */}
-                <View key="2" style={styles.page}>
-                    <Text style={styles.pageText}>식물에 물을 얼마나</Text>
-                    <Text style={styles.pageText2}>자주 줄 수 있나요?</Text>
-                    <View style={styles.columnContainer}>
-                        {/* ✅ 원래 구조인 columnCell View 복원 */}
-                        <View style={styles.columnCell}>
-                            <TouchableOpacity style={styles.cardButton2} onPress={() => handleSelection('waterCycleSel', '053001', 2)}>
-                                <Text style={styles.cardText2}>매일 물주기 (항상 흙이 젖어있도록)</Text>
-                            </TouchableOpacity>
-                        </View>
-                        <View style={styles.columnCell}>
-                            <TouchableOpacity style={styles.cardButton2} onPress={() => handleSelection('waterCycleSel', '053002', 2)}>
-                                <Text style={styles.cardText2}>2~3일에 한 번 물주기 (흙을 촉촉하게 유지)</Text>
-                            </TouchableOpacity>
-                        </View>
-                        <View style={styles.columnCell}>
-                            <TouchableOpacity style={styles.cardButton2} onPress={() => handleSelection('waterCycleSel', '053003', 2)}>
-                                <Text style={styles.cardText2}>3~5일에 한 번 물주기 (흙 표면이 말랐을 때)</Text>
-                            </TouchableOpacity>
-                        </View>
-                        <View style={styles.columnCell}>
-                            <TouchableOpacity style={styles.cardButton2} onPress={() => handleSelection('waterCycleSel', '053004', 3)}>
-                                <Text style={styles.cardText2}>5~7일에 한 번 물주기 (흙 대부분이 말랐을 때)</Text>
-                            </TouchableOpacity>
-                        </View>
-                    </View>
+<View key="2" style={styles.page}>
+    <Text style={styles.pageText}>식물에 물을 얼마나</Text>
+    <Text style={styles.pageText2}>자주 줄 수 있나요?</Text>
+    <View style={styles.columnContainer}>
+        {/* 버튼 1 */}
+        <View style={styles.columnCell}>
+            <TouchableOpacity style={styles.cardButton2} onPress={() => handleSelection('waterCycleSel', '053001', 2)}>
+                <Image source={require('../../assets/icon_water1.png')} style={styles.cardIcon2} />
+                <View style={styles.textContainer2}>
+                    <Text style={styles.cardText2}>매일 물주기</Text>
+                    <Text style={styles.cardSubText2}>(항상 흙이 젖어있도록)</Text>
                 </View>
+            </TouchableOpacity>
+        </View>
+        {/* 버튼 2 */}
+        <View style={styles.columnCell}>
+            <TouchableOpacity style={styles.cardButton2} onPress={() => handleSelection('waterCycleSel', '053002', 2)}>
+                <Image source={require('../../assets/icon_water2.png')} style={styles.cardIcon2} />
+                <View style={styles.textContainer2}>
+                    <Text style={styles.cardText2}>2~3일에 한 번 물주기</Text>
+                    <Text style={styles.cardSubText2}>(흙을 촉촉하게 유지)</Text>
+                </View>
+            </TouchableOpacity>
+        </View>
+        {/* 버튼 3 */}
+        <View style={styles.columnCell}>
+            <TouchableOpacity style={styles.cardButton2} onPress={() => handleSelection('waterCycleSel', '053003', 2)}>
+                <Image source={require('../../assets/icon_water3.png')} style={styles.cardIcon2} />
+                <View style={styles.textContainer2}>
+                    <Text style={styles.cardText2}>3~5일에 한 번 물주기</Text>
+                    <Text style={styles.cardSubText2}>(흙 표면이 말랐을 때)</Text>
+                </View>
+            </TouchableOpacity>
+        </View>
+        {/* 버튼 4 */}
+        <View style={styles.columnCell}>
+            <TouchableOpacity style={styles.cardButton2} onPress={() => handleSelection('waterCycleSel', '053004', 3)}>
+                <Image source={require('../../assets/icon_water4.png')} style={styles.cardIcon2} />
+                <View style={styles.textContainer2}>
+                    <Text style={styles.cardText2}>5~7일에 한 번 물주기</Text>
+                    <Text style={styles.cardSubText2}>(흙 대부분이 말랐을 때)</Text>
+                </View>
+            </TouchableOpacity>
+        </View>
+    </View>
+</View>
 
                 {/* 3번째 페이지: 식물 형태 선택 */}
                 <View key="3" style={styles.page}>

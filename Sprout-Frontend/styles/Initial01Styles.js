@@ -67,27 +67,27 @@ const styles = StyleSheet.create({
 
     // ✅ 2페이지 관련 코든 컨테이너 스타일 (새로 추가)
     columnContainer: {
-        width: '85%',
-        marginTop: height * -0.04, // 2페이지의 제목과의 전체적인 상단 간격
+        width: '90%',
+        marginTop: height * -0.05, // 2페이지의 제목과의 전체적인 상단 간격
         alignItems: 'center', // 내부 항목들을 중앙 정렬
     },
 
     // 각 칸 스타일 
     columnCell: {
-        width: '102%', // 부모 컨테이너(90%)의 전체 너비를 사용
-        marginBottom: 10, // 각 버튼 사이의 수직 간격
+        width: '98%', // 부모 컨테이너(90%)의 전체 너비를 사용
+        marginBottom: 14, // 각 버튼 사이의 수직 간격
     },
 
     cardButton2: {
         width: '100%',
-        height: height * 0.11, // 원하는 높이로 설정 (예: 12%)
+        height: height * 0.102, 
         backgroundColor: '#FFFFFF',
-        borderRadius: 12,
+        borderRadius: 25,
         borderWidth: 1,
-        borderColor: '#F0F0F0',
+        borderColor: '#F0F0F0', // ✅✅ 노란색에서 회색으로 수정
         alignItems: 'center',
-        flexDirection: 'row', // ✅ 아이콘과 텍스트를 가로로 배치
-        paddingHorizontal: -1.0, // ✅ 내용물 좌우 여백 추가
+        flexDirection: 'row', 
+        paddingHorizontal: 40, // ✅✅ 아이콘 좌우 여백을 위해 수정
         // iOS 그림자
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 2 },
@@ -96,13 +96,29 @@ const styles = StyleSheet.create({
         // Android 그림자
         elevation: 5,
     },
-    // ✅ 카드 버튼 안의 텍스트 스타일 수정: 아이콘과의 간격 확보
+    // ✅✅ 텍스트를 감싸는 컨테이너 스타일 (새로 추가)
+    textContainer2: {
+        flexDirection: 'column',
+        marginLeft: 50, // 아이콘과 텍스트 그룹 사이의 간격
+    },
+    // ✅✅ 메인 텍스트 스타일 수정
     cardText2: {
         fontSize: 18,
         fontWeight: '600',
         color: '#405623',
-        marginLeft: -0.5, // ✅ 아이콘과 텍스트 사이의 간격
-        paddingHorizontal: 12, // 텍스트 좌우 여백 추가
+    },
+    // ✅✅ 서브 텍스트 스타일 (새로 추가)
+    cardSubText2: {
+        fontSize: 14,
+        fontWeight: '400',
+        color: '#869375', // 연한 녹색/회색
+        marginTop: 4, // 메인 텍스트와의 간격
+    },
+    // 아이콘 스타일 (기존과 동일)
+    cardIcon2: {
+        width: 60,
+        height: 60,
+        resizeMode: 'contain',
     },
 
     /*---------------------------------------------------------*/
@@ -129,7 +145,7 @@ const styles = StyleSheet.create({
         width: '100%',
         height: height * 0.12,
         backgroundColor: '#FFFFFF',
-        borderRadius: 12,
+        borderRadius: 25,
         borderWidth: 1,
         borderColor: '#F0F0F0',
         alignItems: 'center',
