@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
 
     // ✅ 2페이지 관련 코든 컨테이너 스타일 (새로 추가)
     columnContainer: {
-        width: '90%',
+        width: '85%',
         marginTop: height * -0.04, // 2페이지의 제목과의 전체적인 상단 간격
         alignItems: 'center', // 내부 항목들을 중앙 정렬
     },
@@ -78,14 +78,45 @@ const styles = StyleSheet.create({
         marginBottom: 10, // 각 버튼 사이의 수직 간격
     },
 
-    cardButtonPage2: {
-        height: height * 0.12, // 원하는 높이로 설정 (예: 12%)
+    cardButton2: {
+        width: '100%',
+        height: height * 0.11, // 원하는 높이로 설정 (예: 12%)
+        backgroundColor: '#FFFFFF',
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: '#F0F0F0',
+        alignItems: 'center',
+        flexDirection: 'row', // ✅ 아이콘과 텍스트를 가로로 배치
+        paddingHorizontal: -1.0, // ✅ 내용물 좌우 여백 추가
+        // iOS 그림자
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.2,
+        shadowRadius: 3.84,
+        // Android 그림자
+        elevation: 5,
+    },
+    // ✅ 카드 버튼 안의 텍스트 스타일 수정: 아이콘과의 간격 확보
+    cardText2: {
+        fontSize: 18,
+        fontWeight: '600',
+        color: '#405623',
+        marginLeft: -0.5, // ✅ 아이콘과 텍스트 사이의 간격
+        paddingHorizontal: 12, // 텍스트 좌우 여백 추가
     },
 
     /*---------------------------------------------------------*/
 
     // ✅ 2,3페이지 관련 코드들 (그리드 컨테이너)
     gridContainer: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-around',
+        width: '95%',
+        marginTop: height * -0.04,// ✅ 이 값을 줄여서 제목과 버튼 그룹 사이의 간격을 좁혔습니다.
+    },
+
+    gridContainer2: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'space-around',
@@ -134,6 +165,8 @@ const styles = StyleSheet.create({
         height: 100, // ✅ 아이콘 높이 고정
         resizeMode: 'contain',
     },
+
+    
 
     /*---------------------------------------------------------*/
 

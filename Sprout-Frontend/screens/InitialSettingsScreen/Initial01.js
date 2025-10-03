@@ -63,13 +63,13 @@ const Initial01 = () => {
                     <Text style={styles.pageText2}>두고 싶으세요?</Text>
 
                     <View style={styles.buttonContainer}>
-                        <TouchableOpacity style={styles.button1} onPress={() => goToNextPage(2)}>
+                        <TouchableOpacity style={styles.button1} onPress={() => goToNextPage(1)}>
                             <Image source={require("../../assets/indoorBt.png")} style={styles.buttonImage} />
                         </TouchableOpacity>
-                        <TouchableOpacity style={styles.button2} onPress={() => goToNextPage(2)}>
+                        <TouchableOpacity style={styles.button2} onPress={() => goToNextPage(1)}>
                             <Image source={require("../../assets/verandaBt.png")} style={styles.buttonImage} />
                         </TouchableOpacity>
-                        <TouchableOpacity style={styles.button3} onPress={() => goToNextPage(2)}>
+                        <TouchableOpacity style={styles.button3} onPress={() => goToNextPage(1)}>
                             <Image source={require("../../assets/outdoorBt.png")} style={styles.buttonImage} />
                         </TouchableOpacity>
                     </View>
@@ -85,29 +85,29 @@ const Initial01 = () => {
                     <View style={styles.columnContainer}>
                         {/* 버튼 1 */}
                         <View style={styles.columnCell}>
-                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
-                                <Text style={styles.cardText}>매일 물주기 (항상 흙이 젖어있도록)</Text>
+                            <TouchableOpacity style={styles.cardButton2} onPress={() => goToNextPage(2)}>
+                                <Text style={styles.cardText2}>매일 물주기 (항상 흙이 젖어있도록)</Text>
                             </TouchableOpacity>
                         </View>
 
                         {/* 버튼 2 */}
                         <View style={styles.columnCell}>
-                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
-                                <Text style={styles.cardText}>2~3일에 한 번 물주기 (흙을 촉촉하게 유지)</Text>
+                            <TouchableOpacity style={styles.cardButton2} onPress={() => goToNextPage(2)}>
+                                <Text style={styles.cardText2}>2~3일에 한 번 물주기 (흙을 촉촉하게 유지)</Text>
                             </TouchableOpacity>
                         </View>
 
                         {/* 버튼 3 */}
                         <View style={styles.columnCell}>
-                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
-                                <Text style={styles.cardText}>3~5일에 한 번 물주기 (흙 표면이 말랐을 때)</Text>
+                            <TouchableOpacity style={styles.cardButton2} onPress={() => goToNextPage(2)}>
+                                <Text style={styles.cardText2}>3~5일에 한 번 물주기 (흙 표면이 말랐을 때)</Text>
                             </TouchableOpacity>
                         </View>
 
                         {/* 버튼 4 */}
                         <View style={styles.columnCell}>
-                            <TouchableOpacity style={styles.cardButton} onPress={() => goToNextPage(2)}>
-                                <Text style={styles.cardText}>5~7일에 한 번 물주기 (흙 대부분이 말랐을 때)</Text>
+                            <TouchableOpacity style={styles.cardButton2} onPress={() => goToNextPage(3)}>
+                                <Text style={styles.cardText2}>5~7일에 한 번 물주기 (흙 대부분이 말랐을 때)</Text>
                             </TouchableOpacity>
                         </View>
                     </View>
