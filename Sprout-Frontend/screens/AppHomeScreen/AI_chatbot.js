@@ -14,8 +14,6 @@ import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
 
 
-const PLANT_ID_API_KEY = 'nZiN6mNOnRxP0DRJdflQzENP8G6PBEOzWj2MHrAV3tq4BaahyI';
-
 const App = () => {
   const [imageUri, setImageUri] = useState(null);
   const [plantInfo, setPlantInfo] = useState(null);
@@ -84,10 +82,10 @@ const App = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>🌱 식물 인식 AI</Text>
+      <Text style={styles.title}>🌱 식물 AI 챗봇 </Text>
       <TouchableOpacity style={styles.button} onPress={handleOpenCamera}>
         {/* 3. 버튼 텍스트를 원래대로 수정했습니다. */}
-        <Text style={styles.buttonText}>카메라로 식물 촬영하기</Text>
+        <Text style={styles.buttonText}>김다연 빵구 냄새 지독해</Text>
       </TouchableOpacity>
       {imageUri && <Image source={{ uri: imageUri }} style={styles.image} />}
       {loading && <ActivityIndicator size="large" color="#006400" />}
