@@ -7,7 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/sensor")
 public class SensorController {
 
     private final SensorDataRepository sensorDataRepository;
@@ -18,14 +18,13 @@ public class SensorController {
         this.webSocketService = webSocketService;
     }
 
-    @PostMapping("/sensor")
-    public ResponseEntity<String> receiveSensorData(@RequestBody SensorData data) {
-        // 1. ESP32로부터 받은 센서 데이터를 DB에 저장합니다.
-        SensorData savedData = sensorDataRepository.save(data);
+    @PostMapping
+    public ResponseEntity<SensorData> saveSensorData(@RequestBody SensorData sensorData) {
+        // ✅ [추가] ESP32로부터 데이터가 도착했는지 확인하는 로그
+        System.out.println("✅ Received sensor data from ESP32: " + sensorData.toString());
 
-        // 2. 저장된 데이터를 웹소켓에 연결된 모든 클라이언트(앱)에게 전송합니다.
+        SensorData savedData = sensorDataRepository.save(sensorData);
         webSocketService.sendSensorData(savedData);
-
-        return ResponseEntity.ok("데이터 수신 및 저장 성공");
+        return ResponseEntity.ok(savedData);
     }
 }
