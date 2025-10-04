@@ -18,12 +18,13 @@ const char* API_KEY = "esp32-project-secret-key-123";
 #define LIGHT_PIN   35
 #define LED_PIN     16
 #define NUM_PIXELS  12
-#define TFT_CS      5
-#define TFT_DC      2
-#define TFT_RST     4
+//#define TFT_CS      5
+//#define TFT_DC      2
+//#define TFT_RST     4
 
 // --- 객체 선언 ---
 DHT dht(DHTPIN, DHTTYPE);
+//Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
 Adafruit_NeoPixel strip(NUM_PIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
 WebServer server(8090);
 
