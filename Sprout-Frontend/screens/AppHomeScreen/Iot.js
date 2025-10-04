@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import useIotStore from '../../store/iotStore';
 import 'url-search-params-polyfill';
 import { Modal, Platform, TextInput, View, Text, TouchableOpacity, Alert, Image, ScrollView } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -21,51 +22,23 @@ const sunLevels = [
 const IOTSettingsScreen = ({ navigation }) => {
   // --- 상태 변수 (State) ---
   const [modalVisible, setModalVisible] = useState(false);
-  const [soilMoisture, setSoilMoisture] = useState(0);
-  const [temperature, setTemperature] = useState(0);
-  const [lightLevel, setLightLevel] = useState(0);
+  // zustand 스토어에서 실시간 데이터 가져오기
+  const { soilMoisture, temperature, lightLevel } = useIotStore();
   const [ledStatus, setLedStatus] = useState(false);
   const [selectedSunLevel, setSelectedSunLevel] = useState(null);
   const [pageIndex, setPageIndex] = useState(0);
   const [ssid, setSsid] = useState('');
   const [password, setPassword] = useState('');
 
-  // --- 🎯 [수정] 실시간 데이터 수신 및 초기값 로드 ---
+  // AsyncStorage에서 이전 제어 상태 값 로드
   useEffect(() => {
-    // 1. 실시간 데이터 수신을 위한 웹소켓 연결
-    const ws = new WebSocket(WEBSOCKET_URL);
-
-    ws.onopen = () => console.log("✅ 웹소켓 서버에 연결되었습니다.");
-    ws.onclose = () => console.log("❌ 웹소켓 연결이 종료되었습니다.");
-    ws.onerror = (error) => console.error("웹소켓 에러:", error);
-
-    ws.onmessage = (event) => {
-      try {
-        const data = JSON.parse(event.data);
-        console.log("실시간 데이터 수신:", data);
-
-        // 수신한 데이터로 상태 업데이트
-        if (data.temperature !== undefined) setTemperature(Number(data.temperature));
-        if (data.soilMoisture !== undefined) setSoilMoisture(Number(data.soilMoisture));
-        if (data.lightLevel !== undefined) setLightLevel(Number(data.lightLevel));
-
-      } catch (e) {
-        console.error("실시간 데이터 처리 오류:", e);
-      }
-    };
-    
-    // 2. AsyncStorage에서 이전 제어 상태 값 로드
     const loadStoredValues = async () => {
       const storedLed = await AsyncStorage.getItem('ledStatus');
       const storedSunLevel = await AsyncStorage.getItem('selectedSunLevel');
       if (storedLed !== null) setLedStatus(storedLed === 'true');
       if (storedSunLevel !== null) setSelectedSunLevel(JSON.parse(storedSunLevel));
     };
-
     loadStoredValues();
-
-    // 컴포넌트 언마운트 시 웹소켓 연결 정리
-    return () => ws.close();
   }, []);
 
   // --- ✅ [추가] 명령 전송 헬퍼 함수 ---
