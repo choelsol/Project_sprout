@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'; 
 import {
   SafeAreaView,
   StyleSheet,
@@ -8,10 +8,11 @@ import {
   View,
   ActivityIndicator,
   Alert,
+  Linking,
 } from 'react-native';
-// 1. import 변경: 'react-native-image-picker' 대신 'expo-image-picker'를 사용합니다.
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
+
 
 const PLANT_ID_API_KEY = 'nZiN6mNOnRxP0DRJdflQzENP8G6PBEOzWj2MHrAV3tq4BaahyI';
 
@@ -20,44 +21,43 @@ const App = () => {
   const [plantInfo, setPlantInfo] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  // 2. 카메라 실행 함수 전체 변경: expo-image-picker 방식에 맞게 수정합니다.
-  const handleOpenCamera = async () => {
-    // 2-1. 카메라 접근 권한을 요청합니다.
-    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
 
+  const handleOpenCamera = async () => {
+    console.log("카메라 버튼 클릭됨");
+    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
     if (permissionResult.granted === false) {
       Alert.alert("권한 필요", "앱에서 카메라를 사용하려면 권한을 허용해야 합니다.");
       return;
     }
-
-    // 2-2. 카메라를 실행합니다.
     const result = await ImagePicker.launchCameraAsync({
-      mediaTypes: ImagePicker.MediaType.Images,
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
       allowsEditing: true,
       quality: 1,
     });
-
-    // 2-3. 사용자가 사진 선택을 취소하지 않았다면 이미지를 처리합니다.
-    if (!result.canceled) {
+    console.log(result);
+    if (!result.canceled && result.assets && result.assets.length > 0) {
       setImageUri(result.assets[0].uri);
       identifyPlant(result.assets[0].uri);
+    } else {
+      Alert.alert("촬영 취소 또는 오류", "이미지를 가져오지 못했습니다.");
     }
   };
 
-
-  // Plant.id API로 식물 정보 요청 함수 (이 부분은 수정할 필요 없습니다)
   const identifyPlant = async (uri) => {
     if (!uri) return;
     setLoading(true);
     setPlantInfo(null);
-
     const formData = new FormData();
     formData.append('images', {
       uri: uri,
       type: 'image/jpeg',
       name: 'plant.jpg',
     });
-
+    formData.append('lang', 'ko');
+    const plantDetails = ['common_names', 'url', 'description'];
+    plantDetails.forEach(detail => {
+      formData.append('plant_details', detail);
+    });
     try {
       const { data } = await axios.post(
         'https://api.plant.id/v2/identify',
@@ -69,7 +69,6 @@ const App = () => {
           },
         }
       );
-
       if (data.suggestions && data.suggestions.length > 0) {
         setPlantInfo(data.suggestions[0]);
       } else {
@@ -87,6 +86,7 @@ const App = () => {
     <SafeAreaView style={styles.container}>
       <Text style={styles.title}>🌱 식물 인식 AI</Text>
       <TouchableOpacity style={styles.button} onPress={handleOpenCamera}>
+        {/* 3. 버튼 텍스트를 원래대로 수정했습니다. */}
         <Text style={styles.buttonText}>카메라로 식물 촬영하기</Text>
       </TouchableOpacity>
       {imageUri && <Image source={{ uri: imageUri }} style={styles.image} />}
@@ -97,26 +97,53 @@ const App = () => {
           <Text style={styles.resultText}>
             이름: <Text style={styles.plantName}>{plantInfo.plant_name}</Text>
           </Text>
+          {plantInfo.plant_details.common_names && (
+            <Text style={styles.resultText}>
+              일반명: {plantInfo.plant_details.common_names.join(', ')}
+            </Text>
+          )}
           <Text style={styles.resultText}>
             확률: {(plantInfo.probability * 100).toFixed(2)}%
           </Text>
+          {plantInfo.plant_details.description && (
+            <Text style={styles.descriptionText}>
+              {plantInfo.plant_details.description.value}
+            </Text>
+          )}
+          {plantInfo.plant_details.url && (
+            <TouchableOpacity onPress={() => Linking.openURL(plantInfo.plant_details.url)}>
+              <Text style={styles.linkText}>자세히 보기 (위키피디아)</Text>
+            </TouchableOpacity>
+          )}
         </View>
       )}
     </SafeAreaView>
   );
 };
 
-// --- 스타일 코드는 여기에 붙여넣으세요 (이전 답변 참고) ---
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', backgroundColor: '#F5FCFF', padding: 20 },
-  title: { fontSize: 24, fontWeight: 'bold', marginVertical: 20 },
-  button: { backgroundColor: '#228B22', padding: 15, borderRadius: 10, marginBottom: 20 },
-  buttonText: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold' },
-  image: { width: 300, height: 300, borderRadius: 10, marginBottom: 20 },
-  resultContainer: { marginTop: 20, padding: 20, backgroundColor: '#FFFFFF', borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 5 },
-  resultTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 10 },
-  resultText: { fontSize: 16, marginBottom: 5 },
-  plantName: { fontWeight: 'bold', color: '#006400' }
+  container: { flex: 1, alignItems: 'center', backgroundColor: '#F5FCFF', padding: 20 },
+  title: { fontSize: 24, fontWeight: 'bold', marginVertical: 20 },
+  button: { backgroundColor: '#228B22', padding: 15, borderRadius: 10, marginBottom: 20 },
+  buttonText: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold' },
+  image: { width: 300, height: 300, borderRadius: 10, marginBottom: 20 },
+  resultContainer: { marginTop: 20, padding: 20, backgroundColor: '#FFFFFF', borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 5 },
+  resultTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 10 },
+  resultText: { fontSize: 16, marginBottom: 5, textAlign: 'center' },
+  plantName: { fontWeight: 'bold', color: '#006400' },
+  descriptionText: {
+    fontSize: 14,
+    color: '#555',
+    marginTop: 10,
+    textAlign: 'center',
+    paddingHorizontal: 10,
+  },
+  linkText: {
+    fontSize: 15,
+    color: '#1E90FF',
+    marginTop: 15,
+    fontWeight: 'bold',
+  }
 });
 
 export default App;
