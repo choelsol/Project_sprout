@@ -10,7 +10,7 @@
 
 // --- 기본 설정 ---
 const char* AP_SSID = "ESP32_Setup";
-const char* EC2_SERVER_URL = "http://3.219.84.242:9090/api/sensor";
+const char* EC2_SERVER_URL = "http://98.90.112.208:9090/api/sensor";
 const char* DEVICE_ID = "living_room_pot_1";
 const char* API_KEY = "esp32-project-secret-key-123";
 
