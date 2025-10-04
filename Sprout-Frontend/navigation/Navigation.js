@@ -12,7 +12,8 @@ import DiaryScreen from '../screens/AppHomeScreen/DiaryScreen';
 import AppHomeScreen from "../screens/AppHomeScreen/AppHomeScreen";
 import MyPage from "../screens/AppHomeScreen/MyPage"; // 마이페이지- 김다연
 import Iot from "../screens/AppHomeScreen/Iot"; // Iot- 김다연
-import AI_Cam from "../screens/AppHomeScreen/AI_Cam"; // 알림페이지- 김다연
+import AI_Cam from "../screens/AppHomeScreen/AI_Cam"; // 김다연
+import AI_chatbot from "../screens/AppHomeScreen/AI_chatbot"; // 김다연
 import SearchScreen from '../screens/AppHomeScreen/SearchTab/SearchScreen';  // 추가
 import DetailScreen from '../screens/AppHomeScreen/SearchTab/DetailScreen'; // 추가
 
@@ -43,6 +44,7 @@ export default function Navigation() {
         <Stack.Screen name="MyPage" component={MyPage} /> 
         <Stack.Screen name="Iot" component={Iot} /> 
         <Stack.Screen name="AI_Cam" component={AI_Cam} /> 
+        <Stack.Screen name="AI_chatbot" component={AI_chatbot} /> 
 
         {/* 추가된 SearchScreen과 DetailScreen */}
         <Stack.Screen name="SearchScreen" component={SearchScreen} />
