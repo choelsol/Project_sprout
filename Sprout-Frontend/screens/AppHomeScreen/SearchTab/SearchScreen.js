@@ -73,7 +73,8 @@ const SearchScreen = ({ navigation, route }) => {
             console.log("✅ 백엔드에 추천 식물 목록을 요청합니다...");
             const response = await axios.get(`${API_BASE_URL}/plants/recommendations`, {
                 headers: {
-                    'Authorization': `Bearer ${token}`
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
                 }
             });
             console.log("✅ 백엔드로부터 추천 식물 목록을 받았습니다:", response.data);
