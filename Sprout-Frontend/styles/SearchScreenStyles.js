@@ -12,14 +12,18 @@ const styles = StyleSheet.create({
     marginHorizontal: wp('-3%'),
     marginVertical: hp('1.5%'),
     borderRadius: wp('8%'),
-    backgroundColor: '#405623',
     padding: wp('4%'),
     maxHeight: hp('76%'),
+    
+    // ✅ header와 동일한 반투명 배경색으로 변경
+    backgroundColor: 'rgba(90, 116, 68, 0.8)',
+    
+    // ✅ header와 동일한 그림자 스타일로 변경
     shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 2,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.9,
+    shadowRadius: 2,
+    elevation: 8,
   },
   noResultsImage: {
     top: hp('10%'),
@@ -76,7 +80,23 @@ conditionButtonImage: {
   height: 40, // 아이콘 높이
 },
   
-  item: { marginBottom: 17, backgroundColor: '#FBFBEA', padding: 2.5, borderRadius: 35, flexDirection: 'row', alignItems: 'center' },
+item: {
+  marginBottom: 17,
+  backgroundColor: '#FBFBEA',
+  padding: 2.5,
+  borderRadius: 35,
+  flexDirection: 'row',
+  alignItems: 'center',
+
+  // ✅ 그림자 효과 (iOS)
+  shadowColor: '#000',                  // 그림자 색상
+  shadowOffset: { width: 0, height: 2 }, // 그림자 방향
+  shadowOpacity: 0.1,                   // 그림자 불투명도
+  shadowRadius: 4,                      // 그림자 번짐 정도
+
+  // ✅ 그림자 효과 (Android)
+  elevation: 3,                         // 안드로이드용 그림자 깊이
+},
   itemImage: {
     width: 100, height: 100, marginRight: 30, borderRadius: 60, shadowColor: '#000',
     shadowOpacity: 0.1,

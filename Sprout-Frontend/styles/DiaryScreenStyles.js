@@ -9,8 +9,22 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     padding: 21, backgroundColor: '#405623', borderRadius: 60, margin: 77,
-    marginBottom: 15, width: '90%', alignSelf: 'center'
+    marginBottom: 20, width: '90%', alignSelf: 'center',
+    // ✅ rgba를 사용해 배경색에 80%의 불투명도(20% 투명)를 적용합니다.
+    backgroundColor: 'rgba(90, 116, 68, 0.8)',
+    
+    paddingHorizontal: 20,
+    paddingVertical: 25,
+    borderRadius: 60,
+  
+    // 그림자 효과
+  shadowColor: '#000',
+  shadowOffset: { width: 0, height: 1 },
+  shadowOpacity: 0.9,
+  shadowRadius: 2,
+  elevation: 8,
   },
+  
   title: {
     fontSize: 23, fontWeight: 'bold', color: 'white'
   },
@@ -133,7 +147,7 @@ const styles = StyleSheet.create({
 
   titleContainer: {
     marginLeft: 13,
-  
+    
   },
 
   subtitle: {
@@ -185,7 +199,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',     // 다른 카드들과 동일하게 흰색 배경
     borderRadius: 30,               // ✅ 앱의 다른 요소처럼 매우 둥글게
     marginHorizontal: 20,
-    paddingVertical: 10,            // ✅ 상하 여백을 paddingVertical로 조정
+    paddingVertical: 20,            // ✅ 상하 여백을 paddingVertical로 조정
     paddingHorizontal: 5,           // ✅ 좌우 여백을 paddingHorizontal로 조정
     marginBottom: 10,               // 아래 식물 리스트와의 간격
     
