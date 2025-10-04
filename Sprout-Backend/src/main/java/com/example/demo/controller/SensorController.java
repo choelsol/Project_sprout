@@ -4,7 +4,7 @@ import com.example.demo.model.SensorData;
 import com.example.demo.repository.SensorDataRepository;
 import com.example.demo.service.WebSocketService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*; com.example.demo.controller;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api")

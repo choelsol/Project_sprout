@@ -4,7 +4,7 @@ import com.example.demo.model.DeviceCommand;
 import com.example.demo.repository.DeviceCommandRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.*; com.example.demo.controller;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 import java.util.Optional;
