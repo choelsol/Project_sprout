@@ -317,8 +317,12 @@ const handlePlantSubmit = async () => {
 
     return (
         <View style={styles.container}>
+            {/* ✅ 1. 헤더를 제목과 부제목 구조로 수정 */}
             <View style={styles.header}>
-                <Text style={styles.title}>내 식물 관리하기</Text>
+                <View style={styles.titleContainer}>
+                    <Text style={styles.title}>내 식물 관리</Text>
+                    <Text style={styles.subtitle}>새 식물을 등록하고 성장 이야기를 기록해요</Text>
+                </View>
                 <TouchableOpacity onPress={openAddModal}>
                     <Ionicons name="add" size={24} color="white" />
                 </TouchableOpacity>
@@ -338,9 +342,6 @@ const handlePlantSubmit = async () => {
 
         // 요일(S,M,T,W,T,F,S) 텍스트 색상
         textSectionTitleColor: '#344221', 
-
-        // '오늘' 날짜 텍스트 색상
-        todayTextColor: '#FFA726',
 
         // 선택된 날짜의 동그라미 배경색
         selectedDayBackgroundColor: '#405623',

@@ -9,10 +9,10 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     padding: 21, backgroundColor: '#405623', borderRadius: 60, margin: 77,
-    marginBottom: 20, width: '90%', alignSelf: 'center'
+    marginBottom: 15, width: '90%', alignSelf: 'center'
   },
   title: {
-    fontSize: 22, fontWeight: 'bold', color: 'white'
+    fontSize: 23, fontWeight: 'bold', color: 'white'
   },
   card: {
     backgroundColor: 'white', borderRadius: 50, padding: 20,
@@ -131,6 +131,20 @@ const styles = StyleSheet.create({
     color: 'white', fontWeight: 'bold'
   },
 
+  titleContainer: {
+    marginLeft: 13,
+  
+  },
+
+  subtitle: {
+    color: 'white',
+    fontSize: 14,
+    // ✅ 'normal'보다 더 가는 '300'으로 설정합니다.
+    // (앱에 light, regular, bold 등 다양한 굵기의 폰트가 로드되어 있어야 적용됩니다.)
+    fontWeight: '100', 
+    marginTop: 5,
+    opacity: 0.9,
+  },
   // 달력누를 때 스타일
   modalBackdrop: {
     flex: 1,
