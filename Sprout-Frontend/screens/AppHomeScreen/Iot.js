@@ -10,6 +10,7 @@ import styles from '../../styles/IotStyles';
 const YOUR_EC2_PUBLIC_IP = "98.90.112.208"; // 본인의 EC2 공인 IP로 변경
 const WEBSOCKET_URL = `ws://${YOUR_EC2_PUBLIC_IP}:9090/ws`; // 웹소켓 주소
 const ESP32_LOCAL_IP = "192.168.4.1"; // ESP32 SoftAP 모드의 기본 IP
+const DEVICE_ID = "living_room_pot_1"; // ✅ 기기 ID 추가 (Arduino 코드와 동일하게)
 
 const sunLevels = [
   { id: 'a', level: 1, label: '1단계', off: require('../../assets/sun-a-off.png'), on: require('../../assets/sun-a-on.png') },
@@ -67,19 +68,31 @@ const IOTSettingsScreen = ({ navigation }) => {
     return () => ws.close();
   }, []);
 
+  // --- ✅ [추가] 명령 전송 헬퍼 함수 ---
+  const sendCommandToDevice = async (command) => {
+    try {
+      await axios.post(
+        `http://${YOUR_EC2_PUBLIC_IP}:9090/api/command/${DEVICE_ID}`,
+        { command: command } // JSON 형식으로 데이터 전송
+      );
+    } catch (error) {
+      Alert.alert('오류', '명령 전송에 실패했습니다.');
+      console.warn("명령 전송 실패:", error);
+      throw error; // 에러를 다시 던져서 호출한 쪽에서 처리할 수 있게 함
+    }
+  };
+
   // --- 핸들러 함수 ---
   const handleBackPress = () => navigation.goBack();
 
+  // --- ✅ [수정] 핸들러 함수 ---
   const handleLedLevelSelect = async (level) => {
     setSelectedSunLevel(level);
     await AsyncStorage.setItem('selectedSunLevel', JSON.stringify(level));
 
     if (ledStatus) {
-      try {
-        await axios.get(`http://${YOUR_EC2_PUBLIC_IP}:9090/api/led/on?level=${level.level}`);
-      } catch (error) {
-        console.warn("LED 레벨 변경 실패:", error);
-      }
+      // led가 켜져있을 때 레벨을 바꾸면 바로 명령 전송
+      await sendCommandToDevice(`on?level=${level.level}`);
     }
   };
 
@@ -92,12 +105,11 @@ const IOTSettingsScreen = ({ navigation }) => {
     const command = newStatus ? `on?level=${selectedSunLevel.level}` : 'off';
 
     try {
-      await axios.get(`http://${YOUR_EC2_PUBLIC_IP}:9090/api/led/${command}`);
+      await sendCommandToDevice(command); // ✅ 수정한 헬퍼 함수 사용
       setLedStatus(newStatus);
       await AsyncStorage.setItem('ledStatus', String(newStatus));
     } catch (error) {
-      Alert.alert('오류', 'LED 상태 변경에 실패했습니다.');
-      console.warn("LED 상태 변경 실패:", error);
+      // sendCommandToDevice에서 이미 Alert를 띄우므로 여기서는 추가 작업 안함
     }
   };
 
