@@ -52,9 +52,10 @@ const useIotStore = create((set, get) => ({
 
     ws.onclose = () => {
       console.log("❌ [Zustand] 웹소켓 연결 종료");
+      // ✅ [수정] ws 상태를 먼저 null로 만든다.
       set({ isConnected: false, ws: null });
 
-      // ✅ [추가] 3초 후에 자동으로 재연결 시도
+      // 3초 후에 재연결을 시도한다.
       setTimeout(() => {
         console.log("🔄 [Zustand] 웹소켓 재연결 시도...");
         get().connect();
