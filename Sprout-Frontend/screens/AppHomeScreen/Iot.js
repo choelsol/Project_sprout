@@ -7,7 +7,7 @@ import PagerView from 'react-native-pager-view';
 import styles from '../../styles/IotStyles';
 
 // --- 기본 설정 ---
-const YOUR_EC2_PUBLIC_IP = "3.219.84.242"; // 본인의 EC2 공인 IP로 변경
+const YOUR_EC2_PUBLIC_IP = "98.90.112.208"; // 본인의 EC2 공인 IP로 변경
 const WEBSOCKET_URL = `ws://${YOUR_EC2_PUBLIC_IP}:9090/ws`; // 웹소켓 주소
 const ESP32_LOCAL_IP = "192.168.4.1"; // ESP32 SoftAP 모드의 기본 IP
 
