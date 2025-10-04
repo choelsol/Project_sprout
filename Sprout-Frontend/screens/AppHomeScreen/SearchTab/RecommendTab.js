@@ -1,18 +1,13 @@
 import React from 'react';
 import { View, TouchableOpacity, Text, StyleSheet } from 'react-native';
 
-// ✅ 1. 받는 props를 단순화합니다.
-const RecommendTab = ({ activeTab, setActiveTab, setSText }) => {
-  
-  // ✅ 2. '추천' 버튼 핸들러: activeTab을 'recommend'로 변경하고 검색어를 초기화합니다.
-  const handleRecommendPress = () => {
-    setActiveTab('recommend');
-    setSText(''); 
-  };
+// props로 onRecommendPress를 받도록 수정합니다.
+const RecommendTab = ({ activeTab, setActiveTab, onRecommendPress, setSText }) => {
 
-  // ✅ 3. '전체' 버튼 핸들러: activeTab을 'all'로만 변경합니다.
+  // '전체' 탭을 누를 때의 동작입니다.
   const handleAllPress = () => {
     setActiveTab('all');
+    setSText(''); // 전체 탭으로 이동 시 검색어 초기화
   };
 
   return (
@@ -30,7 +25,8 @@ const RecommendTab = ({ activeTab, setActiveTab, setSText }) => {
       {/* 추천 탭 */}
       <TouchableOpacity
         style={[styles.tabButton, activeTab === 'recommend' && styles.activeTabButton]}
-        onPress={handleRecommendPress}
+        // onPress 시 부모로부터 받은 onRecommendPress 함수를 직접 호출합니다.
+        onPress={onRecommendPress}
       >
         <Text style={[styles.tabButtonText, activeTab === 'recommend' && styles.activeTabButtonText]}>
           추천
