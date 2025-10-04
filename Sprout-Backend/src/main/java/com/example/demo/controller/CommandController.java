@@ -1,10 +1,10 @@
-package com.example.controller;
+package com.example.demo.controller;
 
-import com.example.model.DeviceCommand;
-import com.example.repository.DeviceCommandRepository;
+import com.example.demo.model.DeviceCommand;
+import com.example.demo.repository.DeviceCommandRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.*; com.example.demo.controller;
 
 import java.util.Map;
 import java.util.Optional;
