@@ -92,11 +92,22 @@ const SearchScreen = ({ navigation, route }) => {
         }
       });
       return response.data || [];
-    } catch (error) {
-      console.error('백엔드 추천 API 호출 실패:', error);
-      Alert.alert("오류", "추천 목록을 불러오는 데 실패했습니다.");
-      return [];
-    }
+    }catch (error) {
+  if (error.response) {
+    // 서버가 4xx, 5xx 에러 코드로 응답한 경우
+    console.error('🔴 백엔드 응답 오류:', error.response.data);
+    console.error('🔴 상태 코드:', error.response.status);
+  } else if (error.request) {
+    // 서버에서 아예 응답이 없는 경우 (네트워크 문제)
+    console.error('🟡 백엔드 응답 없음:', error.request);
+  } else {
+    // 요청 자체를 만들지 못한 경우
+    console.error('🟠 Axios 설정 오류:', error.message);
+  }
+
+  Alert.alert("오류", "추천 목록을 불러오는 데 실패했습니다. 터미널 로그를 확인하세요.");
+  return [];
+}
   };
 
   // ✅ 3. 데이터 처리 로직(useEffect) 수정
