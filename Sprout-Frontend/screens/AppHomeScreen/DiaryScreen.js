@@ -28,8 +28,7 @@ import { Calendar } from 'react-native-calendars';
 import { format } from 'date-fns';
 import styles from '../../styles/DiaryScreenStyles';
 
-// 백엔드 API 주소
-const API_BASE_URL = "http://3.219.84.242:9090";
+const API_BASE_URL = "http://98.90.112.208:9090"; // 새 EC2 주소
 
 // 로그인된 사용자의 인증 토큰을 가져오는 함수
 const getAuthToken = async () => {
