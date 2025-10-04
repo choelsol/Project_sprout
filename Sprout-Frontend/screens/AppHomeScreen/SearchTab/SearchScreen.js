@@ -256,3 +256,4 @@ const SearchScreen = ({ navigation, route }) => {
     );
 };
 export default SearchScreen;
+
