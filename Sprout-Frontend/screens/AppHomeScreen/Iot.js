@@ -238,15 +238,17 @@ const IOTSettingsScreen = ({ navigation }) => {
         <Text style={styles.sensorTitle}>센서 데이터</Text>
         <View style={styles.infoContainer}>
           <Text style={styles.label}>토양 습도</Text>
-          <Text style={styles.infoValue}>{soilMoisture}%</Text>
+          {/* ✅ [수정] soilMoisture가 null이 아닐 때만 반올림하여 표시 */}
+          <Text style={styles.infoValue}>{soilMoisture !== null ? `${Math.round(soilMoisture)}%` : '--%'}</Text>
         </View>
         <View style={styles.infoContainer}>
           <Text style={styles.label}>대기 온도</Text>
-          <Text style={styles.infoValue}>{temperature}°C</Text>
+          {/* ✅ [수정] temperature가 null이 아닐 때만 소수점 첫째 자리까지 표시 */}
+          <Text style={styles.infoValue}>{temperature !== null ? `${temperature.toFixed(1)}°C` : '--°C'}</Text>
         </View>
         <View style={styles.infoContainer}>
           <Text style={styles.label}>조도</Text>
-          <Text style={styles.infoValue}>{lightLevel} lux</Text>
+          <Text style={styles.infoValue}>{lightLevel !== null ? `${lightLevel} lux` : '-- lux'}</Text>
         </View>
         <View style={styles.infoContainer}>
           <Text style={styles.label}>LED</Text>

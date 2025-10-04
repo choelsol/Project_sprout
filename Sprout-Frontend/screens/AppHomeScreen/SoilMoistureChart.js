@@ -10,8 +10,9 @@ const WEBSOCKET_URL = `ws://${YOUR_EC2_PUBLIC_IP}:9090/ws`; // 웹소켓 주소 
 
 const SoilMoistureChart = () => {
   const { soilMoisture } = useIotStore();
-  // 0-4095 값을 0-100%로 변환
-  const moisture = soilMoisture === null ? null : Math.round(((4095 - Number(soilMoisture)) / 4095) * 100);
+  // ✅ [수정] 서버에서 받은 값(백분율)을 그대로 사용합니다.
+  const moisture = soilMoisture === null ? null : Math.round(soilMoisture);
+
   // --- 원형 차트 계산 로직 ---
   const radius = 70;
   const strokeWidth = 15;

@@ -26,11 +26,15 @@ const useIotStore = create((set, get) => ({
 
     ws.onmessage = (event) => {
       try {
+        // 1. 서버로부터 받은 원본 메시지 로그
+        console.log('📥 [Zustand] 메시지 수신:', event.data);
+
         const data = JSON.parse(event.data);
-        console.log("✅ [Zustand] 실시간 데이터 수신:", data);
+
+        // 2. 파싱된 데이터 로그
+        console.log('📊 [Zustand] 파싱된 데이터:', data);
         
-        // 수신한 데이터로 상태 업데이트
-        // zustand는 set 함수를 통해 상태를 변경합니다.
+        // 3. 수신한 데이터로 상태 업데이트
         set({
           temperature: data.temperature,
           soilMoisture: data.soilMoisture,
@@ -49,6 +53,12 @@ const useIotStore = create((set, get) => ({
     ws.onclose = () => {
       console.log("❌ [Zustand] 웹소켓 연결 종료");
       set({ isConnected: false, ws: null });
+
+      // ✅ [추가] 3초 후에 자동으로 재연결 시도
+      setTimeout(() => {
+        console.log("🔄 [Zustand] 웹소켓 재연결 시도...");
+        get().connect();
+      }, 3000);
     };
   },
 
