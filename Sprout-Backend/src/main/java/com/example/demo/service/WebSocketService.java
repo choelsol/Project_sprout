@@ -1,6 +1,6 @@
 package com.example.demo.service;
 
-import com.example.handler.SensorWebSocketHandler;
+import com.example.demo.handler.SensorWebSocketHandler;
 import org.springframework.stereotype.Service;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
