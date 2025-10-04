@@ -8,11 +8,11 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
-    padding: 20, backgroundColor: '#405623', borderRadius: 60, margin: 65,
-    marginBottom: 20, width: '90%', alignSelf: 'center'
+    padding: 21, backgroundColor: '#405623', borderRadius: 60, margin: 77,
+    marginBottom: 15, width: '90%', alignSelf: 'center'
   },
   title: {
-    fontSize: 18, fontWeight: 'bold', color: 'white'
+    fontSize: 23, fontWeight: 'bold', color: 'white'
   },
   card: {
     backgroundColor: 'white', borderRadius: 50, padding: 20,
@@ -131,6 +131,20 @@ const styles = StyleSheet.create({
     color: 'white', fontWeight: 'bold'
   },
 
+  titleContainer: {
+    marginLeft: 13,
+  
+  },
+
+  subtitle: {
+    color: 'white',
+    fontSize: 14,
+    // ✅ 'normal'보다 더 가는 '300'으로 설정합니다.
+    // (앱에 light, regular, bold 등 다양한 굵기의 폰트가 로드되어 있어야 적용됩니다.)
+    fontWeight: '100', 
+    marginTop: 5,
+    opacity: 0.9,
+  },
   // 달력누를 때 스타일
   modalBackdrop: {
     flex: 1,
@@ -168,13 +182,36 @@ const styles = StyleSheet.create({
   },
 
   calendarContainer: {
-    backgroundColor: '#ffffff',
-    borderRadius: 20,
+    backgroundColor: '#ffffff',     // 다른 카드들과 동일하게 흰색 배경
+    borderRadius: 30,               // ✅ 앱의 다른 요소처럼 매우 둥글게
     marginHorizontal: 20,
-    padding: 10,
-    elevation: 4,
-    marginBottom: 5,
-  },
+    paddingVertical: 10,            // ✅ 상하 여백을 paddingVertical로 조정
+    paddingHorizontal: 5,           // ✅ 좌우 여백을 paddingHorizontal로 조정
+    marginBottom: 10,               // 아래 식물 리스트와의 간격
+    
+    // 그림자 효과 (Android)
+    elevation: 3,
+
+    // 그림자 효과 (iOS)
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 3.84,
+},
+
+todayContainer: {
+  width: 32,              // 네모의 너비
+  height: 32,             // 네모의 높이
+  borderRadius: 20,        // 약간 둥근 네모를 위한 값
+  backgroundColor: '#68876A', // 부드러운 회색 배경
+  justifyContent: 'center', // 텍스트를 중앙에 (수직)
+  alignItems: 'center',   // 텍스트를 중앙에 (수평)
+},
+todayText: {
+  fontSize: 16,
+  //fontWeight: 'bold',     // 오늘 날짜는 굵게
+  color: '#ffffff',      // 앱의 메인 녹색 컬러로 강조
+},
   plantListContainer: {
     flex: 1,
     marginHorizontal: 20,

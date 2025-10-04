@@ -317,46 +317,94 @@ const handlePlantSubmit = async () => {
 
     return (
         <View style={styles.container}>
+            {/* ✅ 1. 헤더를 제목과 부제목 구조로 수정 */}
             <View style={styles.header}>
-                <Text style={styles.title}>Daily Grow</Text>
+                <View style={styles.titleContainer}>
+                    <Text style={styles.title}>내 식물 관리</Text>
+                    <Text style={styles.subtitle}>새 식물을 등록하고 성장 이야기를 기록해요</Text>
+                </View>
                 <TouchableOpacity onPress={openAddModal}>
                     <Ionicons name="add" size={24} color="white" />
                 </TouchableOpacity>
             </View>
 
-            <View style={styles.calendarContainer}>
-                <Calendar
-                    onDayPress={onDayPress}
-                    theme={{ todayTextColor: 'red' }}
-                    dayComponent={({ date, state }) => {
-                        const dateKey = date.dateString;
-                        const hasMemo = memos[dateKey];
+            <View style={styles.calendarContainer}> 
+            <Calendar
+    onDayPress={onDayPress}
+    // ✅ 앱 스타일에 맞게 수정한 theme 속성
+    // ✅ 이 theme 객체가 캘린더 '내부'를 디자인합니다.
+    theme={{
+        // 월/년도 텍스트 색상
+        monthTextColor: '#344221',
 
-                        return (
-                            <TouchableOpacity onPress={() => onDayPress(date)}>
-                                <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
-                                    {hasMemo && (
-                                        <Image
-                                            source={require('../../assets/sprout.png')}
-                                            style={{
-                                                position: 'absolute',
-                                                width: 30,
-                                                height: 30,
-                                                opacity: 0.8,
-                                            }}
-                                        />
-                                    )}
-                                    <Text style={{
-                                        color: state === 'disabled' ? '#ccc' : '#000',
-                                        fontWeight: state === 'today' ? 'bold' : 'normal',
-                                    }}>
-                                        {date.day}
-                                    </Text>
-                                </View>
-                            </TouchableOpacity>
-                        );
-                    }}
-                />
+        // 월 이동 화살표 색상
+        arrowColor: '#68876A',
+
+        // 요일(S,M,T,W,T,F,S) 텍스트 색상
+        textSectionTitleColor: '#344221', 
+
+        // 선택된 날짜의 동그라미 배경색
+        selectedDayBackgroundColor: '#405623',
+
+        // 선택된 날짜의 텍스트 색상
+        selectedDayTextColor: '#ffffff',
+
+        // 기본 날짜 텍스트 색상
+        dayTextColor: '#2d4150',
+
+        // 폰트 두께나 크기도 조절 가능합니다.
+        textMonthFontWeight: 'bold',
+        textDayFontSize: 16,
+    }}
+    dayComponent={({ date, state }) => {
+        const dateKey = date.dateString;
+        const hasMemo = memos[dateKey];
+    
+        // ✅ 오늘 날짜('today')일 경우, 우리가 만든 둥근 네모 스타일을 적용합니다.
+        if (state === 'today') {
+            return (
+                <TouchableOpacity onPress={() => onDayPress(date)}>
+                    <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+                        {/* 메모 아이콘은 그대로 유지 */}
+                        {hasMemo && (
+                            <Image
+                                source={require('../../assets/sprout.png')}
+                                style={{ position: 'absolute', width: 30, height: 30, opacity: 0.8 }}
+                            />
+                        )}
+                        {/* 오늘 날짜를 위한 특별한 View와 Text */}
+                        <View style={styles.todayContainer}>
+                            <Text style={styles.todayText}>{date.day}</Text>
+                        </View>
+                    </View>
+                </TouchableOpacity>
+            );
+        }
+    
+        // ✅ 오늘이 아닌 다른 날짜들은 기존 로직을 그대로 따릅니다.
+        return (
+            <TouchableOpacity onPress={() => onDayPress(date)}>
+                <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+                    {hasMemo && (
+                        <Image
+                            source={require('../../assets/sprout.png')}
+                            style={{ position: 'absolute', width: 30, height: 30, opacity: 0.8 }}
+                        />
+                    )}
+                    <Text style={{
+                        color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
+                        fontWeight: 'normal',
+                    }}>
+                        {date.day}
+                    </Text>
+                </View>
+            </TouchableOpacity>
+        );
+    }}
+    // ===============================================================================
+/>
+
+
             </View>
 
             <Modal visible={showModal} transparent={true} animationType="slide" onRequestClose={() => setShowModal(false)}>
