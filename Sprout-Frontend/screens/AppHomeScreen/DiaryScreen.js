@@ -102,13 +102,13 @@
 //             Alert.alert('오류', '식물 데이터를 불러오는 데 실패했습니다.');
 //         }
 //     };
-  
+
 //     // 앱 시작 시 및 화면 포커스 시 데이터 로딩
 //     useEffect(() => {
 //         const unsubscribe = navigation.addListener('focus', () => {
 //             loadPlantData();
 //         });
-        
+
 //         (async () => {
 //             await ImagePicker.requestMediaLibraryPermissionsAsync();
 //             await Notifications.requestPermissionsAsync();
@@ -152,7 +152,7 @@
 //             });
 //             imageUrl = `data:image/jpeg;base64,${base64}`;
 //         }
-        
+
 //         const requestBody = {
 //             name: form.name,
 //             image_url: imageUrl,
@@ -221,7 +221,7 @@
 //             }
 //         ]);
 //     };
-  
+
 //     // 날짜별 식물 메모 조회
 //     const onDayPress = async (day) => {
 //         const dateStr = day.dateString;
@@ -271,10 +271,10 @@
 //             Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
 //         }
 //     };
-    
+
 //     // 이하 헬퍼 함수 및 렌더링 로직
 //     const resetForm = () => { setForm(INITIAL_FORM_STATE); setIsEditing(false); };
-    
+
 //     const pickImage = async () => {
 //         const result = await ImagePicker.launchImageLibraryAsync({
 //           allowsEditing: true,
@@ -415,7 +415,7 @@
 //                     </ScrollView>
 //                 </View>
 //             </Modal>
-            
+
 //             {/* Detail Modal */}
 //             <Modal visible={detailVisible} transparent animationType="fade" onRequestClose={() => setDetailVisible(false)}>
 //                 <Pressable style={styles.modalContainer} onPress={() => setDetailVisible(false)}>
@@ -448,19 +448,19 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import {
-  View,
-  Text,
-  TouchableOpacity,
-  Image,
-  FlatList,
-  Modal,
-  TextInput,
-  Pressable,
-  ScrollView,
-  Button,
-  TouchableWithoutFeedback,
-  Keyboard,
-  Alert
+    View,
+    Text,
+    TouchableOpacity,
+    Image,
+    FlatList,
+    Modal,
+    TextInput,
+    Pressable,
+    ScrollView,
+    Button,
+    TouchableWithoutFeedback,
+    Keyboard,
+    Alert
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
@@ -477,7 +477,7 @@ const API_BASE_URL = "http://98.90.112.208:9090"; // 새 EC2 주소
 
 // 로그인된 사용자의 인증 토큰을 가져오는 함수
 const getAuthToken = async () => {
-  return await AsyncStorage.getItem('authToken'); 
+    return await AsyncStorage.getItem('authToken');
 };
 
 // 상수 정의
@@ -547,13 +547,13 @@ export default function DiaryScreen() {
             Alert.alert('오류', '식물 데이터를 불러오는 데 실패했습니다.');
         }
     };
-  
+
     // 앱 시작 시 및 화면 포커스 시 데이터 로딩
     useEffect(() => {
         const unsubscribe = navigation.addListener('focus', () => {
             loadPlantData();
         });
-        
+
         (async () => {
             await ImagePicker.requestMediaLibraryPermissionsAsync();
             await Notifications.requestPermissionsAsync();
@@ -576,84 +576,86 @@ export default function DiaryScreen() {
         navigation.setParams({ plant: undefined });
     }, [route.params?.plant, navigation]);
 
-    // ✅✅✅ 수정된 부분: API 명세에 맞춰 dto(JSON)와 imageFile(File) 전송 ✅✅✅
+    // DiaryScreen.js 파일의 handlePlantSubmit 함수를 아래 코드로 교체하세요.
+
     const handlePlantSubmit = async () => {
         const token = await getAuthToken();
         if (!token) {
             Alert.alert("인증 오류", "로그인이 필요합니다.");
             return;
         }
-        if (!form.name || !form.water || !form.sun) {
-            Alert.alert('알림', '식물 이름, 물 주는 양, 일조량은 필수 정보입니다!');
+        if (!form.name || !form.water || !form.sun || !form.image) {
+            Alert.alert('알림', '모든 정보를 입력해주세요!');
             return;
         }
-    
+
+        // 1. 백엔드의 PlantRequestDto 형식에 맞는 자바스크립트 객체를 만듭니다.
+        const plantDto = {
+            id: form.id, // 수정 시에는 id가 있고, 등록 시에는 null입니다.
+            name: form.name,
+            waterCycleDays: form.wateringInterval || 0,
+            waterCycleCode: waterIdToCode(form.water),
+            lightExposureCode: sunIdToCode(form.sun),
+            // 이미지를 변경하지 않고 수정만 할 경우를 대비해 기존 이미지 URL을 포함합니다.
+            imageUrl: (form.image && !form.image.startsWith('file://')) ? form.image : null
+        };
+
+        // 2. FormData 객체를 생성합니다.
+        const formData = new FormData();
+
+        // 3. 첫 번째 파트('dto')에 JSON 데이터를 문자열로 변환하여 추가합니다.
+        // 백엔드가 JSON을 받을 수 있도록 Content-Type을 명시해줍니다.
+        formData.append('dto', new Blob([JSON.stringify(plantDto)], {
+            type: 'application/json'
+        }));
+
+        // 4. 두 번째 파트('imageFile')에 이미지 파일을 추가합니다.
+        // 사용자가 기기에서 새 이미지를 선택한 경우에만 추가합니다.
+        if (form.image && form.image.startsWith('file://')) {
+            const filename = form.image.split('/').pop();
+            const match = /\.(\w+)$/.exec(filename);
+            const type = match ? `image/${match[1]}` : `image`;
+
+            formData.append('imageFile', {
+                uri: form.image,
+                name: filename,
+                type,
+            });
+        }
+
+        // 5. API 요청을 보냅니다.
         try {
-            const formData = new FormData();
-    
-            // DTO JSON 객체 생성
-            const plantDto = {
-                id: form.id ? parseInt(form.id, 10) : undefined, // id가 있을 때만 포함
-                name: form.name,
-                waterCycleDays: form.wateringInterval,
-                waterCycleCode: waterIdToCode(form.water),
-                lightExposureCode: sunIdToCode(form.sun),
-            };
-    
-            // 'dto' 키로 DTO JSON을 문자열 형태로 추가
-            formData.append('dto', JSON.stringify(plantDto));
-    
-            // 이미지 파일 추가
-            if (form.image) {
-                if (form.image.startsWith('file://')) {
-                    // 새로 이미지를 선택한 경우 (로컬 파일)
-                    const fileInfo = await FileSystem.getInfoAsync(form.image);
-                    if (fileInfo.exists) {
-                        const fileExtension = form.image.split('.').pop();
-                        formData.append('imageFile', {
-                            uri: form.image,
-                            name: `plant_image.${fileExtension}`,
-                            type: `image/${fileExtension === 'jpg' ? 'jpeg' : fileExtension}`,
-                        });
-                    }
-                } else if (form.image.startsWith('http')) {
-                    // 기존 이미지를 유지하는 경우 (URL)
-                    formData.append('imageUrl', form.image);
-                }
-            }
-    
             const response = await fetch(`${API_BASE_URL}/plants`, {
                 method: 'POST',
                 headers: {
+                    // FormData 사용 시 Content-Type은 라이브러리가 자동으로 설정하므로 명시하지 않습니다.
                     'Authorization': `Bearer ${token}`,
-                    // FormData를 사용하면 'Content-Type': 'multipart/form-data' 헤더가 자동으로 설정됩니다.
                 },
                 body: formData,
             });
-    
+
             if (!response.ok) {
                 const errorText = await response.text();
-                console.error('서버 응답 오류:', errorText);
-                throw new Error(errorText);
+                throw new Error(`서버 응답 오류: ${errorText}`);
             }
-    
+
             Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
             setModalVisible(false);
             resetForm();
             await loadPlantData();
-    
+
         } catch (e) {
-            console.error('식물 등록/수정 실패:', e);
-            Alert.alert("서버 오류", e.message || "알 수 없는 오류가 발생했습니다.");
+            console.error(`식물 등록/수정 실패:`, e);
+            Alert.alert("요청 실패", e.message);
         }
     };
-    
+
     // 식물 삭제 API 연동
     const deletePlant = (plantId) => {
         Alert.alert("삭제 확인", "정말로 이 식물을 삭제하시겠습니까?", [
             { text: "취소", style: "cancel" },
-            { 
-                text: "삭제", 
+            {
+                text: "삭제",
                 onPress: async () => {
                     const token = await getAuthToken();
                     if (!token) {
@@ -670,7 +672,7 @@ export default function DiaryScreen() {
                         setDetailVisible(false);
                         setShowOptions(false);
                         await loadPlantData();
-                    } catch(e) {
+                    } catch (e) {
                         Alert.alert('오류', '삭제 중 오류가 발생했습니다.');
                     }
                 },
@@ -678,7 +680,7 @@ export default function DiaryScreen() {
             }
         ]);
     };
-  
+
     // 날짜별 식물 메모 조회
     const onDayPress = async (day) => {
         const dateStr = day.dateString;
@@ -724,22 +726,22 @@ export default function DiaryScreen() {
             if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
             setMemos({ ...memos, [selectedDate]: memoText });
             setShowModal(false);
-        } catch(e) {
+        } catch (e) {
             Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
         }
     };
-    
+
     // 이하 헬퍼 함수 및 렌더링 로직
     const resetForm = () => { setForm(INITIAL_FORM_STATE); setIsEditing(false); };
-    
+
     const pickImage = async () => {
         const result = await ImagePicker.launchImageLibraryAsync({
-          allowsEditing: true,
-          aspect: [4, 3],
-          quality: 0.5,
+            allowsEditing: true,
+            aspect: [4, 3],
+            quality: 0.5,
         });
         if (!result.canceled) {
-          setForm(prev => ({ ...prev, image: result.assets[0].uri }));
+            setForm(prev => ({ ...prev, image: result.assets[0].uri }));
         }
     };
 
@@ -872,7 +874,7 @@ export default function DiaryScreen() {
                     </ScrollView>
                 </View>
             </Modal>
-            
+
             {/* Detail Modal */}
             <Modal visible={detailVisible} transparent animationType="fade" onRequestClose={() => setDetailVisible(false)}>
                 <Pressable style={styles.modalContainer} onPress={() => setDetailVisible(false)}>
