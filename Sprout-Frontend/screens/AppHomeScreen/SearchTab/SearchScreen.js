@@ -44,8 +44,8 @@ const SearchScreen = ({ navigation, route }) => {
     const waterSupplyOptions = [ { label: "선택하세요", value: "" }, { label: "항상 축축하게", value: "053001" }, { label: "물에 잠기지 않게", value: "053002" }, { label: "토양 표면이 말랐을 때 관수함", value: "053003" }, { label: "흙이 완전히 말랐을 때 관수함", value: "053004" }, { label: "취소", value: "cancel" }];
 
 
+    // '전체' 탭 및 '수동 필터'를 위한 농사로 API 호출 함수 (역할 분리)
     const fetchPlantsFromNongsaroAPI = async ({ lightVal, grwhstleVal, waterVal, tempVal }) => {
-        // ... (농사로 API 호출 코드는 기존과 동일)
         const apiKey = '20250228AE7XDRGIMGFOSM9SITT2OQ';
         const baseUrl = 'http://api.nongsaro.go.kr/service/garden/gardenList';
         const url = `${baseUrl}?sType=all&sText=&lightChkVal=${lightVal}&grwhstleChkVal=${grwhstleVal}&winterLwetChkVal=${tempVal}&waterCycleSel=${waterVal}&apiKey=${apiKey}&pageNo=1&numOfRows=300`;
@@ -62,29 +62,30 @@ const SearchScreen = ({ navigation, route }) => {
         }
     };
 
-    // ✅✅✅ 이 함수를 올바르게 수정했습니다 ✅✅✅
-    const fetchUserPreferencesFromBackend = async () => {
+    // ✅ 1. 함수의 이름을 역할에 맞게 '추천 식물 목록'을 받아오는 것으로 변경
+    const fetchRecommendedPlantsFromBackend = async () => {
         const token = await getAuthToken();
         if (!token) {
             Alert.alert("로그인 필요", "추천 목록을 보려면 로그인이 필요합니다.");
             return null;
         }
         try {
-            // GET 방식으로 변경하고, 올바른 엔드포인트를 사용합니다.
+            console.log("✅ 백엔드에 추천 식물 목록을 요청합니다...");
             const response = await axios.get(`${API_BASE_URL}/plants/recommendations`, {
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
             });
-            return response.data;
+            console.log("✅ 백엔드로부터 추천 식물 목록을 받았습니다:", response.data);
+            return response.data; // 백엔드가 주는 최종 식물 목록(배열)
         } catch (error) {
-            console.error('백엔드 추천 기준 API 호출 실패:', error.response || error);
-            Alert.alert("오류", "추천 기준을 불러오는 데 실패했습니다.");
+            console.error('🔴 백엔드 추천 식물 API 호출 실패:', error.response || error);
+            Alert.alert("오류", "추천 식물 목록을 불러오는 데 실패했습니다.");
             return null;
         }
     };
 
-    // ... (나머지 useEffect, 핸들러 함수, return 문은 이전 답변과 동일하게 유지)
+    // 화면 첫 로딩 시 '전체' 탭 목록만 불러오기
     useEffect(() => {
         const loadAllPlants = async () => {
             setLoading(true);
@@ -95,32 +96,37 @@ const SearchScreen = ({ navigation, route }) => {
         loadAllPlants();
     }, []);
 
+    // Initial01에서 이동해왔을 때 '추천' 탭 바로 실행
     useEffect(() => {
         if (route.params?.initialTab === 'recommend') {
             handleRecommendTabPress();
         }
     }, [route.params?.initialTab]);
 
+
+    // ✅ 2. '추천' 탭 핸들러 로직 수정
     const handleRecommendTabPress = async () => {
         if (recommendedPlants.length > 0) {
             setActiveTab('recommend');
             return;
         }
+
         setIsRecommendLoading(true);
-        const userPreferences = await fetchUserPreferencesFromBackend();
-        if (userPreferences) {
-            const recommended = await fetchPlantsFromNongsaroAPI({
-                lightVal: userPreferences.lightChkVal || '',
-                grwhstleVal: userPreferences.grwhstleChkVal || '',
-                waterVal: userPreferences.waterCycleSel || '',
-                tempVal: ''
-            });
+        
+        // 백엔드로부터 '최종 추천 식물 목록'을 직접 받아옴
+        const recommended = await fetchRecommendedPlantsFromBackend();
+
+        // 받아온 목록이 유효하다면 (null이 아니고 배열이라면) 바로 상태에 저장
+        if (recommended && Array.isArray(recommended)) {
             setRecommendedPlants(recommended);
         }
+        
         setIsRecommendLoading(false);
         setActiveTab('recommend');
     };
 
+    // (이하 나머지 코드는 모두 기존과 동일합니다)
+    // ...
     useEffect(() => {
         if (isInitialFilterEffect.current) {
             isInitialFilterEffect.current = false;
