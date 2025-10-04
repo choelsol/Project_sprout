@@ -466,10 +466,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import * as Notifications from 'expo-notifications';
+// ✅ FIXED: 파일 시스템 접근을 위해 expo-file-system import
+import * as FileSystem from 'expo-file-system/legacy';
 import { Calendar } from 'react-native-calendars';
 import { format } from 'date-fns';
 import styles from '../../styles/DiaryScreenStyles';
 
+// 백엔드 API 주소
 const API_BASE_URL = "http://98.90.112.208:9090"; // 새 EC2 주소
 
 // 로그인된 사용자의 인증 토큰을 가져오는 함수
@@ -573,65 +576,65 @@ export default function DiaryScreen() {
         navigation.setParams({ plant: undefined });
     }, [route.params?.plant, navigation]);
 
-    // ✅✅✅ [수정됨] FormData를 사용하여 식물 정보를 제출하는 함수 ✅✅✅
+    // ✅✅✅ 수정된 부분: API 명세에 맞춰 dto(JSON)와 imageFile(File) 전송 ✅✅✅
     const handlePlantSubmit = async () => {
         const token = await getAuthToken();
         if (!token) {
             Alert.alert("인증 오류", "로그인이 필요합니다.");
             return;
         }
-        if (!form.name || !form.water || !form.sun || !form.image) {
-            Alert.alert('알림', '모든 정보를 입력해주세요!');
+        if (!form.name || !form.water || !form.sun) {
+            Alert.alert('알림', '식물 이름, 물 주는 양, 일조량은 필수 정보입니다!');
             return;
         }
     
-        // 1. FormData 객체 생성
-        const formData = new FormData();
-    
-        // 2. 텍스트 데이터를 FormData에 추가
-        formData.append('name', form.name);
-        formData.append('water_cycle_days', form.wateringInterval || 0); // null 대신 0을 보냅니다.
-        formData.append('water_cycle_code', waterIdToCode(form.water));
-        formData.append('light_exposure_code', sunIdToCode(form.sun));
-    
-        // 수정 모드일 경우, 식물 ID를 추가
-        if (form.id) {
-            formData.append('id', form.id);
-        }
-    
-        // 3. 이미지 데이터를 FormData에 추가
-        // 사용자가 새로 이미지를 선택한 경우 (로컬 파일 경로)
-        if (form.image && form.image.startsWith('file://')) {
-            const filename = form.image.split('/').pop();
-            const match = /\.(\w+)$/.exec(filename);
-            const type = match ? `image/${match[1]}` : `image`;
-    
-            formData.append('image', {
-                uri: form.image,
-                name: filename,
-                type: type,
-            });
-        } 
-        // 수정 모드에서 기존 이미지를 그대로 사용하는 경우 (HTTP URL)
-        else if (form.image) {
-            formData.append('image_url', form.image);
-        }
-    
-        // 4. API 요청
         try {
+            const formData = new FormData();
+    
+            // DTO JSON 객체 생성
+            const plantDto = {
+                id: form.id ? parseInt(form.id, 10) : undefined, // id가 있을 때만 포함
+                name: form.name,
+                waterCycleDays: form.wateringInterval,
+                waterCycleCode: waterIdToCode(form.water),
+                lightExposureCode: sunIdToCode(form.sun),
+            };
+    
+            // 'dto' 키로 DTO JSON을 문자열 형태로 추가
+            formData.append('dto', JSON.stringify(plantDto));
+    
+            // 이미지 파일 추가
+            if (form.image) {
+                if (form.image.startsWith('file://')) {
+                    // 새로 이미지를 선택한 경우 (로컬 파일)
+                    const fileInfo = await FileSystem.getInfoAsync(form.image);
+                    if (fileInfo.exists) {
+                        const fileExtension = form.image.split('.').pop();
+                        formData.append('imageFile', {
+                            uri: form.image,
+                            name: `plant_image.${fileExtension}`,
+                            type: `image/${fileExtension === 'jpg' ? 'jpeg' : fileExtension}`,
+                        });
+                    }
+                } else if (form.image.startsWith('http')) {
+                    // 기존 이미지를 유지하는 경우 (URL)
+                    formData.append('imageUrl', form.image);
+                }
+            }
+    
             const response = await fetch(`${API_BASE_URL}/plants`, {
                 method: 'POST',
                 headers: {
-                    // 'Content-Type'을 명시하지 않습니다.
-                    // FormData를 사용하면 자동으로 'multipart/form-data'로 설정됩니다.
                     'Authorization': `Bearer ${token}`,
+                    // FormData를 사용하면 'Content-Type': 'multipart/form-data' 헤더가 자동으로 설정됩니다.
                 },
                 body: formData,
             });
     
             if (!response.ok) {
                 const errorText = await response.text();
-                throw new Error(`서버 오류: ${errorText}`);
+                console.error('서버 응답 오류:', errorText);
+                throw new Error(errorText);
             }
     
             Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
@@ -640,11 +643,11 @@ export default function DiaryScreen() {
             await loadPlantData();
     
         } catch (e) {
-            console.error(e);
-            Alert.alert("요청 실패", e.message);
+            console.error('식물 등록/수정 실패:', e);
+            Alert.alert("서버 오류", e.message || "알 수 없는 오류가 발생했습니다.");
         }
     };
-
+    
     // 식물 삭제 API 연동
     const deletePlant = (plantId) => {
         Alert.alert("삭제 확인", "정말로 이 식물을 삭제하시겠습니까?", [
