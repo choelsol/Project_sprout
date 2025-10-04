@@ -218,12 +218,35 @@ const SearchScreen = ({ navigation, route }) => {
                     {loading || isRecommendLoading ? (
                         <ActivityIndicator size="large" color="#478C21" style={{ marginTop: 50 }} />
                     ) : (
+                        // ✅ FlatList 렌더링 로직 수정
                         <FlatList
                             data={allResults}
-                            keyExtractor={(item, index) => `${item.cntntsNo}-${index}`}
-                            renderItem={({ item }) => (
-                                <View style={styles.itemContainer}><TouchableOpacity onPress={() => handleItemClick(item)} style={styles.item}><Image source={{ uri: getImageUrl(item.rtnFileUrl) }} style={styles.itemImage} /><Text style={getItemTitleStyle(item.cntntsSj)}>{item.cntntsSj}</Text></TouchableOpacity></View>
-                            )}
+                            // ✅ keyExtractor 수정: 두 데이터 소스 모두 지원
+                            keyExtractor={(item, index) => item.id ? item.id.toString() : item.cntntsNo ? item.cntntsNo.toString() : index.toString()}
+                            renderItem={({ item }) => {
+                                // ✅ 렌더링 아이템 조건부 처리
+                                if (activeTab === 'recommend') {
+                                    // 추천 식물일 경우의 렌더링
+                                    return (
+                                        <View style={styles.itemContainer}>
+                                            <TouchableOpacity onPress={() => handleItemClick(item)} style={styles.item}>
+                                                <Image source={{ uri: item.imageUrl }} style={styles.itemImage} />
+                                                <Text style={getItemTitleStyle(item.name)}>{item.name}</Text>
+                                            </TouchableOpacity>
+                                        </View>
+                                    );
+                                } else {
+                                    // 전체 식물일 경우의 렌더링 (기존 로직)
+                                    return (
+                                        <View style={styles.itemContainer}>
+                                            <TouchableOpacity onPress={() => handleItemClick(item)} style={styles.item}>
+                                                <Image source={{ uri: getImageUrl(item.rtnFileUrl) }} style={styles.itemImage} />
+                                                <Text style={getItemTitleStyle(item.cntntsSj)}>{item.cntntsSj}</Text>
+                                            </TouchableOpacity>
+                                        </View>
+                                    );
+                                }
+                            }}
                             ListEmptyComponent={<Image source={require('../../../assets/Nonresult.png')} style={styles.noResultsImage} />}
                         />
                     )}
@@ -232,5 +255,4 @@ const SearchScreen = ({ navigation, route }) => {
         </View>
     );
 };
-
 export default SearchScreen;
