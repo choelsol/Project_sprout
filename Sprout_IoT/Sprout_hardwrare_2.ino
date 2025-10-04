@@ -1,8 +1,5 @@
 #include <HTTPClient.h>
 #include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_ST7735.h>
-#include <Adafruit_NeoPixel.h>
 #include <DHT.h>
 #include <WebServer.h>
 #include <WiFi.h>
@@ -21,13 +18,13 @@ const char* API_KEY = "esp32-project-secret-key-123";
 #define LIGHT_PIN   35
 #define LED_PIN     16
 #define NUM_PIXELS  12
-#define TFT_CS      5
-#define TFT_DC      2
-#define TFT_RST     4
+//#define TFT_CS      5
+//#define TFT_DC      2
+//#define TFT_RST     4
 
 // --- 객체 선언 ---
 DHT dht(DHTPIN, DHTTYPE);
-Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
+//Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
 Adafruit_NeoPixel strip(NUM_PIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
 WebServer server(8090);
 
@@ -42,8 +39,6 @@ void handleRoot();
 void handleWiFiConfig();
 void connectToWiFi(const char* ssid, const char* password);
 void handleSensorRequest();
-void drawHappyFace();
-void drawSadFace();
 void clearStrip();
 void printPublicIP();
 void checkServerForCommand(); // 서버에 명령을 확인하는 함수 선언
@@ -54,9 +49,9 @@ void setup() {
   dht.begin();
   strip.begin(); 
   strip.show();
-  tft.initR(INITR_BLACKTAB);
-  tft.setRotation(3);
-  tft.fillScreen(ST77XX_BLACK);
+  // tft.initR(INITR_BLACKTAB);          // <-- 주석 처리
+  // tft.setRotation(3);                 // <-- 주석 처리
+  // tft.fillScreen(ST77XX_BLACK);       // <-- 주석 처리
 
   WiFi.softAP(AP_SSID);
   IPAddress IP = WiFi.softAPIP();
@@ -104,9 +99,9 @@ void loop() {
         Serial.printf("Temp: %.1f C, Hum: %.1f %%, Soil: %d, Light: %d\n", temp, hum, soil, light);
 
         // TFT 디스플레이에 상태 표시
-        bool healthy = (temp > 18 && temp < 30) && (hum > 30 && hum < 70) && (soil > 300 && soil < 3000);
-        if (healthy) drawHappyFace();
-        else       drawSadFace();
+        // bool healthy = (temp > 18 && temp < 30) && (hum > 30 && hum < 70) && (soil > 300 && soil < 3000);
+        // if (healthy) drawHappyFace();    // <-- 주석 처리
+        // else       drawSadFace();        // <-- 주석 처리
 
         // EC2 서버로 데이터 전송 로직
         HTTPClient http;
@@ -245,23 +240,6 @@ void handleSensorRequest() {
   String json;
   serializeJson(doc, json);
   server.send(200, "application/json", json);
-}
-
-void drawHappyFace() {
-  tft.fillScreen(ST77XX_YELLOW);
-  tft.fillCircle(40, 60, 5, ST77XX_BLACK);
-  tft.fillCircle(88, 60, 5, ST77XX_BLACK);
-  tft.fillRect(48, 95, 32, 8, ST77XX_BLACK);
-  tft.fillCircle(48, 95, 4, ST77XX_BLACK);
-  tft.fillCircle(80, 95, 4, ST77XX_BLACK);
-}
-
-void drawSadFace() {
-  tft.fillScreen(ST77XX_YELLOW);
-  tft.fillCircle(40, 60, 5, ST77XX_BLACK);
-  tft.fillCircle(88, 60, 5, ST77XX_BLACK);
-  tft.drawLine(48, 110, 64, 100, ST77XX_BLACK);
-  tft.drawLine(64, 100, 80, 110, ST77XX_BLACK);
 }
 
 void clearStrip() {
