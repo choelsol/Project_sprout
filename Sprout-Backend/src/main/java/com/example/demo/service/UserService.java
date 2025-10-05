@@ -26,12 +26,13 @@ public class UserService implements UserDetailsService {
     // 로그인 메서드 (이메일을 사용)
     public boolean login(String email, String password) {
         // 이메일로 사용자 조회
-        User user = userRepository.findByEmail(email);
-        if (user == null) {
+        Optional<User> userOpt = userRepository.findByEmail(email);
+        if (userOpt.isEmpty()) {
             System.out.println("⚠️ 로그인 실패: 사용자가 존재하지 않습니다.");
             return false;
         }
 
+        User user = userOpt.get();
         // 비밀번호 비교
         if (user.getPassword() != null && passwordEncoder.matches(password, user.getPassword())) {
             return true;
@@ -56,13 +57,13 @@ public class UserService implements UserDetailsService {
             return "Password cannot be empty!";
         }
 
-        // 이메일 중복 체크
-        if (userRepository.findByEmail(user.getEmail()) != null) {
+        // 이메일 중복 체크 (existsByEmail 사용)
+        if (userRepository.existsByEmail(user.getEmail())) {
             return "Email already exists!";
         }
 
-        // 사용자 이름 중복 체크
-        if (userRepository.findByUsername(user.getUsername()) != null) {
+        // 사용자 이름 중복 체크 (existsByUsername 사용)
+        if (userRepository.existsByUsername(user.getUsername())) {
             return "Username already exists!";
         }
 
@@ -76,11 +77,12 @@ public class UserService implements UserDetailsService {
 
     // 비밀번호 변경 메서드
     public String changePassword(String email, String oldPassword, String newPassword) {
-        User user = userRepository.findByEmail(email);
-        if (user == null) {
+        Optional<User> userOpt = userRepository.findByEmail(email);
+        if (userOpt.isEmpty()) {
             return "User not found!";
         }
-
+        
+        User user = userOpt.get();
         // 기존 비밀번호 확인
         if (user.getPassword() != null && passwordEncoder.matches(oldPassword, user.getPassword())) {
             // 새 비밀번호가 유효한지 확인
@@ -105,10 +107,17 @@ public class UserService implements UserDetailsService {
         return new org.springframework.security.core.userdetails.User(user.getEmail(), user.getPassword(), new ArrayList<>());
     }
 
+    // 이 메소드는 현재 사용되지 않으므로, userDetails를 업데이트하는 로직을 완성하거나 주석 처리합니다.
+    // 여기서는 간단히 userDetails의 정보를 user에 반영하도록 수정합니다.
     public User updateUser(String email, User userDetails) {
-        Optional<User> userOpt = userRepository.findByEmail(email);
-        User user = userOpt.orElseThrow(() -> 
-            new UsernameNotFoundException("User not found with email: " + email));
-        // ... (이하 생략)
+        User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new UsernameNotFoundException("User not found with email: " + email));
+        
+        // 업데이트할 정보 반영
+        user.setUsername(userDetails.getUsername());
+        // 비밀번호는 별도의 로직으로 변경하는 것이 안전하므로 여기서는 제외합니다.
+        // user.setPassword(userDetails.getPassword());
+        
+        return userRepository.save(user);
     }
 }
