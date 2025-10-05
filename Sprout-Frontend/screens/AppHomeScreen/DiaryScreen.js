@@ -72,6 +72,8 @@ export default function DiaryScreen() {
     const [showModal, setShowModal] = useState(false);
     const [showOptions, setShowOptions] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
+    const [lastTappedDate, setLastTappedDate] = useState(null);
+    const [lastTappedTime, setLastTappedTime] = useState(0);
 
     // API로부터 식물 데이터를 로드하는 함수
     const loadPlantData = async () => {
@@ -100,7 +102,7 @@ export default function DiaryScreen() {
         }
     };
 
-    // ✅ [NEW] 모든 메모를 한 번에 불러오는 함수 추가
+    // 모든 메모를 한 번에 불러오는 함수
     const loadAllMemos = async () => {
         const token = await getAuthToken();
         if (!token) return;
@@ -116,42 +118,56 @@ export default function DiaryScreen() {
             if (!response.ok) throw new Error('Failed to fetch all memos.');
 
             const allMemosFromApi = await response.json();
-            // 캘린더 표시에 사용하기 위해 API 응답(배열)을 상태 객체 형식으로 변환
-            const memosObject = allMemosFromApi.reduce((acc, memo) => {
-                if (memo.logDate && memo.memo) {
-                    acc[memo.logDate] = memo.memo;
+            
+            const memosObject = {};
+            allMemosFromApi.forEach(memo => {
+                if (memo.logDate) {
+                    memosObject[memo.logDate] = memo.memo || '';
                 }
-                return acc;
-            }, {});
+            });
+            
             setMemos(memosObject);
         } catch (e) {
             console.error('Failed to load all memos from server.', e);
         }
     };
 
-
-    // ✅ [MODIFIED] 앱 시작 및 화면 포커스 시 모든 메모 데이터도 함께 로딩
-    useEffect(() => {
-        const loadAllData = () => {
-            loadPlantData();
-            loadAllMemos(); // 모든 메모 로딩 함수 호출
-        };
-
-        const unsubscribe = navigation.addListener('focus', loadAllData);
+    // 메모 삭제 함수
+    const deleteMemo = async (dateStr) => {
+        const token = await getAuthToken();
+        if (!token) {
+            Alert.alert("인증 오류", "로그인이 필요합니다.");
+            return;
+        }
         
-        loadAllData(); // 초기 로딩
+        try {
+            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${dateStr}`, {
+                method: 'DELETE',
+                headers: { 
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+            });
+            
+            if (!response.ok) throw new Error('메모 삭제에 실패했습니다.');
+            
+            setMemos(prev => {
+                const newMemos = { ...prev };
+                delete newMemos[dateStr];
+                return newMemos;
+            });
+            
+            setMemoText('');
+            Alert.alert('성공', '메모가 삭제되었습니다.');
+            setShowModal(false);
+        } catch (e) {
+            console.error('Failed to delete memo.', e);
+            Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
+        }
+    };
 
-        (async () => {
-            await ImagePicker.requestMediaLibraryPermissionsAsync();
-            await Notifications.requestPermissionsAsync();
-        })();
-
-        return unsubscribe;
-    }, [navigation]);
-
-
-    // 식물 등록/수정 함수
-    const handlePlantSubmit = async () => {
+    // ✅ handlePlantSubmit 함수를 useCallback으로 정의하여 재생성 방지
+    const handlePlantSubmit = useCallback(async () => {
         const token = await getAuthToken();
         if (!token) {
             Alert.alert("인증 오류", "로그인이 필요합니다.");
@@ -209,9 +225,175 @@ export default function DiaryScreen() {
             console.error(`식물 등록/수정 실패:`, e);
             Alert.alert("요청 실패", e.message);
         }
+    }, [form]);
+
+    // 앱 시작 및 화면 포커스 시 데이터 로딩
+    useEffect(() => {
+        const loadAllData = () => {
+            loadPlantData();
+            loadAllMemos();
+        };
+
+        const unsubscribe = navigation.addListener('focus', loadAllData);
+        
+        loadAllData();
+
+        (async () => {
+            await ImagePicker.requestMediaLibraryPermissionsAsync();
+            await Notifications.requestPermissionsAsync();
+        })();
+
+        return unsubscribe;
+    }, [navigation]);
+
+    // 날짜 선택 핸들러 - 더블 탭 감지
+    const onDayPress = async (day) => {
+        const dateStr = day.dateString;
+        const now = Date.now();
+        
+        // 더블 탭 감지 (300ms 내에 같은 날짜를 다시 탭한 경우)
+        if (lastTappedDate === dateStr && now - lastTappedTime < 300) {
+            if (memos[dateStr]) {
+                Alert.alert(
+                    "메모 삭제",
+                    "이 날짜의 메모를 삭제하시겠습니까?",
+                    [
+                        { text: "취소", style: "cancel" },
+                        { 
+                            text: "삭제", 
+                            onPress: () => deleteMemo(dateStr),
+                            style: "destructive"
+                        }
+                    ]
+                );
+            }
+            setLastTappedDate(null);
+            return;
+        }
+        
+        // 일반 탭 처리
+        setLastTappedDate(dateStr);
+        setLastTappedTime(now);
+        setSelectedDate(dateStr);
+        
+        const token = await getAuthToken();
+        if (!token) {
+            Alert.alert("인증 오류", "로그인이 필요합니다.");
+            return;
+        }
+        
+        try {
+            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${dateStr}`, {
+                method: 'GET',
+                headers: { 'Authorization': `Bearer ${token}` },
+            });
+            if (response.ok) {
+                const data = await response.json();
+                setMemoText(data.memo || '');
+            } else {
+                setMemoText('');
+            }
+        } catch (e) {
+            setMemoText('');
+        } finally {
+            setShowModal(true);
+        }
     };
 
-    // 식물 삭제 API 연동
+    // 날짜별 식물 메모 등록
+    const handleMemoSave = async () => {
+        const token = await getAuthToken();
+        if (!token) {
+            Alert.alert("인증 오류", "로그인이 필요합니다.");
+            return;
+        }
+        if (!selectedDate) return;
+        try {
+            const response = await fetch(`${API_BASE_URL}/growth-logs`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ memo: memoText, logDate: selectedDate }),
+            });
+            if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
+            
+            setMemos(prev => ({ 
+                ...prev, 
+                [selectedDate]: memoText 
+            }));
+            
+            setShowModal(false);
+            Alert.alert('성공', '메모가 저장되었습니다.');
+        } catch (e) {
+            Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
+        }
+    };
+
+    // 캘린더 날짜 컴포넌트
+    const renderDayComponent = ({ date, state }) => {
+        const dateStr = date.dateString;
+        const hasMemo = memos[dateStr] !== undefined;
+        
+        return (
+            <TouchableOpacity onPress={() => onDayPress(date)}>
+                <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+                    {hasMemo && (
+                        <Image 
+                            source={require('../../assets/sprout.png')}
+                            style={{ 
+                                position: 'absolute', 
+                                width: 30, 
+                                height: 30, 
+                                opacity: 0.8 
+                            }} 
+                        />
+                    )}
+                    <Text style={{ 
+                        color: state === 'disabled' ? '#ccc' : '#000', 
+                        fontWeight: state === 'today' ? 'bold' : 'normal' 
+                    }}>
+                        {date.day}
+                    </Text>
+                </View>
+            </TouchableOpacity>
+        );
+    };
+
+    // 헬퍼 함수들
+    const resetForm = () => { 
+        setForm(INITIAL_FORM_STATE); 
+        setIsEditing(false); 
+    };
+
+    const pickImage = async () => {
+        const result = await ImagePicker.launchImageLibraryAsync({
+            allowsEditing: true,
+            aspect: [4, 3],
+            quality: 0.5,
+        });
+        if (!result.canceled) {
+            setForm(prev => ({ ...prev, image: result.assets[0].uri }));
+        }
+    };
+
+    const openAddModal = () => { 
+        resetForm(); 
+        setModalVisible(true); 
+    };
+
+    const openEditModal = (plant) => { 
+        setIsEditing(true); 
+        setForm(plant); 
+        setDetailVisible(false); 
+        setShowOptions(false); 
+        setModalVisible(true); 
+    };
+
+    const openDetailModal = useCallback((plant) => { 
+        setSelectedPlant(plant); 
+        setDetailVisible(true); 
+    }, []);
+
+    // 식물 삭제 함수
     const deletePlant = (plantId) => {
         Alert.alert("삭제 확인", "정말로 이 식물을 삭제하시겠습니까?", [
             { text: "취소", style: "cancel" },
@@ -242,74 +424,6 @@ export default function DiaryScreen() {
         ]);
     };
 
-    // 날짜별 식물 메모 조회
-    const onDayPress = async (day) => {
-        const dateStr = day.dateString;
-        setSelectedDate(dateStr);
-        const token = await getAuthToken();
-        if (!token) {
-            Alert.alert("인증 오류", "로그인이 필요합니다.");
-            return;
-        }
-        try {
-            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${dateStr}`, {
-                method: 'GET',
-                headers: { 'Authorization': `Bearer ${token}` },
-            });
-            if (response.ok) {
-                const data = await response.json();
-                setMemoText(data.memo || '');
-                // 전체 메모 상태에도 최신 내용 반영
-                setMemos(prev => ({ ...prev, [dateStr]: data.memo || '' }));
-            } else {
-                setMemoText('');
-            }
-        } catch (e) {
-            setMemoText('');
-        } finally {
-            setShowModal(true);
-        }
-    };
-
-    // 날짜별 식물 메모 등록
-    const handleMemoSave = async () => {
-        const token = await getAuthToken();
-        if (!token) {
-            Alert.alert("인증 오류", "로그인이 필요합니다.");
-            return;
-        }
-        if (!selectedDate) return;
-        try {
-            const response = await fetch(`${API_BASE_URL}/growth-logs`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ memo: memoText, logDate: selectedDate }),
-            });
-            if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
-            setMemos({ ...memos, [selectedDate]: memoText });
-            setShowModal(false);
-        } catch (e) {
-            Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
-        }
-    };
-
-    // 이하 헬퍼 함수 및 렌더링 로직 (기존과 동일)
-    const resetForm = () => { setForm(INITIAL_FORM_STATE); setIsEditing(false); };
-
-    const pickImage = async () => {
-        const result = await ImagePicker.launchImageLibraryAsync({
-            allowsEditing: true,
-            aspect: [4, 3],
-            quality: 0.5,
-        });
-        if (!result.canceled) {
-            setForm(prev => ({ ...prev, image: result.assets[0].uri }));
-        }
-    };
-
-    const openAddModal = () => { resetForm(); setModalVisible(true); };
-    const openEditModal = (plant) => { setIsEditing(true); setForm(plant); setDetailVisible(false); setShowOptions(false); setModalVisible(true); };
-    const openDetailModal = useCallback((plant) => { setSelectedPlant(plant); setDetailVisible(true); }, []);
     const renderItem = useCallback(({ item }) => (
         <TouchableOpacity onPress={() => openDetailModal(item)} style={styles.card}>
             <View style={styles.infoContainer}>
@@ -323,7 +437,6 @@ export default function DiaryScreen() {
         </TouchableOpacity>
     ), [openDetailModal]);
 
-    // JSX 렌더링 (기존과 동일)
     return (
         <View style={styles.container}>
             {/* Header */}
@@ -337,21 +450,10 @@ export default function DiaryScreen() {
             {/* Calendar */}
             <View style={styles.calendarContainer}>
                 <Calendar
+                    key={Object.keys(memos).length}
                     onDayPress={onDayPress}
                     theme={{ todayTextColor: 'red' }}
-                    dayComponent={({ date, state }) => (
-                        <TouchableOpacity onPress={() => onDayPress(date)}>
-                            <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
-                                {memos[date.dateString] && (
-                                    <Image source={require('../../assets/sprout.png')}
-                                        style={{ position: 'absolute', width: 30, height: 30, opacity: 0.8 }} />
-                                )}
-                                <Text style={{ color: state === 'disabled' ? '#ccc' : '#000', fontWeight: state === 'today' ? 'bold' : 'normal' }}>
-                                    {date.day}
-                                </Text>
-                            </View>
-                        </TouchableOpacity>
-                    )}
+                    dayComponent={renderDayComponent}
                 />
             </View>
 
@@ -361,10 +463,19 @@ export default function DiaryScreen() {
                     <View style={styles.modalBackdrop}>
                         <View style={styles.modalView}>
                             {selectedDate && <Text style={styles.modalTitle}>{format(new Date(selectedDate), 'yyyy년 MM월 dd일')} 메모</Text>}
-                            <TextInput multiline style={styles.input} value={memoText} onChangeText={setMemoText} placeholder="오늘의 식물 상태를 기록해보세요." />
+                            <TextInput 
+                                multiline 
+                                style={styles.input} 
+                                value={memoText} 
+                                onChangeText={setMemoText} 
+                                placeholder="오늘의 식물 상태를 기록해보세요." 
+                            />
                             <View style={styles.buttonRow}>
                                 <Button title="저장" onPress={handleMemoSave} />
                                 <Button title="취소" color="red" onPress={() => setShowModal(false)} />
+                                {memos[selectedDate] && (
+                                    <Button title="삭제" color="orange" onPress={() => deleteMemo(selectedDate)} />
+                                )}
                             </View>
                         </View>
                     </View>
@@ -387,7 +498,8 @@ export default function DiaryScreen() {
                     <ScrollView contentContainerStyle={styles.modalContent}>
                         <Text style={styles.modalTitle}>{isEditing ? '식물 정보 수정' : '새 식물 등록'}</Text>
                         <TouchableOpacity onPress={pickImage} style={styles.imageTouchable}>
-                            {form.image ? <Image source={{ uri: form.image }} style={styles.imagePreview} /> :
+                            {form.image ? 
+                                <Image source={{ uri: form.image }} style={styles.imagePreview} /> :
                                 <View style={styles.imageButton}>
                                     <Ionicons name="image" size={24} color="white" />
                                     <Text style={styles.imageButtonText}>식물 사진</Text>
@@ -395,15 +507,28 @@ export default function DiaryScreen() {
                             }
                         </TouchableOpacity>
                         <Text style={styles.label}>식물 이름</Text>
-                        <TextInput style={styles.input} value={form.name} onChangeText={(text) => setForm(p => ({ ...p, name: text }))} />
+                        <TextInput 
+                            style={styles.input} 
+                            value={form.name} 
+                            onChangeText={(text) => setForm(p => ({ ...p, name: text }))} 
+                        />
                         <Text style={styles.label}>물주기 간격</Text>
                         <TouchableOpacity onPress={() => setWateringDayVisible(!wateringDayVisible)} style={styles.selectButton}>
-                            <Text style={styles.selectButtonText}>{form.wateringInterval ? `${form.wateringInterval}일 간격` : '물주기 간격 선택'}</Text>
+                            <Text style={styles.selectButtonText}>
+                                {form.wateringInterval ? `${form.wateringInterval}일 간격` : '물주기 간격 선택'}
+                            </Text>
                         </TouchableOpacity>
                         {wateringDayVisible && (
                             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                                 {[1, 2, 3, 4, 5, 6, 7, 10, 14].map(day => (
-                                    <TouchableOpacity key={day} onPress={() => { setForm(p => ({ ...p, wateringInterval: day })); setWateringDayVisible(false); }} style={styles.dayButton}>
+                                    <TouchableOpacity 
+                                        key={day} 
+                                        onPress={() => { 
+                                            setForm(p => ({ ...p, wateringInterval: day })); 
+                                            setWateringDayVisible(false); 
+                                        }} 
+                                        style={styles.dayButton}
+                                    >
                                         <Text style={styles.dayText}>{day}일</Text>
                                     </TouchableOpacity>
                                 ))}
@@ -412,24 +537,42 @@ export default function DiaryScreen() {
                         <Text style={styles.label}>물 주는 양</Text>
                         <View style={styles.row}>
                             {waterLevels.map(item => (
-                                <TouchableOpacity key={item.id} onPress={() => setForm(p => ({ ...p, water: item.id }))}>
-                                    <Image source={form.water === item.id ? item.on : item.off} style={styles.iconSelectable} />
+                                <TouchableOpacity 
+                                    key={item.id} 
+                                    onPress={() => setForm(p => ({ ...p, water: item.id }))}
+                                >
+                                    <Image 
+                                        source={form.water === item.id ? item.on : item.off} 
+                                        style={styles.iconSelectable} 
+                                    />
                                 </TouchableOpacity>
                             ))}
                         </View>
                         <Text style={styles.label}>일조량</Text>
                         <View style={styles.row}>
                             {sunLevels.map(item => (
-                                <TouchableOpacity key={item.id} onPress={() => setForm(p => ({ ...p, sun: item.id }))}>
-                                    <Image source={form.sun === item.id ? item.on : item.off} style={styles.iconSelectable} />
+                                <TouchableOpacity 
+                                    key={item.id} 
+                                    onPress={() => setForm(p => ({ ...p, sun: item.id }))}
+                                >
+                                    <Image 
+                                        source={form.sun === item.id ? item.on : item.off} 
+                                        style={styles.iconSelectable} 
+                                    />
                                 </TouchableOpacity>
                             ))}
                         </View>
                         <View style={styles.modalButtons}>
-                            <TouchableOpacity style={styles.cancelButton} onPress={() => { setModalVisible(false); resetForm(); }}>
+                            <TouchableOpacity 
+                                style={styles.cancelButton} 
+                                onPress={() => { setModalVisible(false); resetForm(); }}
+                            >
                                 <Text style={styles.buttonText}>취소</Text>
                             </TouchableOpacity>
-                            <TouchableOpacity style={styles.addButton} onPress={handlePlantSubmit}>
+                            <TouchableOpacity 
+                                style={styles.addButton} 
+                                onPress={handlePlantSubmit}
+                            >
                                 <Text style={styles.buttonText}>{isEditing ? '수정' : '등록'}</Text>
                             </TouchableOpacity>
                         </View>
@@ -446,18 +589,30 @@ export default function DiaryScreen() {
                         </TouchableOpacity>
                         {showOptions && (
                             <View style={styles.optionsMenu}>
-                                <TouchableOpacity onPress={() => openEditModal(selectedPlant)}><Text style={styles.optionItem}>✏️ 수정</Text></TouchableOpacity>
-                                <TouchableOpacity onPress={() => deletePlant(selectedPlant.id)}><Text style={styles.optionItem}>🗑️ 삭제</Text></TouchableOpacity>
+                                <TouchableOpacity onPress={() => openEditModal(selectedPlant)}>
+                                    <Text style={styles.optionItem}>✏️ 수정</Text>
+                                </TouchableOpacity>
+                                <TouchableOpacity onPress={() => deletePlant(selectedPlant.id)}>
+                                    <Text style={styles.optionItem}>🗑️ 삭제</Text>
+                                </TouchableOpacity>
                             </View>
                         )}
                         <Image source={{ uri: selectedPlant?.image }} style={styles.detailImage} />
                         <Text style={styles.detailName}>{selectedPlant?.name}</Text>
                         <Text style={styles.label}>물주기 간격</Text>
-                        <Text style={styles.badge}>{selectedPlant?.wateringInterval ? `${selectedPlant.wateringInterval}일` : '설정 안 됨'}</Text>
+                        <Text style={styles.badge}>
+                            {selectedPlant?.wateringInterval ? `${selectedPlant.wateringInterval}일` : '설정 안 됨'}
+                        </Text>
                         <Text style={styles.label}>물주는 양</Text>
-                        <Image source={waterLevels.find(w => w.id === selectedPlant?.water)?.on} style={styles.iconSelectable} />
+                        <Image 
+                            source={waterLevels.find(w => w.id === selectedPlant?.water)?.on} 
+                            style={styles.iconSelectable} 
+                        />
                         <Text style={styles.label}>일조량</Text>
-                        <Image source={sunLevels.find(s => s.id === selectedPlant?.sun)?.on} style={styles.iconSelectable} />
+                        <Image 
+                            source={sunLevels.find(s => s.id === selectedPlant?.sun)?.on} 
+                            style={styles.iconSelectable} 
+                        />
                     </Pressable>
                 </Pressable>
             </Modal>
