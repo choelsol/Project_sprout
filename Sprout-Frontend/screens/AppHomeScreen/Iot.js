@@ -44,12 +44,31 @@ const IOTSettingsScreen = ({ navigation }) => {
   // --- ✅ [추가] 명령 전송 헬퍼 함수 ---
   const sendCommandToDevice = async (command) => {
     try {
+      // AsyncStorage에서 토큰을 가져옵니다.
+      const token = await AsyncStorage.getItem('userToken');
+      if (!token) {
+        Alert.alert('오류', '로그인 정보가 없습니다. 다시 로그인해주세요.');
+        // 로그인 화면으로 보내는 로직을 추가할 수 있습니다.
+        // navigation.navigate('Login'); 
+        return;
+      }
+
       await axios.post(
         `http://${YOUR_EC2_PUBLIC_IP}:9090/api/command/${DEVICE_ID}`,
-        { command: command } // JSON 형식으로 데이터 전송
+        { command: command }, // JSON 형식으로 데이터 전송
+        {
+          headers: {
+            'Authorization': `Bearer ${token}` // 헤더에 토큰 추가
+          }
+        }
       );
     } catch (error) {
-      Alert.alert('오류', '명령 전송에 실패했습니다.');
+      // 서버에서 401(Unauthorized) 또는 403(Forbidden) 응답을 보냈을 때 처리
+      if (error.response && (error.response.status === 401 || error.response.status === 403)) {
+        Alert.alert('권한 없음', '이 기기를 제어할 권한이 없습니다.');
+      } else {
+        Alert.alert('오류', '명령 전송에 실패했습니다.');
+      }
       console.warn("명령 전송 실패:", error);
       throw error; // 에러를 다시 던져서 호출한 쪽에서 처리할 수 있게 함
     }
