@@ -263,32 +263,30 @@ export default function DiaryScreen() {
     };
 
     // 날짜별 식물 메모 등록
-    const handleMemoSave = async () => {
-        const token = await getAuthToken();
-        if (!token) {
-            Alert.alert("인증 오류", "로그인이 필요합니다.");
-            return;
-        }
-        if (!selectedDate) return;
-        try {
-            const response = await fetch(`${API_BASE_URL}/growth-logs`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-                body: JSON.stringify({ memo: memoText, logDate: selectedDate }),
-            });
-            if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
-            
-            // ✨ 이 부분을 추가/확인하세요.
-            // 메모 저장/삭제 후, 전체 메모를 다시 불러와 캘린더 상태 업데이트
-            await loadAllMemos();
-    
-            setShowModal(false);
-            Alert.alert('성공', '메모가 저장되었습니다.');
-        } catch (e) {
-            Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
-        }
-    };
+const handleMemoSave = async () => {
+    const token = await getAuthToken();
+    if (!token) {
+        Alert.alert("인증 오류", "로그인이 필요합니다.");
+        return;
+    }
+    if (!selectedDate) return;
+    try {
+        const response = await fetch(`${API_BASE_URL}/growth-logs`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+            body: JSON.stringify({ memo: memoText, logDate: selectedDate }),
+        });
+        if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
 
+        // 🟢 가장 중요한 수정 부분: 메모 저장 성공 후, 모든 메모를 다시 불러옵니다.
+        await loadAllMemos();
+
+        setShowModal(false);
+        Alert.alert('성공', '메모가 저장되었습니다.');
+    } catch (e) {
+        Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
+    }
+};
     // 캘린더 날짜 컴포넌트
     const renderDayComponent = ({ date, state }) => {
         const dateStr = date.dateString;
