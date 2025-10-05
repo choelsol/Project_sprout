@@ -71,4 +71,20 @@ public class GrowthLogController {
         }
         throw new IllegalStateException("Authentication failed");
     }
+
+    // ✅ 메모 삭제
+    @DeleteMapping
+    public String deleteLog(@RequestParam("date") String dateStr, Authentication authentication) {
+        User user = (User) authentication.getPrincipal();
+
+        LocalDate date;
+        try {
+            date = LocalDate.parse(dateStr);
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("Invalid date format. Use yyyy-MM-dd");
+        }
+
+        growthLogService.deleteLogByUserAndDate(user, date);
+        return "Log deleted!";
+    }
 }
