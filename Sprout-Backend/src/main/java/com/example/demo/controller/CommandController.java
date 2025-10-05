@@ -1,9 +1,14 @@
 package com.example.demo.controller;
 
-import com.example.demo.model.DeviceCommand;
-import com.example.demo.repository.DeviceCommandRepository;
+import com.example.demo.model.Device;
+import com.example.demo.model.User;
+import com.example.demo.repository.DeviceRepository;
+import com.example.demo.repository.UserRepository;
+import com.example.demo.service.CommandService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -13,44 +18,51 @@ import java.util.Optional;
 @RequestMapping("/api/command")
 public class CommandController {
 
-    private final DeviceCommandRepository deviceCommandRepository;
+    private final CommandService commandService;
+    private final DeviceRepository deviceRepository;
+    private final UserRepository userRepository;
 
-    public CommandController(DeviceCommandRepository deviceCommandRepository) {
-        this.deviceCommandRepository = deviceCommandRepository;
+    public CommandController(CommandService commandService, DeviceRepository deviceRepository, UserRepository userRepository) {
+        this.commandService = commandService;
+        this.deviceRepository = deviceRepository;
+        this.userRepository = userRepository;
     }
 
-    // React Native 앱에서 호출하는 API
     @PostMapping("/{deviceId}")
-    public ResponseEntity<String> receiveCommand(@PathVariable String deviceId, @RequestBody Map<String, String> payload) {
-        String command = payload.get("command");
+    public ResponseEntity<String> postCommand(@PathVariable String deviceId, @RequestBody String command) {
+        // 1. 현재 로그인한 사용자 정보 가져오기
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String username = authentication.getName();
+        Optional<User> currentUserOpt = userRepository.findByUsername(username);
 
-        DeviceCommand deviceCommand = deviceCommandRepository.findByDeviceId(deviceId)
-                .orElse(new DeviceCommand()); // 기존 명령이 없으면 새로 생성
+        if (currentUserOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("사용자 정보를 찾을 수 없습니다.");
+        }
+        Long currentUserId = currentUserOpt.get().getId();
 
-        deviceCommand.setDeviceId(deviceId);
-        deviceCommand.setCommand(command);
-        deviceCommandRepository.save(deviceCommand);
-
-        return ResponseEntity.ok("명령 수신 성공");
-    }
-
-    // ESP32에서 호출하는 API
-    @GetMapping("/{deviceId}")
-    @Transactional
-    public ResponseEntity<String> getCommand(@PathVariable String deviceId) {
-        Optional<DeviceCommand> commandOpt = deviceCommandRepository.findByDeviceId(deviceId);
-
-        if (commandOpt.isPresent()) {
-            DeviceCommand deviceCommand = commandOpt.get();
-            String command = deviceCommand.getCommand();
-
-            // 명령을 전달한 후에는 DB에서 비워서 중복 실행을 방지합니다.
-            deviceCommand.setCommand(null);
-            deviceCommandRepository.save(deviceCommand);
-
-            return ResponseEntity.ok(command);
+        // 2. 기기 정보 조회 및 주인 확인
+        Optional<Device> deviceOpt = deviceRepository.findByDeviceId(deviceId);
+        if (deviceOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("등록되지 않은 기기입니다.");
         }
 
-        return ResponseEntity.noContent().build(); // 보낼 명령이 없음
+        // 3. 현재 사용자가 기기 주인인지 확인
+        if (!deviceOpt.get().getUserId().equals(currentUserId)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).body("이 기기에 대한 제어 권한이 없습니다.");
+        }
+
+        // 4. 권한이 확인되면 기존 로직 실행
+        commandService.setCommand(deviceId, command);
+        return ResponseEntity.ok("명령이 성공적으로 전송되었습니다.");
+    }
+
+    @GetMapping("/{deviceId}")
+    public ResponseEntity<String> getCommand(@PathVariable String deviceId) {
+        String command = commandService.getCommand(deviceId);
+        if (command != null) {
+            return ResponseEntity.ok(command);
+        } else {
+            return ResponseEntity.noContent().build();
+        }
     }
 }
