@@ -111,20 +111,4 @@ public class UserService implements UserDetailsService {
             new UsernameNotFoundException("User not found with email: " + email));
         // ... (이하 생략)
     }
-
-    public void someMethodRequiringAuthentication(String jwt, String email) {
-        if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            UserDetails userDetails = this.loadUserByUsername(email);
-            if (jwtUtil.validateToken(jwt, userDetails)) {
-                Optional<User> userOpt = userRepository.findByEmail(email);
-                if (userOpt.isPresent()) { // 사용자가 존재하는지 확인
-                    User user = userOpt.get();
-                    UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
-                        user, null, userDetails.getAuthorities());
-                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
-                }
-            }
-        }
-    }
 }

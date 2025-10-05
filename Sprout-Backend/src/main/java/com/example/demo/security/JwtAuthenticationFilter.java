@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Optional;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -50,12 +51,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 String email = jwtUtil.extractEmail(token);
                 System.out.println("[JwtAuthFilter] Token valid, email: " + email);
 
-                User user = userRepository.findByEmail(email);
-                if (user != null) {
-                    System.out.println("[JwtAuthFilter] User found: " + user.getUsername());
-
-                    UsernamePasswordAuthenticationToken authentication =
-                            new UsernamePasswordAuthenticationToken(user, null, null);
+                Optional<User> userOpt = userRepository.findByEmail(email);
+                if (userOpt.isPresent()) { // 사용자가 존재하는지 확인
+                    User user = userOpt.get(); // Optional에서 User 객체 가져오기
+                    UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                            user, null, null);
                     authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
                     SecurityContextHolder.getContext().setAuthentication(authentication);
