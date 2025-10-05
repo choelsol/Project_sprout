@@ -122,7 +122,10 @@ export default function DiaryScreen() {
             const memosObject = {};
             allMemosFromApi.forEach(memo => {
                 if (memo.logDate) {
-                    memosObject[memo.logDate] = memo.memo || '';
+                    // ✅ 핵심 수정 부분: 백엔드에서 배열 형태로 온 날짜를 문자열로 변환
+                    const [year, month, day] = memo.logDate;
+                    const formattedDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                    memosObject[formattedDate] = memo.memo || '';
                 }
             });
             
@@ -132,18 +135,48 @@ export default function DiaryScreen() {
         }
     };
 
-    // 메모 삭제 함수
+    // ✅ 메모 삭제 함수 (DELETE 요청 사용)
     const deleteMemo = async () => {
+        const token = await getAuthToken();
+        if (!token) {
+            Alert.alert("인증 오류", "로그인이 필요합니다.");
+            return;
+        }
+        if (!selectedDate) return;
+
         Alert.alert(
             "메모 삭제",
             "이 날짜의 메모를 삭제하시겠습니까?",
             [
                 { text: "취소", style: "cancel" },
-                { 
-                    text: "삭제", 
+                {
+                    text: "삭제",
                     onPress: async () => {
-                        setMemoText('');
-                        await handleMemoSave();
+                        try {
+                            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${selectedDate}`, {
+                                method: 'DELETE',
+                                headers: {
+                                    'Authorization': `Bearer ${token}`,
+                                    'Content-Type': 'application/json'
+                                },
+                            });
+
+                            if (!response.ok) throw new Error('메모 삭제에 실패했습니다.');
+
+                            // 삭제 성공 시 로컬 상태에서 메모 제거
+                            setMemos(prev => {
+                                const newMemos = { ...prev };
+                                delete newMemos[selectedDate];
+                                return newMemos;
+                            });
+
+                            setShowModal(false);
+                            setMemoText('');
+                            Alert.alert('성공', '메모가 삭제되었습니다.');
+                        } catch (e) {
+                            console.error('Failed to delete memo.', e);
+                            Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
+                        }
                     },
                     style: "destructive"
                 }
@@ -231,12 +264,11 @@ export default function DiaryScreen() {
         return unsubscribe;
     }, [navigation]);
 
-    // ✅ 날짜 선택 핸들러 (더블 탭 기능 제거)
+    // 날짜 선택 핸들러
     const onDayPress = async (day) => {
         const dateStr = day.dateString;
         
         setSelectedDate(dateStr);
-        setMemoText(memos[dateStr] || '');
         
         const token = await getAuthToken();
         if (!token) {
@@ -263,34 +295,46 @@ export default function DiaryScreen() {
     };
 
     // 날짜별 식물 메모 등록
-const handleMemoSave = async () => {
-    const token = await getAuthToken();
-    if (!token) {
-        Alert.alert("인증 오류", "로그인이 필요합니다.");
-        return;
-    }
-    if (!selectedDate) return;
-    try {
-        const response = await fetch(`${API_BASE_URL}/growth-logs`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-            body: JSON.stringify({ memo: memoText, logDate: selectedDate }),
-        });
-        if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
+    const handleMemoSave = async () => {
+        const token = await getAuthToken();
+        if (!token) {
+            Alert.alert("인증 오류", "로그인이 필요합니다.");
+            return;
+        }
+        if (!selectedDate) return;
+        try {
+            const response = await fetch(`${API_BASE_URL}/growth-logs`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ memo: memoText, logDate: selectedDate }),
+            });
+            if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
+            
+            // 메모가 삭제되는 경우 (memoText가 비어있을 때) 상태를 업데이트
+            if (!memoText) {
+                setMemos(prev => {
+                    const newMemos = { ...prev };
+                    delete newMemos[selectedDate];
+                    return newMemos;
+                });
+            } else {
+                setMemos(prev => ({ 
+                    ...prev, 
+                    [selectedDate]: memoText 
+                }));
+            }
+            
+            setShowModal(false);
+            Alert.alert('성공', '메모가 저장되었습니다.');
+        } catch (e) {
+            Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
+        }
+    };
 
-        // 🟢 가장 중요한 수정 부분: 메모 저장 성공 후, 모든 메모를 다시 불러옵니다.
-        await loadAllMemos();
-
-        setShowModal(false);
-        Alert.alert('성공', '메모가 저장되었습니다.');
-    } catch (e) {
-        Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
-    }
-};
     // 캘린더 날짜 컴포넌트
     const renderDayComponent = ({ date, state }) => {
         const dateStr = date.dateString;
-        const hasMemo = memos[dateStr] !== undefined && memos[dateStr] !== '';
+        const hasMemo = memos[dateStr] !== undefined && memos[dateStr].trim() !== '';
         
         return (
             <TouchableOpacity onPress={() => onDayPress(date)}>
