@@ -5,6 +5,8 @@
 #include <WiFi.h>
 #include <ArduinoJson.h>
 #include <Adafruit_NeoPixel.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_ST7735.h>
 
 // --- 기본 설정 ---
 const char* AP_SSID = "ESP32_Setup";
@@ -19,13 +21,13 @@ const char* API_KEY = "esp32-project-secret-key-123";
 #define LIGHT_PIN   35
 #define LED_PIN     16
 #define NUM_PIXELS  12
-//#define TFT_CS      5
-//#define TFT_DC      2
-//#define TFT_RST     4
+#define TFT_CS      5
+#define TFT_DC      2
+#define TFT_RST     4
 
 // --- 객체 선언 ---
 DHT dht(DHTPIN, DHTTYPE);
-//Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
+Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
 Adafruit_NeoPixel strip(NUM_PIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
 WebServer server(8090);
 
@@ -43,6 +45,8 @@ void handleSensorRequest();
 void clearStrip();
 void printPublicIP();
 void checkServerForCommand(); // 서버에 명령을 확인하는 함수 선언
+void drawHappyFace();
+void drawSadFace();
 
 // --- setup 및 loop 함수 ---
 void setup() {
@@ -50,9 +54,9 @@ void setup() {
   dht.begin();
   strip.begin(); 
   strip.show();
-  // tft.initR(INITR_BLACKTAB);          // <-- 주석 처리
-  // tft.setRotation(3);                 // <-- 주석 처리
-  // tft.fillScreen(ST77XX_BLACK);       // <-- 주석 처리
+  tft.initR(INITR_BLACKTAB);    // 이 줄의 맨 앞 '//' 제거
+  tft.setRotation(3);           // 이 줄의 맨 앞 '//' 제거
+  tft.fillScreen(ST77XX_BLACK); // 이 줄의 맨 앞 '//' 제거
 
   WiFi.softAP(AP_SSID);
   IPAddress IP = WiFi.softAPIP();
@@ -100,9 +104,9 @@ void loop() {
         Serial.printf("Temp: %.1f C, Hum: %.1f %%, Soil: %d, Light: %d\n", temp, hum, soil, light);
 
         // TFT 디스플레이에 상태 표시
-        // bool healthy = (temp > 18 && temp < 30) && (hum > 30 && hum < 70) && (soil > 300 && soil < 3000);
-        // if (healthy) drawHappyFace();    // <-- 주석 처리
-        // else       drawSadFace();        // <-- 주석 처리
+        bool healthy = (temp > 18 && temp < 30) && (hum > 30 && hum < 70) && (soil > 300 && soil < 3000); // 이 줄의 맨 앞 '//' 제거
+        if (healthy) drawHappyFace();    // 이 줄의 맨 앞 '//' 제거
+        else       drawSadFace();        // 이 줄의 맨 앞 '//' 제거
 
         // EC2 서버로 데이터 전송 로직
         HTTPClient http;
@@ -261,4 +265,42 @@ void printPublicIP() {
     Serial.printf("❌ 공인 IP 조회 실패, 오류 코드: %d\n", httpCode);
   }
   http.end();
+}
+
+void drawHappyFace() {
+  tft.fillScreen(ST77XX_BLACK);
+  // 눈
+  tft.fillCircle(40, 40, 10, ST77XX_WHITE);
+  tft.fillCircle(120, 40, 10, ST77XX_WHITE);
+  // 입
+  tft.drawPixel(60, 80, ST77XX_WHITE);
+  tft.drawPixel(61, 81, ST77XX_WHITE);
+  tft.drawPixel(62, 82, ST77XX_WHITE);
+  tft.drawPixel(63, 83, ST77XX_WHITE);
+  for (int i = 64; i < 96; i++) {
+    tft.drawPixel(i, 84, ST77XX_WHITE);
+  }
+  tft.drawPixel(96, 83, ST77XX_WHITE);
+  tft.drawPixel(97, 82, ST77XX_WHITE);
+  tft.drawPixel(98, 81, ST77XX_WHITE);
+  tft.drawPixel(99, 80, ST77XX_WHITE);
+}
+
+void drawSadFace() {
+  tft.fillScreen(ST77XX_BLACK);
+  // 눈
+  tft.fillCircle(40, 40, 10, ST77XX_WHITE);
+  tft.fillCircle(120, 40, 10, ST77XX_WHITE);
+  // 입
+  tft.drawPixel(60, 84, ST77XX_WHITE);
+  tft.drawPixel(61, 83, ST77XX_WHITE);
+  tft.drawPixel(62, 82, ST77XX_WHITE);
+  tft.drawPixel(63, 81, ST77XX_WHITE);
+  for (int i = 64; i < 96; i++) {
+    tft.drawPixel(i, 80, ST77XX_WHITE);
+  }
+  tft.drawPixel(96, 81, ST77XX_WHITE);
+  tft.drawPixel(97, 82, ST77XX_WHITE);
+  tft.drawPixel(98, 83, ST77XX_WHITE);
+  tft.drawPixel(99, 84, ST77XX_WHITE);
 }
