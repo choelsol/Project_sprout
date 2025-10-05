@@ -32,14 +32,12 @@ public class CommandController {
     public ResponseEntity<String> postCommand(@PathVariable String deviceId, @RequestBody Map<String, String> commandPayload) {
         // 1. 현재 로그인한 사용자 정보 가져오기 (JWT 필터에서 이미 검증됨)
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        String email = authentication.getName(); // Principal은 email입니다.
-        Optional<User> currentUserOpt = userRepository.findByEmail(email);
+        Object principal = authentication.getPrincipal();
 
-        if (currentUserOpt.isEmpty()) {
-            // JWT 필터를 통과했다면 이 경우는 거의 발생하지 않지만, 안전을 위해 검사합니다.
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증된 사용자 정보를 찾을 수 없습니다.");
+        if (!(principal instanceof User currentUser)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("인증 정보가 올바르지 않습니다.");
         }
-        Long currentUserId = currentUserOpt.get().getId();
+        Long currentUserId = currentUser.getId();
 
         // 2. 기기 정보 조회
         Optional<Device> deviceOpt = deviceRepository.findByDeviceId(deviceId);

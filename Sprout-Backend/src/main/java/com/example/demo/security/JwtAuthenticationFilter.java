@@ -47,24 +47,24 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             String token = authHeader.substring(7);
             System.out.println("[JwtAuthFilter] Token extracted: " + token);
 
-            if (jwtUtil.validateToken(token)) {
-                String email = jwtUtil.extractEmail(token);
-                System.out.println("[JwtAuthFilter] Token valid, email: " + email);
+            String email = jwtUtil.extractEmail(token);
+            System.out.println("[JwtAuthFilter] Token valid, email: " + email);
 
-                Optional<User> userOpt = userRepository.findByEmail(email);
-                if (userOpt.isPresent()) { // 사용자가 존재하는지 확인
-                    User user = userOpt.get(); // Optional에서 User 객체 가져오기
-                    UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
-                            user, null, null);
-                    authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+            // DB에서 완전한 User 엔티티를 조회합니다.
+            Optional<User> userOpt = userRepository.findByEmail(email);
+            if (userOpt.isPresent()) {
+                User user = userOpt.get(); // 여기가 중요합니다. UserDetails가 아닌 User 객체입니다.
 
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
-                    System.out.println("[JwtAuthFilter] Authentication set in context");
-                } else {
-                    System.out.println("[JwtAuthFilter] No user found for email: " + email);
-                }
+                // Principal로 userDetails가 아닌, DB에서 조회한 'user' 객체를 전달합니다.
+                UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
+                        user, null, null);
+
+                authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+
+                SecurityContextHolder.getContext().setAuthentication(authentication);
+                System.out.println("[JwtAuthFilter] Authentication set in context");
             } else {
-                System.out.println("[JwtAuthFilter] Invalid token");
+                System.out.println("[JwtAuthFilter] No user found for email: " + email);
             }
         } else {
             System.out.println("[JwtAuthFilter] No Bearer token found in Authorization header");
