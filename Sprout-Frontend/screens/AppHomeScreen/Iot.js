@@ -45,7 +45,7 @@ const IOTSettingsScreen = ({ navigation }) => {
   const sendCommandToDevice = async (command) => {
     try {
       // AsyncStorage에서 토큰을 가져옵니다.
-      const token = await AsyncStorage.getItem('userToken');
+      const token = await AsyncStorage.getItem('authToken');
       if (!token) {
         Alert.alert('오류', '로그인 정보가 없습니다. 다시 로그인해주세요.');
         // 로그인 화면으로 보내는 로직을 추가할 수 있습니다.
