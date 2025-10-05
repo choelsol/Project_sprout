@@ -54,8 +54,8 @@ void setup() {
   dht.begin();
   strip.begin(); 
   strip.show();
-  tft.initR(INITR_BLACKTAB);    // 이 줄의 맨 앞 '//' 제거
-  tft.setRotation(3);           // 이 줄의 맨 앞 '//' 제거
+  tft.initR(INITR_GREENTAB);          // <-- 이 부분을 GREENTAB으로 변경
+  tft.setRotation(3);
   tft.fillScreen(ST77XX_BLACK); // 이 줄의 맨 앞 '//' 제거
 
   WiFi.softAP(AP_SSID);
