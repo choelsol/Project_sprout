@@ -52,9 +52,10 @@ public class UserController {
     public ResponseEntity<Map<String, String>> login(@RequestBody Map<String, String> request) {
         String email = request.get("email");
         String password = request.get("password");
-        User user = userRepository.findByEmail(email);
+        Optional<User> userOpt = userRepository.findByEmail(email);
 
-        if (user != null && passwordEncoder.matches(password, user.getPassword())) {
+        if (userOpt.isPresent() && passwordEncoder.matches(password, userOpt.get().getPassword())) {
+            User user = userOpt.get(); // Optional에서 User 객체를 가져옵니다.
             String jwt = jwtUtil.generateToken(user.getEmail());
             Map<String, String> response = new HashMap<>();
             response.put("message", "Login successful!");
@@ -161,11 +162,12 @@ public class UserController {
         }
 
         // DB에 저장된 사용자 정보 가져오기
-        User savedUser = userRepository.findByEmail(user.getEmail());
-        if (savedUser == null) {
+        Optional<User> savedUserOpt = userRepository.findByEmail(user.getEmail());
+        if (savedUserOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                                  .body(Map.of("message", "회원가입 후 데이터베이스 저장 오류"));
         }
+        User savedUser = savedUserOpt.get(); // Optional에서 User 객체를 가져옵니다.
 
         // 토큰 발급
         String token = jwtUtil.generateToken(savedUser.getEmail());
@@ -193,8 +195,8 @@ public class UserController {
     @PostMapping("/find-password")
     public ResponseEntity<String> findPassword(@RequestBody Map<String, String> request) {
         String email = request.get("email");
-        User user = userRepository.findByEmail(email);
-        if (user != null) {
+        Optional<User> userOpt = userRepository.findByEmail(email);
+        if (userOpt.isPresent()) {
             // 비밀번호 재설정 로직 또는 임시 비밀번호 발급
             return ResponseEntity.ok("새 비밀번호가 이메일로 전송되었습니다.");
         } else {
