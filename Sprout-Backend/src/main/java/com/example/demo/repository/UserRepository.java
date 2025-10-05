@@ -16,6 +16,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEmail(String email);        // 이메일 존재 여부 체크
     User findByEmail(String email);             // 이메일로 사용자 조회
     Optional<User> findByUsername(String username);       // 사용자 이름으로 사용자 조회
+    Optional<User> findByEmail(String email); // <- 이 줄을 추가합니다.
 
     // ✅ Native Query 추가 (JPA의 findByUsername이 동작하지 않을 경우 해결)
     @Query(value = "SELECT * FROM users WHERE username = :username LIMIT 1", nativeQuery = true)
