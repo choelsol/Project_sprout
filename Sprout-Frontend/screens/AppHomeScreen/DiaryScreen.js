@@ -133,39 +133,24 @@ export default function DiaryScreen() {
     };
 
     // 메모 삭제 함수
-    const deleteMemo = async (dateStr) => {
-        const token = await getAuthToken();
-        if (!token) {
-            Alert.alert("인증 오류", "로그인이 필요합니다.");
-            return;
-        }
-        
-        try {
-            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${dateStr}`, {
-                method: 'DELETE',
-                headers: { 
-                    'Authorization': `Bearer ${token}`,
-                    'Content-Type': 'application/json'
-                },
-            });
-            
-            if (!response.ok) throw new Error('메모 삭제에 실패했습니다.');
-            
-            setMemos(prev => {
-                const newMemos = { ...prev };
-                delete newMemos[dateStr];
-                return newMemos;
-            });
-            
-            setMemoText('');
-            Alert.alert('성공', '메모가 삭제되었습니다.');
-            setShowModal(false);
-        } catch (e) {
-            console.error('Failed to delete memo.', e);
-            Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
-        }
+    const deleteMemo = async () => {
+        Alert.alert(
+            "메모 삭제",
+            "이 날짜의 메모를 삭제하시겠습니까?",
+            [
+                { text: "취소", style: "cancel" },
+                { 
+                    text: "삭제", 
+                    onPress: async () => {
+                        setMemoText('');
+                        await handleMemoSave();
+                    },
+                    style: "destructive"
+                }
+            ]
+        );
     };
-
+    
     // ✅ handlePlantSubmit 함수를 useCallback으로 정의하여 재생성 방지
     const handlePlantSubmit = useCallback(async () => {
         const token = await getAuthToken();
@@ -246,35 +231,12 @@ export default function DiaryScreen() {
         return unsubscribe;
     }, [navigation]);
 
-    // 날짜 선택 핸들러 - 더블 탭 감지
+    // ✅ 날짜 선택 핸들러 (더블 탭 기능 제거)
     const onDayPress = async (day) => {
         const dateStr = day.dateString;
-        const now = Date.now();
         
-        // 더블 탭 감지 (300ms 내에 같은 날짜를 다시 탭한 경우)
-        if (lastTappedDate === dateStr && now - lastTappedTime < 300) {
-            if (memos[dateStr]) {
-                Alert.alert(
-                    "메모 삭제",
-                    "이 날짜의 메모를 삭제하시겠습니까?",
-                    [
-                        { text: "취소", style: "cancel" },
-                        { 
-                            text: "삭제", 
-                            onPress: () => deleteMemo(dateStr),
-                            style: "destructive"
-                        }
-                    ]
-                );
-            }
-            setLastTappedDate(null);
-            return;
-        }
-        
-        // 일반 탭 처리
-        setLastTappedDate(dateStr);
-        setLastTappedTime(now);
         setSelectedDate(dateStr);
+        setMemoText(memos[dateStr] || '');
         
         const token = await getAuthToken();
         if (!token) {
@@ -316,11 +278,10 @@ export default function DiaryScreen() {
             });
             if (!response.ok) throw new Error('메모 저장에 실패했습니다.');
             
-            setMemos(prev => ({ 
-                ...prev, 
-                [selectedDate]: memoText 
-            }));
-            
+            // ✨ 이 부분을 추가/확인하세요.
+            // 메모 저장/삭제 후, 전체 메모를 다시 불러와 캘린더 상태 업데이트
+            await loadAllMemos();
+    
             setShowModal(false);
             Alert.alert('성공', '메모가 저장되었습니다.');
         } catch (e) {
@@ -331,7 +292,7 @@ export default function DiaryScreen() {
     // 캘린더 날짜 컴포넌트
     const renderDayComponent = ({ date, state }) => {
         const dateStr = date.dateString;
-        const hasMemo = memos[dateStr] !== undefined;
+        const hasMemo = memos[dateStr] !== undefined && memos[dateStr] !== '';
         
         return (
             <TouchableOpacity onPress={() => onDayPress(date)}>
@@ -474,7 +435,7 @@ export default function DiaryScreen() {
                                 <Button title="저장" onPress={handleMemoSave} />
                                 <Button title="취소" color="red" onPress={() => setShowModal(false)} />
                                 {memos[selectedDate] && (
-                                    <Button title="삭제" color="orange" onPress={() => deleteMemo(selectedDate)} />
+                                    <Button title="삭제" color="orange" onPress={() => deleteMemo()} />
                                 )}
                             </View>
                         </View>
