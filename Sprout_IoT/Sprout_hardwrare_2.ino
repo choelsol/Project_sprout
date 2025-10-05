@@ -16,8 +16,8 @@ const char* API_KEY = "esp32-project-secret-key-123";
 #define DHTPIN      15
 #define DHTTYPE     DHT22
 #define LIGHT_PIN   35
-#define LED_PIN     16
-#define NUM_PIXELS  12
+//#define LED_PIN     16
+//#define NUM_PIXELS  12
 //#define TFT_CS      5
 //#define TFT_DC      2
 //#define TFT_RST     4
@@ -25,7 +25,7 @@ const char* API_KEY = "esp32-project-secret-key-123";
 // --- 객체 선언 ---
 DHT dht(DHTPIN, DHTTYPE);
 //Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
-Adafruit_NeoPixel strip(NUM_PIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
+//Adafruit_NeoPixel strip(NUM_PIXELS, LED_PIN, NEO_GRB + NEO_KHZ800);
 WebServer server(8090);
 
 // --- 전역 변수 ---
@@ -39,16 +39,16 @@ void handleRoot();
 void handleWiFiConfig();
 void connectToWiFi(const char* ssid, const char* password);
 void handleSensorRequest();
-void clearStrip();
+//void clearStrip();
 void printPublicIP();
-void checkServerForCommand(); // 서버에 명령을 확인하는 함수 선언
+//void checkServerForCommand(); // 서버에 명령을 확인하는 함수 선언
 
 // --- setup 및 loop 함수 ---
 void setup() {
   Serial.begin(115200);
   dht.begin();
-  strip.begin(); 
-  strip.show();
+  //strip.begin(); 
+  //strip.show();
   // tft.initR(INITR_BLACKTAB);          // <-- 주석 처리
   // tft.setRotation(3);                 // <-- 주석 처리
   // tft.fillScreen(ST77XX_BLACK);       // <-- 주석 처리
@@ -76,10 +76,10 @@ void loop() {
   if (WiFi.status() == WL_CONNECTED) {
 
     // 1초마다 서버에 새 명령이 있는지 확인
-    if (millis() - lastCommandCheckTime > 1000) {
-      lastCommandCheckTime = millis();
-      checkServerForCommand();
-    }
+    //if (millis() - lastCommandCheckTime > 1000) {
+    //  lastCommandCheckTime = millis();
+    //  checkServerForCommand();
+    //}
 
     // 10초마다 센서 데이터 읽고 서버로 전송
     if (millis() - lastSensorSendTime > 10000) {
@@ -152,6 +152,7 @@ const char* htmlPage = R"rawliteral(
 )rawliteral";
 
 // 서버에 새 명령이 있는지 확인하고 실행하는 함수
+/*
 void checkServerForCommand() {
   HTTPClient http;
   String commandUrl = String(EC2_SERVER_URL).substring(0, String(EC2_SERVER_URL).lastIndexOf('/')) + "/command/" + String(DEVICE_ID);
@@ -188,6 +189,7 @@ void checkServerForCommand() {
   }
   http.end();
 }
+*/
 
 void handleRoot() {
   server.send(200, "text/html", htmlPage);
@@ -242,11 +244,13 @@ void handleSensorRequest() {
   server.send(200, "application/json", json);
 }
 
+/*
 void clearStrip() {
   for (int i = 0; i < NUM_PIXELS; i++) {
     strip.setPixelColor(i, strip.Color(0, 0, 0));
   }
 }
+*/
 
 void printPublicIP() {
   HTTPClient http;
