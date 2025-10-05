@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/auth")
@@ -180,12 +181,12 @@ public class UserController {
     @Transactional(readOnly = true)
     @GetMapping("/find-email/{username}")
     public ResponseEntity<String> findEmail(@PathVariable String username) {
-        User user = userRepository.findByUsername(username.trim());
-        if (user != null) {
-            return ResponseEntity.ok(user.getEmail());
-        } else {
-            return ResponseEntity.status(404).body("사용자를 찾을 수 없습니다.");
+        Optional<User> userOpt = userRepository.findByUsername(username.trim());
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("사용자를 찾을 수 없습니다.");
         }
+        User user = userOpt.get();
+        return ResponseEntity.ok(user.getEmail());
     }
 
     @Transactional
