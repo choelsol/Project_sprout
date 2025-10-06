@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, Image, ActivityIndicator, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import axios from 'axios';
-import xml2js from 'xml2js'; // xml2js 라이브러리를 다시 import 합니다.
+import xml2js from 'xml2js';
 import styles from '../../../styles/DetailScreenStyles';
 
 const DetailScreen = ({ route, navigation }) => {
-    const { item } = route.params; // SearchScreen에서 넘겨받은 plant 데이터
-    const [plantDetails, setPlantDetails] = useState(null); // 상세 정보 상태
+    const { item } = route.params;
+    const [plantDetails, setPlantDetails] = useState(null);
     const [loading, setLoading] = useState(true);
 
     // 이미지 URL을 얻는 함수
@@ -16,51 +16,58 @@ const DetailScreen = ({ route, navigation }) => {
         return imageUrls[0].startsWith('http') ? imageUrls[0] : `http://nongsaro.go.kr${imageUrls[0]}`;
     };
 
-    // 상세 정보를 가져오는 함수 (수정된 부분)
-    const fetchPlantDetails = async () => {
-        setLoading(true);
+    // ✅✅✅ 수정된 함수: 상세 정보를 가져오는 로직 통합
+    const fetchPlantDetails = async (cntntsNo) => {
         const apiKey = '20250228AE7XDRGIMGFOSM9SITT2OQ';
-        const url = `http://api.nongsaro.go.kr/service/garden/gardenDtl?cntntsNo=${item.cntntsNo}&apiKey=${apiKey}`;
+        const url = `http://api.nongsaro.go.kr/service/garden/gardenDtl?cntntsNo=${cntntsNo}&apiKey=${apiKey}`;
     
         try {
-            // XML 데이터를 받아옵니다.
             const response = await axios.get(url);
-
-            // xml2js를 사용하여 XML을 JSON으로 변환합니다.
             const parser = new xml2js.Parser({ explicitArray: false });
             const result = await parser.parseStringPromise(response.data);
             
             const details = result?.response?.body?.item;
-            if (details) {
-                setPlantDetails(details);
-            } else {
-                // 상세 정보가 없는 경우, 사용자에게 알리고 이전 화면으로 돌아갑니다.
-                Alert.alert("정보 없음", "해당 식물에 대한 상세 정보가 없습니다.");
-                navigation.goBack();
-            }
+            return details;
         } catch (error) {
             console.error('API 호출 또는 파싱 실패:', error);
             Alert.alert("API 호출 오류", `상세 정보 로딩에 실패했습니다.`);
-            navigation.goBack(); // 오류 발생 시에도 이전 화면으로 돌아갑니다.
-        } finally {
-            setLoading(false);
+            return null;
         }
     };
 
-    // 화면이 처음 렌더링될 때 상세 정보 가져오기
+    // ✅✅✅ 수정된 useEffect: 두 가지 데이터 구조를 모두 처리
     useEffect(() => {
-        fetchPlantDetails();
+        const loadDetails = async () => {
+            setLoading(true);
+            if (item.cntntsNo) {
+                // SearchScreen의 '추천' 탭에서 온 데이터
+                const details = await fetchPlantDetails(item.cntntsNo);
+                if (details) {
+                    setPlantDetails(details);
+                } else {
+                    Alert.alert("정보 없음", "해당 식물에 대한 상세 정보가 없습니다.");
+                    navigation.goBack();
+                }
+            } else {
+                // SearchScreen의 '전체' 탭에서 온 데이터
+                // 이미 상세 정보가 포함되어 있으므로 API 호출 없이 바로 사용
+                setPlantDetails(item);
+            }
+            setLoading(false);
+        };
+
+        loadDetails();
     }, [item]);
+
 
     if (loading) {
         return (
             <View style={styles.container}>
-                <ActivityIndicator size="large" color="#0000ff" />
+                <ActivityIndicator size="large" color="#478C21" style={{ marginTop: 50 }} />
             </View>
         );
     }
 
-    // 상세 정보가 없는 경우 처리
     if (!plantDetails) {
         return (
             <View style={styles.container}>
@@ -78,16 +85,21 @@ const DetailScreen = ({ route, navigation }) => {
     
             {/* 이미지 감싸는 View 추가 */}
             <View style={styles.imageContainer}>
-                <Image source={{ uri: getImageUrl(item.rtnFileUrl) }} style={styles.image} />
+                {/* ✅✅✅ 수정된 이미지 소스 로직 */}
+                <Image source={{ uri: getImageUrl(plantDetails.rtnFileUrl || plantDetails.rtnThumbFileUrl) }} style={styles.image} />
             </View>
     
             {/* 🔽 이미지 아래로 제목 이동 */}
             <View style={styles.titleContainer}>
-                <Text style={styles.title}>{plantDetails.plntbneNm}</Text>
+                {/* ✅✅✅ 수정된 제목 */}
+                <Text style={styles.title}>{plantDetails.cntntsSj || plantDetails.plntbneNm}</Text>
             </View>
     
             <View style={styles.detailContainer}>
                 {/* 각 항목을 감싸는 박스 */}
+                <View style={styles.detailBox}>
+                    <Text style={styles.detailText}>식물명: {plantDetails.cntntsSj || '정보 없음'}</Text>
+                </View>
                 <View style={styles.detailBox}>
                     <Text style={styles.detailText}>식물학명: {plantDetails.plntbneNm || '정보 없음'}</Text>
                 </View>
@@ -117,9 +129,6 @@ const DetailScreen = ({ route, navigation }) => {
                 </View>
                 <View style={styles.detailBox}>
                     <Text style={styles.detailText}>성장 넓이: {plantDetails.growthAraInfo || '정보 없음'}</Text>
-                </View>
-                <View style={styles.detailBox}>
-                    <Text style={styles.detailText}>잎 형태: {plantDetails.lefStleInfo || '정보 없음'}</Text>
                 </View>
                 <View style={styles.detailBox}>
                     <Text style={styles.detailText}>물주기(봄): {plantDetails.watercycleSprngCodeNm || '정보 없음'}</Text>

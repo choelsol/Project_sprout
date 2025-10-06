@@ -19,6 +19,23 @@ const getAuthToken = async () => {
     return await AsyncStorage.getItem('authToken');
 };
 
+// ✅✅✅ 추가된 함수: 농사로 API에서 상세 정보를 가져오는 함수
+const fetchPlantDetailsFromNongsaroAPI = async (cntntsNo) => {
+    const apiKey = '20250228AE7XDRGIMGFOSM9SITT2OQ';
+    const baseUrl = 'http://api.nongsaro.go.kr/service/garden/gardenDtl';
+    const url = `${baseUrl}?cntntsNo=${cntntsNo}&apiKey=${apiKey}`;
+
+    try {
+        const response = await axios.get(url);
+        const parser = new xml2js.Parser({ explicitArray: false });
+        const parsed = await parser.parseStringPromise(response.data);
+        return parsed?.response?.body?.item || null;
+    } catch (error) {
+        console.error('농사로 상세 정보 API 호출 실패:', error);
+        return null;
+    }
+};
+
 const SearchScreen = ({ navigation, route }) => {
     // ... (상태 정의 및 기타 변수들은 기존과 동일)
     const [sText, setSText] = useState('');
@@ -62,7 +79,6 @@ const SearchScreen = ({ navigation, route }) => {
         }
     };
 
-    // ✅ 1. 함수의 이름을 역할에 맞게 '추천 식물 목록'을 받아오는 것으로 변경
     const fetchRecommendedPlantsFromBackend = async () => {
         const token = await getAuthToken();
         if (!token) {
@@ -78,7 +94,7 @@ const SearchScreen = ({ navigation, route }) => {
                 }
             });
             console.log("✅ 백엔드로부터 추천 식물 목록을 받았습니다:", response.data);
-            return response.data; // 백엔드가 주는 최종 식물 목록(배열)
+            return response.data;
         } catch (error) {
             console.error('🔴 백엔드 추천 식물 API 호출 실패:', error.response || error);
             Alert.alert("오류", "추천 식물 목록을 불러오는 데 실패했습니다.");
@@ -104,37 +120,51 @@ const SearchScreen = ({ navigation, route }) => {
         }
     }, [route.params?.initialTab]);
 
-
-    // ✅ 2. '추천' 탭 핸들러 로직 수정
     const handleRecommendTabPress = async () => {
         if (recommendedPlants.length > 0) {
             setActiveTab('recommend');
             return;
         }
-
         setIsRecommendLoading(true);
-        
-        // 백엔드로부터 '최종 추천 식물 목록'을 직접 받아옴
         const recommended = await fetchRecommendedPlantsFromBackend();
-
-        // 받아온 목록이 유효하다면 (null이 아니고 배열이라면) 바로 상태에 저장
         if (recommended && Array.isArray(recommended)) {
             setRecommendedPlants(recommended);
         }
-
-    // ✅✅ 수정된 부분: 이미지 URL 문자열을 처리하는 함수 추가
-    const getRecommendedImageUrl = (url) => {
-        if (!url) return 'https://via.placeholder.com/100';
-        const imageUrls = url.split('|');
-        return imageUrls[0]; // 첫 번째 URL만 반환
-    };
-        
         setIsRecommendLoading(false);
         setActiveTab('recommend');
     };
+    
+    const getRecommendedImageUrl = (url) => {
+        if (!url) return 'https://via.placeholder.com/100';
+        const imageUrls = url.split('|');
+        return imageUrls[0];
+    };
 
-    // (이하 나머지 코드는 모두 기존과 동일합니다)
-    // ...
+    // ✅✅✅ 수정된 함수: handleItemClick
+    const handleItemClick = async (item) => {
+        setLoading(true);
+        let detailData;
+
+        if (activeTab === 'recommend') {
+            // 추천 식물일 경우 cntntsNo로 농사로 API 호출
+            if (item.cntntsNo) {
+                detailData = await fetchPlantDetailsFromNongsaroAPI(item.cntntsNo);
+                if (detailData) {
+                    // 성공적으로 상세 데이터를 가져왔을 경우
+                    navigation.navigate('DetailScreen', { item: detailData });
+                } else {
+                    Alert.alert("오류", "식물 상세 정보를 불러오는 데 실패했습니다.");
+                }
+            } else {
+                Alert.alert("정보 없음", "이 식물은 상세 정보 번호가 없습니다.");
+            }
+        } else {
+            // 전체 탭일 경우 기존 로직 유지
+            navigation.navigate('DetailScreen', { item });
+        }
+        setLoading(false);
+    };
+
     useEffect(() => {
         if (isInitialFilterEffect.current) {
             isInitialFilterEffect.current = false;
@@ -162,7 +192,8 @@ const SearchScreen = ({ navigation, route }) => {
         }
         if (searchQuery.length >= 2) {
             const filteredData = sourceList.filter(item => {
-                const plantName = (item.cntntsSj || '').toLowerCase();
+                // cntntsSj는 전체 탭의 식물에만 존재
+                const plantName = activeTab === 'all' ? (item.cntntsSj || '').toLowerCase() : (item.name || '').toLowerCase();
                 return plantName.includes(searchQuery);
             });
             setAllResults(filteredData);
@@ -190,7 +221,6 @@ const SearchScreen = ({ navigation, route }) => {
         const imageUrls = url.split('|');
         return imageUrls[0].startsWith('http') ? imageUrls[0] : `http://www.nongsaro.go.kr${imageUrls[0]}`;
     };
-    const handleItemClick = (item) => navigation.navigate('DetailScreen', { item });
     const getItemTitleStyle = (title) => title && title.length > 5 ? [styles.itemTitle, { paddingLeft: 2 }] : styles.itemTitle;
 
 
@@ -225,26 +255,20 @@ const SearchScreen = ({ navigation, route }) => {
                     {loading || isRecommendLoading ? (
                         <ActivityIndicator size="large" color="#478C21" style={{ marginTop: 50 }} />
                     ) : (
-                        // ✅ FlatList 렌더링 로직 수정
                         <FlatList
                             data={allResults}
-                            // ✅ keyExtractor 수정: 두 데이터 소스 모두 지원
                             keyExtractor={(item, index) => item.id ? item.id.toString() : item.cntntsNo ? item.cntntsNo.toString() : index.toString()}
                             renderItem={({ item }) => {
-                                // ✅ 렌더링 아이템 조건부 처리
                                 if (activeTab === 'recommend') {
-                                    // 추천 식물일 경우의 렌더링
                                     return (
                                         <View style={styles.itemContainer}>
-                                            <TouchableOpacity onPress={() => handleItemClick(item)} style={styles.item}>
-                                                {/* ✅✅ 수정된 부분: getRecommendedImageUrl 함수 사용 */}
+                                            <TouchableOpacity onPress={() => handleItemClick(item)} style={styles.item}> 
                                                 <Image source={{ uri: getRecommendedImageUrl(item.imageUrl) }} style={styles.itemImage} />
                                                 <Text style={getItemTitleStyle(item.name)}>{item.name}</Text>
                                             </TouchableOpacity>
                                         </View>
                                     );
                                 } else {
-                                    // 전체 식물일 경우의 렌더링 (기존 로직)
                                     return (
                                         <View style={styles.itemContainer}>
                                             <TouchableOpacity onPress={() => handleItemClick(item)} style={styles.item}>
@@ -264,4 +288,3 @@ const SearchScreen = ({ navigation, route }) => {
     );
 };
 export default SearchScreen;
-
