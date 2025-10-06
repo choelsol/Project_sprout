@@ -144,44 +144,30 @@ export default function DiaryScreen() {
         }
         if (!selectedDate) return;
 
-        Alert.alert(
-            "메모 삭제",
-            "이 날짜의 메모를 삭제하시겠습니까?",
-            [
-                { text: "취소", style: "cancel" },
-                {
-                    text: "삭제",
-                    onPress: async () => {
-                        try {
-                            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${selectedDate}`, {
-                                method: 'DELETE',
-                                headers: {
-                                    'Authorization': `Bearer ${token}`,
-                                    'Content-Type': 'application/json'
-                                },
-                            });
+        try {
+            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${selectedDate}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+            });
 
-                            if (!response.ok) throw new Error('메모 삭제에 실패했습니다.');
+            if (!response.ok) throw new Error('메모 삭제에 실패했습니다.');
 
-                            // 삭제 성공 시 로컬 상태에서 메모 제거
-                            setMemos(prev => {
-                                const newMemos = { ...prev };
-                                delete newMemos[selectedDate];
-                                return newMemos;
-                            });
+            // 삭제 성공 시 로컬 상태에서 메모 제거
+            setMemos(prev => {
+                const newMemos = { ...prev };
+                delete newMemos[selectedDate];
+                return newMemos;
+            });
 
-                            setShowModal(false);
-                            setMemoText('');
-                            Alert.alert('성공', '메모가 삭제되었습니다.');
-                        } catch (e) {
-                            console.error('Failed to delete memo.', e);
-                            Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
-                        }
-                    },
-                    style: "destructive"
-                }
-            ]
-        );
+            setShowModal(false);
+            setMemoText('');
+        } catch (e) {
+            console.error('Failed to delete memo.', e);
+            Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
+        }
     };
     
     // ✅ handlePlantSubmit 함수를 useCallback으로 정의하여 재생성 방지
@@ -233,8 +219,7 @@ export default function DiaryScreen() {
                 const errorText = await response.text();
                 throw new Error(`서버 응답 오류: ${errorText}`);
             }
-
-            Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
+            
             setModalVisible(false);
             resetForm();
             await loadPlantData();
@@ -325,7 +310,6 @@ export default function DiaryScreen() {
             }
             
             setShowModal(false);
-            Alert.alert('성공', '메모가 저장되었습니다.');
         } catch (e) {
             Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
         }
