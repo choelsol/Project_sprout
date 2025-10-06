@@ -121,6 +121,13 @@ const SearchScreen = ({ navigation, route }) => {
         if (recommended && Array.isArray(recommended)) {
             setRecommendedPlants(recommended);
         }
+
+    // ✅✅ 수정된 부분: 이미지 URL 문자열을 처리하는 함수 추가
+    const getRecommendedImageUrl = (url) => {
+        if (!url) return 'https://via.placeholder.com/100';
+        const imageUrls = url.split('|');
+        return imageUrls[0]; // 첫 번째 URL만 반환
+    };
         
         setIsRecommendLoading(false);
         setActiveTab('recommend');
@@ -230,7 +237,8 @@ const SearchScreen = ({ navigation, route }) => {
                                     return (
                                         <View style={styles.itemContainer}>
                                             <TouchableOpacity onPress={() => handleItemClick(item)} style={styles.item}>
-                                                <Image source={{ uri: item.imageUrl }} style={styles.itemImage} />
+                                                {/* ✅✅ 수정된 부분: getRecommendedImageUrl 함수 사용 */}
+                                                <Image source={{ uri: getRecommendedImageUrl(item.imageUrl) }} style={styles.itemImage} />
                                                 <Text style={getItemTitleStyle(item.name)}>{item.name}</Text>
                                             </TouchableOpacity>
                                         </View>
