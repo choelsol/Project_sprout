@@ -47,8 +47,8 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 5 },
     elevation: 5,
   },
-  title: { color: '#ffffffff', fontSize: 24, fontWeight: 'bold', marginBottom: 3, marginTop: 2, marginLeft: 4, textAlign: 'left' },
-  sub1: { color: '#ccceccff', fontSize: 13, fontWeight: '100', marginLeft: 6, marginBottom: 9 },
+  title: { color: '#ffffffff', fontSize: 24, fontWeight: 'bold', marginBottom: 4, marginTop: 2, marginLeft: 4, textAlign: 'left' },
+  sub1: { color: '#ccceccff', fontSize: 14, fontWeight: '100', marginLeft: 3, marginBottom: 8 },
   searchRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
   input: {
     height: 40,
