@@ -32,8 +32,12 @@ public class Plant {
     @Column(name = "light_exposure_code", nullable = false)
     private int lightExposureCode;
 
+    // ✅✅ 수정된 부분: cntntsNo 필드 추가
+    private String cntntsNo;
+
     public Plant() {}
 
+    // ✅✅ 수정된 부분: cntntsNo를 포함하는 생성자 추가
     public Plant(User user, String name, String imageUrl, int waterCycleDays, int waterCycleCode, int lightExposureCode) {
         this.user = user;
         this.name = name;
@@ -71,6 +75,11 @@ public class Plant {
         return lightExposureCode;
     }
 
+    // ✅✅ 수정된 부분: cntntsNo의 Getter 메서드 추가
+    public String getCntntsNo() {
+        return cntntsNo;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
@@ -89,5 +98,10 @@ public class Plant {
 
     public void setLightExposureCode(int lightExposureCode) {
         this.lightExposureCode = lightExposureCode;
+    }
+
+    // ✅✅ 수정된 부분: cntntsNo의 Setter 메서드 추가
+    public void setCntntsNo(String cntntsNo) {
+        this.cntntsNo = cntntsNo;
     }
 }

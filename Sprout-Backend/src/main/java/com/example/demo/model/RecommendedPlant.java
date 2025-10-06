@@ -33,4 +33,16 @@ public class RecommendedPlant {
         this.name = name;
         this.imageUrl = imageUrl;
     }
+
+    // ✅✅ 수정된 부분: cntntsNo 필드 추가
+    @Column(nullable = false)
+    private String cntntsNo;
+
+    // ✅✅ 수정된 부분: cntntsNo를 포함하는 생성자 추가
+    public RecommendedPlant(User user, String name, String imageUrl, String cntntsNo) {
+        this.user = user;
+        this.name = name;
+        this.imageUrl = imageUrl;
+        this.cntntsNo = cntntsNo;
+    }
 }

@@ -144,10 +144,12 @@ public class PlantService {
         List<RecommendedPlant> savedPlants = new ArrayList<>();
 
         for (Plant tempPlant : recommendedPlants) {
+            // ✅✅ 수정된 부분: RecommendedPlant에 cntntsNo를 저장하도록 변경
             RecommendedPlant newPlant = new RecommendedPlant(
                     managedUser,
                     tempPlant.getName(),
-                    tempPlant.getImageUrl()
+                    tempPlant.getImageUrl(),
+                    tempPlant.getCntntsNo() // 새로운 필드 추가
             );
             savedPlants.add(recommendedPlantRepository.save(newPlant));
         }
@@ -171,6 +173,7 @@ public class PlantService {
 
         String xmlResponse = restTemplate.getForObject(apiUrl, String.class);
 
+        // ✅✅ 수정된 부분: cntntsNo를 파싱하도록 변경
         List<Plant> recommendedPlants = parseXmlResponse(xmlResponse);
 
         List<Plant> finalRecommendations = new ArrayList<>();
@@ -185,6 +188,7 @@ public class PlantService {
         return finalRecommendations;
     }
 
+    // ✅✅ 수정된 메서드: cntntsNo를 파싱하는 로직 추가
     private List<Plant> parseXmlResponse(String xmlString) {
         List<Plant> plants = new ArrayList<>();
         try {
@@ -201,7 +205,13 @@ public class PlantService {
                     Element eElement = (Element) nNode;
                     String name = getTagValue("cntntsSj", eElement);
                     String imageUrl = getTagValue("rtnThumbFileUrl", eElement);
-                    plants.add(new Plant(null, name, imageUrl, 0, 0, 0));
+                    String cntntsNo = getTagValue("cntntsNo", eElement);
+
+                    Plant plant = new Plant();
+                    plant.setName(name);
+                    plant.setImageUrl(imageUrl);
+                    plant.setCntntsNo(cntntsNo); // 이제 오류 없이 cntntsNo를 설정할 수 있습니다.
+                    plants.add(plant);
                 }
             }
         } catch (Exception e) {
