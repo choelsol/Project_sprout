@@ -7,7 +7,7 @@ export default function StartScreen({ navigation }) {
   useEffect(() => {
     // 2.5초 후에 HomeScreen으로 네비게이션
     const timer = setTimeout(() => {
-      navigation.replace('Home');
+      navigation.navigate('Home');
     }, 2500);
 
     // 컴포넌트가 언마운트 될 때 타이머 클리어
