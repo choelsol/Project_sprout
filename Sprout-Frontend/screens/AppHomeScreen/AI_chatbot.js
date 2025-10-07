@@ -1,147 +1,261 @@
-import React, { useState } from 'react'; 
+import React, { useState, useRef } from 'react';
 import {
   SafeAreaView,
   StyleSheet,
   Text,
   TouchableOpacity,
-  Image,
   View,
-  ActivityIndicator,
-  Alert,
-  Linking,
+  FlatList,
+  TextInput,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
-import axios from 'axios';
 
+export default function ChatbotScreen({ navigation }) {
+  const [messages, setMessages] = useState([
+    {
+      id: 1,
+      sender: 'bot',
+      text: '안녕하세요! 저는 식물 키우기를 도와주는 챗봇입니다 🌱\n어떤 식물이 궁금하신가요?',
+    },
+  ]);
+  const [userInput, setUserInput] = useState('');
+  const flatListRef = useRef();
 
-const App = () => {
-  const [imageUri, setImageUri] = useState(null);
-  const [plantInfo, setPlantInfo] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const menuOptions = [
+    { id: '1', label: '🌿 관엽식물' },
+    { id: '2', label: '🌸 꽃식물' },
+    { id: '3', label: '🌵 다육식물' },
+    { id: '4', label: '🍀 기타 식물' },
+  ];
 
+  const handleSend = (text) => {
+    if (!text.trim()) return;
+    const newMessage = { id: Date.now(), sender: 'user', text };
+    setMessages((prev) => [...prev, newMessage]);
+    setUserInput('');
 
-  const handleOpenCamera = async () => {
-    console.log("카메라 버튼 클릭됨");
-    const permissionResult = await ImagePicker.requestCameraPermissionsAsync();
-    if (permissionResult.granted === false) {
-      Alert.alert("권한 필요", "앱에서 카메라를 사용하려면 권한을 허용해야 합니다.");
-      return;
-    }
-    const result = await ImagePicker.launchCameraAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      quality: 1,
-    });
-    console.log(result);
-    if (!result.canceled && result.assets && result.assets.length > 0) {
-      setImageUri(result.assets[0].uri);
-      identifyPlant(result.assets[0].uri);
-    } else {
-      Alert.alert("촬영 취소 또는 오류", "이미지를 가져오지 못했습니다.");
-    }
+    setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          sender: 'bot',
+          text: `${text}에 대해 알려드릴게요 🌿`,
+        },
+      ]);
+    }, 600);
   };
 
-  const identifyPlant = async (uri) => {
-    if (!uri) return;
-    setLoading(true);
-    setPlantInfo(null);
-    const formData = new FormData();
-    formData.append('images', {
-      uri: uri,
-      type: 'image/jpeg',
-      name: 'plant.jpg',
-    });
-    formData.append('lang', 'ko');
-    const plantDetails = ['common_names', 'url', 'description'];
-    plantDetails.forEach(detail => {
-      formData.append('plant_details', detail);
-    });
-    try {
-      const { data } = await axios.post(
-        'https://api.plant.id/v2/identify',
-        formData,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-            'Api-Key': PLANT_ID_API_KEY,
-          },
-        }
-      );
-      if (data.suggestions && data.suggestions.length > 0) {
-        setPlantInfo(data.suggestions[0]);
-      } else {
-        Alert.alert('인식 실패', '식물 정보를 찾을 수 없습니다.');
-      }
-    } catch (error) {
-      console.error('API Error: ', error.response ? error.response.data : error.message);
-      Alert.alert('오류', '식물 정보를 가져오는 데 실패했습니다.');
-    } finally {
-      setLoading(false);
-    }
+  const handleMenuSelect = (label) => handleSend(label);
+
+  const renderMessage = ({ item }) => {
+    const isUser = item.sender === 'user';
+    const isFirstBotMessage = item.id === 1;
+
+    return (
+      <View style={{ marginBottom: 10 }}>
+        <View
+          style={[
+            styles.messageRow,
+            { justifyContent: isUser ? 'flex-end' : 'flex-start' },
+          ]}
+        >
+          {!isUser && <View style={[styles.circle, styles.botCircle]} />}
+          <View
+            style={[
+              styles.bubble,
+              isUser ? styles.userBubble : styles.botBubble,
+            ]}
+          >
+            <Text
+              style={{
+                color: isUser ? '#000' : '#2e3b1f',
+                fontSize: 15,
+                lineHeight: 20,
+              }}
+            >
+              {item.text}
+            </Text>
+          </View>
+          {isUser && <View style={[styles.circle, styles.userCircle]} />}
+        </View>
+
+        {/* 인삿말 아래 메뉴 버튼 표시 */}
+        {isFirstBotMessage && (
+          <View style={styles.menuWrapper}>
+            {menuOptions.map((menu) => (
+              <TouchableOpacity
+                key={menu.id}
+                style={styles.menuButton}
+                onPress={() => handleMenuSelect(menu.label)}
+              >
+                <Text style={styles.menuText}>{menu.label}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
+      </View>
+    );
   };
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.title}>🌱 식물 AI 챗봇 </Text>
-      <TouchableOpacity style={styles.button} onPress={handleOpenCamera}>
-        {/* 3. 버튼 텍스트를 원래대로 수정했습니다. */}
-        <Text style={styles.buttonText}>김다연 빵구 냄새 지독해</Text>
-      </TouchableOpacity>
-      {imageUri && <Image source={{ uri: imageUri }} style={styles.image} />}
-      {loading && <ActivityIndicator size="large" color="#006400" />}
-      {plantInfo && (
-        <View style={styles.resultContainer}>
-          <Text style={styles.resultTitle}>✨ 인식 결과 ✨</Text>
-          <Text style={styles.resultText}>
-            이름: <Text style={styles.plantName}>{plantInfo.plant_name}</Text>
-          </Text>
-          {plantInfo.plant_details.common_names && (
-            <Text style={styles.resultText}>
-              일반명: {plantInfo.plant_details.common_names.join(', ')}
-            </Text>
-          )}
-          <Text style={styles.resultText}>
-            확률: {(plantInfo.probability * 100).toFixed(2)}%
-          </Text>
-          {plantInfo.plant_details.description && (
-            <Text style={styles.descriptionText}>
-              {plantInfo.plant_details.description.value}
-            </Text>
-          )}
-          {plantInfo.plant_details.url && (
-            <TouchableOpacity onPress={() => Linking.openURL(plantInfo.plant_details.url)}>
-              <Text style={styles.linkText}>자세히 보기 (위키피디아)</Text>
-            </TouchableOpacity>
-          )}
+      {/* 상단바 */}
+      <View style={styles.header}>
+        <TouchableOpacity onPress={() => navigation && navigation.goBack()}>
+          <Text style={styles.backArrow}>←</Text>
+        </TouchableOpacity>
+        <Text style={styles.headerTitle}>식물 챗봇</Text>
+      </View>
+
+      {/* 채팅 영역 */}
+      <FlatList
+        ref={flatListRef}
+        data={messages}
+        keyExtractor={(item) => item.id.toString()}
+        renderItem={renderMessage}
+        contentContainerStyle={styles.chatArea}
+        onContentSizeChange={() =>
+          flatListRef.current?.scrollToEnd({ animated: true })
+        }
+      />
+
+      {/* 메시지 입력창 */}
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      >
+        <View style={styles.inputContainer}>
+          <TextInput
+            value={userInput}
+            onChangeText={setUserInput}
+            placeholder="메시지를 입력하세요..."
+            placeholderTextColor="#ccc"
+            style={styles.input}
+          />
+          <TouchableOpacity
+            onPress={() => handleSend(userInput)}
+            style={styles.sendButton}
+          >
+            <Text style={styles.sendText}>전송</Text>
+          </TouchableOpacity>
         </View>
-      )}
+      </KeyboardAvoidingView>
+
+      {/* ⛔️ 아래 탭바 완전 주석 처리
+      <View style={tabBarStyles.tabBarOverlay}>
+        <View style={tabBarStyles.tabBarContainer}>
+          ...
+        </View>
+      </View>
+      */}
     </SafeAreaView>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', backgroundColor: '#F5FCFF', padding: 20 },
-  title: { fontSize: 24, fontWeight: 'bold', marginVertical: 20 },
-  button: { backgroundColor: '#228B22', padding: 15, borderRadius: 10, marginBottom: 20 },
-  buttonText: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold' },
-  image: { width: 300, height: 300, borderRadius: 10, marginBottom: 20 },
-  resultContainer: { marginTop: 20, padding: 20, backgroundColor: '#FFFFFF', borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 5 },
-  resultTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 10 },
-  resultText: { fontSize: 16, marginBottom: 5, textAlign: 'center' },
-  plantName: { fontWeight: 'bold', color: '#006400' },
-  descriptionText: {
-    fontSize: 14,
-    color: '#555',
-    marginTop: 10,
-    textAlign: 'center',
-    paddingHorizontal: 10,
+  container: {
+    flex: 1,
+    backgroundColor: '#E8F0D6', // 연한 그린톤
   },
-  linkText: {
-    fontSize: 15,
-    color: '#1E90FF',
-    marginTop: 15,
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#405623',
+    height: 55,
+    paddingHorizontal: 15,
+  },
+  backArrow: {
+    fontSize: 22,
+    color: '#DBDEAF',
+  },
+  headerTitle: {
+    fontSize: 20,
     fontWeight: 'bold',
-  }
+    color: '#DBDEAF',
+    marginLeft: 10,
+  },
+  chatArea: {
+    padding: 15,
+    flexGrow: 1,
+  },
+  messageRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+  },
+  circle: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+  },
+  botCircle: {
+    backgroundColor: '#6E8B4C',
+    marginRight: 6,
+  },
+  userCircle: {
+    backgroundColor: '#A2BF77',
+    marginLeft: 6,
+  },
+  bubble: {
+    maxWidth: '70%',
+    borderRadius: 15,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+  },
+  botBubble: {
+    backgroundColor: '#E4E9D4',
+    marginLeft: 3,
+  },
+  userBubble: {
+    backgroundColor: '#fff',
+    marginRight: 3,
+  },
+  // triangle 관련 스타일 제거
+  menuWrapper: {
+    flexDirection: 'column', // 세로로 나열
+    alignItems: 'center',
+    marginVertical: 10,
+    backgroundColor: 'transparent', // 큰 투명 네모 제거
+  },
+  menuButton: {
+    backgroundColor: 'rgba(255,255,255,0.4)',
+    borderRadius: 10,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    marginVertical: 5, // 버튼 사이 간격
+    width: 160, // 버튼 넓이 통일
+    alignItems: 'center',
+  },
+  menuText: {
+    fontSize: 15,
+    color: '#2e3b1f',
+    fontWeight: 'bold',
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#E4E9D4',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  input: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    fontSize: 15,
+  },
+  sendButton: {
+    marginLeft: 10,
+    backgroundColor: '#405623',
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+    borderRadius: 20,
+  },
+  sendText: {
+    color: '#DBDEAF',
+    fontWeight: 'bold',
+    fontSize: 15,
+  },
 });
-
-export default App;
