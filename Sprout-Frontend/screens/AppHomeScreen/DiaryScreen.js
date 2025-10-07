@@ -332,35 +332,44 @@ export default function DiaryScreen() {
     };
 
     // 캘린더 날짜 컴포넌트
-    const renderDayComponent = ({ date, state }) => {
-        const dateStr = date.dateString;
-        const hasMemo = memos[dateStr] !== undefined && memos[dateStr].trim() !== '';
+const renderDayComponent = ({ date, state }) => {
+    const dateStr = date.dateString;
+    const hasMemo = memos[dateStr] !== undefined && memos[dateStr].trim() !== '';
 
-        return (
-            <TouchableOpacity onPress={() => onDayPress(date)}>
-                <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
-                    {hasMemo && (
-                        <Image
-                            source={require('../../assets/sprout.png')}
-                            style={{
-                                position: 'absolute',
-                                width: 30,
-                                height: 30,
-                                opacity: 0.8
-                            }}
-                        />
-                    )}
+    return (
+        <TouchableOpacity onPress={() => onDayPress(date)}>
+            <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+                {/* 오늘 날짜이든 아니든 메모가 있을 경우 이모티콘을 표시 */}
+                {hasMemo && (
+                    <Image
+                        source={require('../../assets/sprout.png')}
+                        style={{
+                            position: 'absolute',
+                            width: 30,
+                            height: 30,
+                            opacity: 0.8,
+                            zIndex: 2, // ✅ 이모티콘을 가장 앞으로 가져옵니다.
+                        }}
+                    />
+                )}
+                {/* 오늘 날짜에만 특별한 스타일 적용 */}
+                {state === 'today' ? (
+                    <View style={styles.todayContainer}>
+                        <Text style={styles.todayText}>{date.day}</Text>
+                    </View>
+                ) : (
                     <Text style={{
-                        color: state === 'disabled' ? '#ccc' : '#000',
-                        fontWeight: state === 'today' ? 'bold' : 'normal'
+                        color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
+                        fontWeight: 'normal',
+                        zIndex: 1, // ✅ 날짜 텍스트를 이모티콘 아래에 둡니다.
                     }}>
                         {date.day}
                     </Text>
-                </View>
-            </TouchableOpacity>
-        );
-    };
-
+                )}
+            </View>
+        </TouchableOpacity>
+    );
+};
     // 헬퍼 함수들
     const resetForm = () => {
         setForm(INITIAL_FORM_STATE);
@@ -452,84 +461,59 @@ export default function DiaryScreen() {
                     <Ionicons name="add" size={24} color="white" />
                 </TouchableOpacity>
             </View>
-
+    
             {/* Calendar */}
             <View style={styles.calendarContainer}>
                 <Calendar
                     onDayPress={onDayPress}
-                    // ✅ 앱 스타일에 맞게 수정한 theme 속성
-                    // ✅ 이 theme 객체가 캘린더 '내부'를 디자인합니다.
                     theme={{
-                        // 월/년도 텍스트 색상
                         monthTextColor: '#344221',
-
-                        // 월 이동 화살표 색상
                         arrowColor: '#68876A',
-
-                        // 요일(S,M,T,W,T,F,S) 텍스트 색상
                         textSectionTitleColor: '#344221',
-
-                        // '오늘' 날짜 텍스트 색상
                         todayTextColor: '#FFA726',
-
-                        // 선택된 날짜의 동그라미 배경색
                         selectedDayBackgroundColor: '#405623',
-
-                        // 선택된 날짜의 텍스트 색상
                         selectedDayTextColor: '#ffffff',
-
-                        // 기본 날짜 텍스트 색상
                         dayTextColor: '#2d4150',
-
-                        // 폰트 두께나 크기도 조절 가능합니다.
                         textMonthFontWeight: 'bold',
                         textDayFontSize: 16,
-                    }} dayComponent={({ date, state }) => {
+                    }} 
+                    dayComponent={({ date, state }) => {
                         const dateKey = date.dateString;
-                        const hasMemo = memos[dateKey];
-
-                        // ✅ 오늘 날짜('today')일 경우, 우리가 만든 둥근 네모 스타일을 적용합니다.
-                        if (state === 'today') {
-                            return (
-                                <TouchableOpacity onPress={() => onDayPress(date)}>
-                                    <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
-                                        {/* 메모 아이콘은 그대로 유지 */}
-                                        {hasMemo && (
-                                            <Image
-                                                source={require('../../assets/sprout.png')}
-                                                style={{ position: 'absolute', width: 30, height: 30, opacity: 0.8 }}
-                                            />
-                                        )}
-                                        {/* 오늘 날짜를 위한 특별한 View와 Text */}
-                                        <View style={styles.todayContainer}>
-                                            <Text style={styles.todayText}>{date.day}</Text>
-                                        </View>
-                                    </View>
-                                </TouchableOpacity>
-                            );
-                        }
-
-                        // ✅ 오늘이 아닌 다른 날짜들은 기존 로직을 그대로 따릅니다.
+                        const hasMemo = memos[dateKey] !== undefined && memos[dateKey].trim() !== '';
+    
                         return (
                             <TouchableOpacity onPress={() => onDayPress(date)}>
                                 <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+                                    {/* ✅ 수정: hasMemo 조건을 여기에 통합 */}
                                     {hasMemo && (
                                         <Image
                                             source={require('../../assets/sprout.png')}
-                                            style={{ position: 'absolute', width: 30, height: 30, opacity: 0.8 }}
+                                            style={{ 
+                                                position: 'absolute', 
+                                                width: 30, 
+                                                height: 30, 
+                                                opacity: 0.8,
+                                                zIndex: 2, // 이모티콘이 위로 올라오도록 z-index 설정
+                                            }}
                                         />
                                     )}
-                                    <Text style={{
-                                        color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
-                                        fontWeight: 'normal',
-                                    }}>
-                                        {date.day}
-                                    </Text>
+                                    {/* ✅ 수정: 오늘 날짜 스타일과 일반 날짜 스타일을 분리해서 적용 */}
+                                    {state === 'today' ? (
+                                        <View style={{...styles.todayContainer, zIndex: 1}}>
+                                            <Text style={styles.todayText}>{date.day}</Text>
+                                        </View>
+                                    ) : (
+                                        <Text style={{
+                                            color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
+                                            fontWeight: 'normal',
+                                        }}>
+                                            {date.day}
+                                        </Text>
+                                    )}
                                 </View>
                             </TouchableOpacity>
                         );
                     }}
-                // ===============================================================================
                 />
             </View>
 

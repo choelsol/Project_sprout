@@ -9,11 +9,14 @@ const DetailScreen = ({ route, navigation }) => {
     const [plantDetails, setPlantDetails] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // 이미지 URL을 얻는 함수
+    // ✅✅✅ 수정된 함수: 모든 이미지 URL 형식을 처리하도록 개선
     const getImageUrl = (url) => {
         if (!url) return 'https://via.placeholder.com/100';
         const imageUrls = url.split('|');
-        return imageUrls[0].startsWith('http') ? imageUrls[0] : `http://nongsaro.go.kr${imageUrls[0]}`;
+        const firstUrl = imageUrls[0];
+
+        // 이미지 URL이 'http'로 시작하지 않으면 기본 URL을 추가합니다.
+        return firstUrl.startsWith('http') ? firstUrl : `http://nongsaro.go.kr${firstUrl}`;
     };
 
     // ✅✅✅ 수정된 함수: 상세 정보를 가져오는 로직 통합
@@ -86,7 +89,10 @@ const DetailScreen = ({ route, navigation }) => {
             {/* 이미지 감싸는 View 추가 */}
             <View style={styles.imageContainer}>
                 {/* ✅✅✅ 수정된 이미지 소스 로직 */}
-                <Image source={{ uri: getImageUrl(plantDetails.rtnFileUrl || plantDetails.rtnThumbFileUrl) }} style={styles.image} />
+                <Image 
+                    source={{ uri: getImageUrl(plantDetails.rtnFileUrl || plantDetails.rtnThumbFileUrl) }} 
+                    style={styles.image} 
+                />
             </View>
     
             {/* 🔽 이미지 아래로 제목 이동 */}

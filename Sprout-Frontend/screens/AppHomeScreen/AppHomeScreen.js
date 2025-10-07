@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MyPlantsScreen from './MyPlantsScreen';
 import SearchScreen from './SearchTab/SearchScreen';
 import DiaryScreen from './DiaryScreen';
-import AI_chatbot from './AI_chatbot';
+
 import styles from '../../styles/AppHomeScreenStyles';
 
 const Tab = createBottomTabNavigator();
@@ -90,11 +90,6 @@ const AppHomeScreen = ({ route }) => {
         name="Diary"
         component={DiaryScreen}
         options={{ tabBarIconSource: require('../../assets/diary.png') }}
-      />
-      <Tab.Screen
-        name="AI_chatbot"
-        component={AI_chatbot}
-        options={{ tabBarIconSource: require('../../assets/chatbot.png') }}
       />
     </Tab.Navigator>
   );
