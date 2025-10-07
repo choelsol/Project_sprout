@@ -64,33 +64,61 @@ export default function LoginScreen() {
 
   // ✅ 로그인 처리
   const handleLogin = async () => {
-    if (!email.trim() || !password.trim()) {
-      Alert.alert("⚠️ 오류", "이메일과 비밀번호를 입력해주세요.");
+    // ✅ 1. 로그인 시도 직전, 입력된 이메일과 비밀번호를 확인합니다.
+    console.log('--- 로그인 시도 ---');
+    console.log('이메일:', email);
+    console.log('비밀번호:', password);
+
+    if (!email || !password) {
+      Alert.alert("오류", "이메일과 비밀번호를 모두 입력해주세요.");
       return;
     }
 
     try {
-      const response = await axios.post(`${API_BASE_URL}/auth/login`, {
-        email, password
+      // ✅ 2. 서버에 로그인 요청을 보냅니다.
+      const response = await axios.post("http://54.224.76.10:9090/auth/login", {
+        email,
+        password,
       });
 
-      if (response.status === 200 && response.data.token) {
-        const { username, token } = response.data;
+      // ✅ 3. 서버로부터 받은 응답 전체를 확인합니다. (토큰이 여기에 있어야 합니다)
+      console.log('--- 서버 응답 ---');
+      console.log('응답 데이터:', JSON.stringify(response.data, null, 2));
+
+      const { token, username } = response.data;
+
+      if (token) {
+        // ✅ 4. 토큰 저장 직전, 토큰 값을 확인합니다.
+        console.log('--- 토큰 저장 ---');
+        console.log('저장할 토큰:', token);
+        
         await AsyncStorage.setItem("authToken", token);
         await AsyncStorage.setItem("userSession", JSON.stringify({ username, email }));
-
-        Alert.alert("✅ 로그인 성공!", `${username} 님 환영합니다!`);
-
-        navigation.reset({
-          index: 0,
-          routes: [{ name: "Home", params: { username } }],
-        });
+        
+        console.log('--- 로그인 성공 ---');
+        navigation.replace('Home'); // 로그인 성공 시 홈 화면으로 이동
       } else {
-        Alert.alert("⚠️ 로그인 실패", response.data.message || "이메일 또는 비밀번호가 잘못되었습니다.");
+        // 토큰이 없는 경우 (이런 경우는 거의 없지만, 방어 코드)
+        console.error('오류: 서버 응답에 토큰이 없습니다.');
+        Alert.alert("로그인 실패", "서버로부터 토큰을 받지 못했습니다. 다시 시도해주세요.");
       }
     } catch (error) {
-      console.log("🚨 로그인 오류:", error.response?.data || error.message);
-      Alert.alert("⚠️ 서버 오류", "로그인 중 오류가 발생했습니다.");
+      // ✅ 5. 에러 발생 시, 에러 객체 전체를 확인합니다.
+      console.error('--- 로그인 에러 ---');
+      if (error.response) {
+        // 서버가 응답을 보냈지만, 상태 코드가 2xx가 아닌 경우
+        console.error('에러 응답 데이터:', JSON.stringify(error.response.data, null, 2));
+        console.error('에러 상태 코드:', error.response.status);
+        Alert.alert("로그인 실패", error.response.data.message || "이메일 또는 비밀번호가 올바르지 않습니다.");
+      } else if (error.request) {
+        // 요청은 보냈지만, 응답을 받지 못한 경우 (네트워크 문제 등)
+        console.error('에러 요청:', error.request);
+        Alert.alert("네트워크 오류", "서버에 연결할 수 없습니다. 네트워크 상태를 확인해주세요.");
+      } else {
+        // 요청을 설정하는 중에 에러가 발생한 경우
+        console.error('요청 설정 에러:', error.message);
+        Alert.alert("오류", "로그인 요청 중 문제가 발생했습니다.");
+      }
     }
   };
 
