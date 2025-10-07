@@ -122,7 +122,6 @@ export default function DiaryScreen() {
             const memosObject = {};
             allMemosFromApi.forEach(memo => {
                 if (memo.logDate) {
-                    // ✅ 핵심 수정 부분: 백엔드에서 배열 형태로 온 날짜를 문자열로 변환
                     const [year, month, day] = memo.logDate;
                     const formattedDate = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
                     memosObject[formattedDate] = memo.memo || '';
@@ -135,7 +134,7 @@ export default function DiaryScreen() {
         }
     };
 
-    // ✅ 메모 삭제 함수 (DELETE 요청 사용)
+    // ✅ 메모 삭제 함수 (DELETE 요청 사용, 확인 알림 제거)
     const deleteMemo = async () => {
         const token = await getAuthToken();
         if (!token) {
@@ -144,44 +143,30 @@ export default function DiaryScreen() {
         }
         if (!selectedDate) return;
 
-        Alert.alert(
-            "메모 삭제",
-            "이 날짜의 메모를 삭제하시겠습니까?",
-            [
-                { text: "취소", style: "cancel" },
-                {
-                    text: "삭제",
-                    onPress: async () => {
-                        try {
-                            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${selectedDate}`, {
-                                method: 'DELETE',
-                                headers: {
-                                    'Authorization': `Bearer ${token}`,
-                                    'Content-Type': 'application/json'
-                                },
-                            });
+        try {
+            const response = await fetch(`${API_BASE_URL}/growth-logs?date=${selectedDate}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+            });
 
-                            if (!response.ok) throw new Error('메모 삭제에 실패했습니다.');
+            if (!response.ok) throw new Error('메모 삭제에 실패했습니다.');
 
-                            // 삭제 성공 시 로컬 상태에서 메모 제거
-                            setMemos(prev => {
-                                const newMemos = { ...prev };
-                                delete newMemos[selectedDate];
-                                return newMemos;
-                            });
+            // 삭제 성공 시 로컬 상태에서 메모 제거
+            setMemos(prev => {
+                const newMemos = { ...prev };
+                delete newMemos[selectedDate];
+                return newMemos;
+            });
 
-                            setShowModal(false);
-                            setMemoText('');
-                            Alert.alert('성공', '메모가 삭제되었습니다.');
-                        } catch (e) {
-                            console.error('Failed to delete memo.', e);
-                            Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
-                        }
-                    },
-                    style: "destructive"
-                }
-            ]
-        );
+            setShowModal(false);
+            setMemoText('');
+        } catch (e) {
+            console.error('Failed to delete memo.', e);
+            Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
+        }
     };
 
     // ✅ handlePlantSubmit 함수를 useCallback으로 정의하여 재생성 방지
@@ -234,7 +219,6 @@ export default function DiaryScreen() {
                 throw new Error(`서버 응답 오류: ${errorText}`);
             }
 
-            Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
             setModalVisible(false);
             resetForm();
             await loadPlantData();
@@ -325,51 +309,49 @@ export default function DiaryScreen() {
             }
 
             setShowModal(false);
-            Alert.alert('성공', '메모가 저장되었습니다.');
         } catch (e) {
             Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
         }
     };
 
     // 캘린더 날짜 컴포넌트
-const renderDayComponent = ({ date, state }) => {
-    const dateStr = date.dateString;
-    const hasMemo = memos[dateStr] !== undefined && memos[dateStr].trim() !== '';
+    const renderDayComponent = ({ date, state }) => {
+        const dateStr = date.dateString;
+        const hasMemo = memos[dateStr] !== undefined && memos[dateStr].trim() !== '';
 
-    return (
-        <TouchableOpacity onPress={() => onDayPress(date)}>
-            <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
-                {/* 오늘 날짜이든 아니든 메모가 있을 경우 이모티콘을 표시 */}
-                {hasMemo && (
-                    <Image
-                        source={require('../../assets/sprout.png')}
-                        style={{
-                            position: 'absolute',
-                            width: 30,
-                            height: 30,
-                            opacity: 0.8,
-                            zIndex: 2, // ✅ 이모티콘을 가장 앞으로 가져옵니다.
-                        }}
-                    />
-                )}
-                {/* 오늘 날짜에만 특별한 스타일 적용 */}
-                {state === 'today' ? (
-                    <View style={styles.todayContainer}>
-                        <Text style={styles.todayText}>{date.day}</Text>
-                    </View>
-                ) : (
-                    <Text style={{
-                        color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
-                        fontWeight: 'normal',
-                        zIndex: 1, // ✅ 날짜 텍스트를 이모티콘 아래에 둡니다.
-                    }}>
-                        {date.day}
-                    </Text>
-                )}
-            </View>
-        </TouchableOpacity>
-    );
-};
+        return (
+            <TouchableOpacity onPress={() => onDayPress(date)}>
+                <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+                    {/* 오늘 날짜이든 아니든 메모가 있을 경우 이모티콘을 표시 */}
+                    {hasMemo && (
+                        <Image
+                            source={require('../../assets/sprout.png')}
+                            style={{
+                                position: 'absolute',
+                                width: 30,
+                                height: 30,
+                                opacity: 0.8,
+                                zIndex: 2, // ✅ 이모티콘을 가장 앞으로 가져옵니다.
+                            }}
+                        />
+                    )}
+                    {/* ✅ 수정: 오늘 날짜 스타일과 일반 날짜 스타일을 분리해서 적용 */}
+                    {state === 'today' ? (
+                        <View style={{...styles.todayContainer, zIndex: 1}}>
+                            <Text style={styles.todayText}>{date.day}</Text>
+                        </View>
+                    ) : (
+                        <Text style={{
+                            color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
+                            fontWeight: 'normal',
+                        }}>
+                            {date.day}
+                        </Text>
+                    )}
+                </View>
+            </TouchableOpacity>
+        );
+    };
     // 헬퍼 함수들
     const resetForm = () => {
         setForm(INITIAL_FORM_STATE);
@@ -407,33 +389,25 @@ const renderDayComponent = ({ date, state }) => {
 
     // 식물 삭제 함수
     const deletePlant = (plantId) => {
-        Alert.alert("삭제 확인", "정말로 이 식물을 삭제하시겠습니까?", [
-            { text: "취소", style: "cancel" },
-            {
-                text: "삭제",
-                onPress: async () => {
-                    const token = await getAuthToken();
-                    if (!token) {
-                        Alert.alert("인증 오류", "로그인이 필요합니다.");
-                        return;
-                    }
-                    try {
-                        const response = await fetch(`${API_BASE_URL}/plants/delete?id=${plantId}`, {
-                            method: 'POST',
-                            headers: { 'Authorization': `Bearer ${token}` },
-                        });
-                        if (!response.ok) throw new Error('삭제에 실패했습니다.');
-                        Alert.alert('성공', '식물이 삭제되었습니다.');
-                        setDetailVisible(false);
-                        setShowOptions(false);
-                        await loadPlantData();
-                    } catch (e) {
-                        Alert.alert('오류', '삭제 중 오류가 발생했습니다.');
-                    }
-                },
-                style: "destructive"
+        try {
+            const token = getAuthToken();
+            if (!token) {
+                Alert.alert("인증 오류", "로그인이 필요합니다.");
+                return;
             }
-        ]);
+
+            const response = fetch(`${API_BASE_URL}/plants/delete?id=${plantId}`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${token}` },
+            });
+            if (!response.ok) throw new Error('삭제에 실패했습니다.');
+
+            setDetailVisible(false);
+            setShowOptions(false);
+            loadPlantData();
+        } catch (e) {
+            Alert.alert('오류', '삭제 중 오류가 발생했습니다.');
+        }
     };
 
     const renderItem = useCallback(({ item }) => (
@@ -461,7 +435,7 @@ const renderDayComponent = ({ date, state }) => {
                     <Ionicons name="add" size={24} color="white" />
                 </TouchableOpacity>
             </View>
-    
+
             {/* Calendar */}
             <View style={styles.calendarContainer}>
                 <Calendar
@@ -480,7 +454,7 @@ const renderDayComponent = ({ date, state }) => {
                     dayComponent={({ date, state }) => {
                         const dateKey = date.dateString;
                         const hasMemo = memos[dateKey] !== undefined && memos[dateKey].trim() !== '';
-    
+
                         return (
                             <TouchableOpacity onPress={() => onDayPress(date)}>
                                 <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
@@ -488,10 +462,10 @@ const renderDayComponent = ({ date, state }) => {
                                     {hasMemo && (
                                         <Image
                                             source={require('../../assets/sprout.png')}
-                                            style={{ 
-                                                position: 'absolute', 
-                                                width: 30, 
-                                                height: 30, 
+                                            style={{
+                                                position: 'absolute',
+                                                width: 30,
+                                                height: 30,
                                                 opacity: 0.8,
                                                 zIndex: 2, // 이모티콘이 위로 올라오도록 z-index 설정
                                             }}
