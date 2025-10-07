@@ -76,7 +76,7 @@ export default function LoginScreen() {
 
     try {
       // ✅ 2. 서버에 로그인 요청을 보냅니다.
-      const response = await axios.post("http://54.224.76.10:9090/auth/login", {
+      const response = await axios.post(`${API_BASE_URL}/auth/login`, {
         email,
         password,
       });

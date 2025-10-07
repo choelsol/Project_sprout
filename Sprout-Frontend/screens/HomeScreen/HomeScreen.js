@@ -3,22 +3,46 @@ import {
   View, Text, Image, ImageBackground, TouchableOpacity,
   ActivityIndicator, Alert, Vibration
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { jwtDecode } from 'jwt-decode';
 import styles from '../../styles/HomeScreenStyles';
+import { useIsFocused } from '@react-navigation/native'; // useIsFocused import
 
 export default function HomeScreen({ navigation, route }) {
   const [isReady, setIsReady] = useState(false);
-  const [username, setUsername] = useState(null); // ✅ 로그인 여부 확인을 위해 `null` 초기값 설정
+  const [username, setUsername] = useState(null);
+  const isFocused = useIsFocused(); // 화면 포커스 여부 확인
+
+  const checkLoginStatus = async () => {
+    try {
+      const token = await AsyncStorage.getItem('authToken');
+      if (token) {
+        const decodedToken = jwtDecode(token);
+        setUsername(decodedToken.username);
+        console.log('로그인 상태 확인:', decodedToken.username);
+      } else {
+        setUsername(null); // 토큰이 없으면 로그아웃 상태로 설정
+        console.log('로그인 상태 확인: 토큰 없음');
+      }
+    } catch (error) {
+      console.error('토큰 확인 중 오류:', error);
+      setUsername(null);
+    }
+    setIsReady(true);
+  };
 
   useEffect(() => {
-    console.log("🟢 HomeScreen received route params:", route.params);
+    if (isFocused) {
+      checkLoginStatus();
+    }
+  }, [isFocused]); // isFocused 상태가 변경될 때마다 실행
 
-    setIsReady(true);
-
-    // ✅ 올바르게 `username`을 받아서 저장
+  // route.params.username이 있을 경우 (로그인 직후)
+  useEffect(() => {
     if (route.params?.username) {
       setUsername(route.params.username);
     }
-  }, [route.params]); // ✅ params 변경 시 업데이트
+  }, [route.params?.username]);
 
   if (!isReady) {
     return (
