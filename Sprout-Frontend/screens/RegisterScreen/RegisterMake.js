@@ -17,8 +17,7 @@ import styles from '../../styles/RegisterMakeStyles';
 import axios from "axios";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// const API_BASE_URL = "http://192.168.45.248:9090"; // ✅ 백엔드 실행 IP
-const API_BASE_URL= "http://98.90.112.208:9090"; // // ✅ NEW EC2 백엔드 API 주소 설정
+const API_BASE_URL= "http://54.224.76.10:9090"; // // ✅ NEW EC2 백엔드 API 주소 설정
 
 
 export default function RegisterMake({ navigation }) {

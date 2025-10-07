@@ -25,7 +25,7 @@ import { format } from 'date-fns';
 import styles from '../../styles/DiaryScreenStyles';
 
 // 백엔드 API 주소
-const API_BASE_URL = "http://98.90.112.208:9090";
+const API_BASE_URL = "http://54.224.76.10:9090";
 
 // 로그인된 사용자의 인증 토큰을 가져오는 함수
 const getAuthToken = async () => {

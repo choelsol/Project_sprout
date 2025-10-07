@@ -13,7 +13,7 @@ if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental
     UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
-const API_BASE_URL = "http://98.90.112.208:9090"; // 새 EC2 주소
+const API_BASE_URL = "http://54.224.76.10:9090"; // 새 EC2 주소
 
 const getAuthToken = async () => {
     return await AsyncStorage.getItem('authToken');

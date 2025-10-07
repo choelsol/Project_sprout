@@ -9,7 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const { width, height } = Dimensions.get("window");
 
-const API_BASE_URL = "http://98.90.112.208:9090"; // EC2 서버 주소
+const API_BASE_URL = "http://54.224.76.10:9090"; // EC2 서버 주소
 const getAuthToken = async () => {
     try {
         return await AsyncStorage.getItem('authToken');

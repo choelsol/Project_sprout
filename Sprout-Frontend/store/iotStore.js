@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 // --- 기본 설정 ---
-const YOUR_EC2_PUBLIC_IP = "98.90.112.208"; // 본인의 EC2 공인 IP
+const YOUR_EC2_PUBLIC_IP = "54.224.76.10"; // 본인의 EC2 공인 IP
 const WEBSOCKET_URL = `ws://${YOUR_EC2_PUBLIC_IP}:9090/ws`;
 
 const useIotStore = create((set, get) => ({

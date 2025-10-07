@@ -5,7 +5,7 @@ import styles from '../../styles/TemperatureChartStyles';
 import useIotStore from '../../store/iotStore';
 
 // --- 기본 설정 ---
-const YOUR_EC2_PUBLIC_IP = "98.90.112.208"; // 본인의 EC2 공인 IP로 변경
+const YOUR_EC2_PUBLIC_IP = "54.224.76.10"; // 본인의 EC2 공인 IP로 변경
 const WEBSOCKET_URL = `ws://${YOUR_EC2_PUBLIC_IP}:9090/ws`; // 웹소켓 주소 (/ws 경로 추가)
 
 const TemperatureChart = () => {
