@@ -96,7 +96,7 @@ export default function LoginScreen() {
         await AsyncStorage.setItem("userSession", JSON.stringify({ username, email }));
         
         console.log('--- 로그인 성공 ---');
-        navigation.replace('Home'); // 로그인 성공 시 홈 화면으로 이동
+        navigation.replace('AppHomeScreen');
       } else {
         // 토큰이 없는 경우 (이런 경우는 거의 없지만, 방어 코드)
         console.error('오류: 서버 응답에 토큰이 없습니다.');

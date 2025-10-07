@@ -14,7 +14,7 @@ import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
 
 
-const PLANT_ID_API_KEY = 'nZiN6mNOnRxP0DRJdflQzENP8G6PBEOzWj2MHrAV3tq4BaahyI';
+const PLANT_ID_API_KEY = '4JC9zqdXKFgJkUaFNVogaB0sISA6bcA7UmZTkCE856N9AfHX9t';
 
 const App = () => {
   const [imageUri, setImageUri] = useState(null);
@@ -122,12 +122,12 @@ const App = () => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', backgroundColor: '#F5FCFF', padding: 20 },
+  container: { flex: 1, alignItems: 'center', backgroundColor: '#E9EAC7', padding: 20 },
   title: { fontSize: 24, fontWeight: 'bold', marginVertical: 20 },
-  button: { backgroundColor: '#228B22', padding: 15, borderRadius: 10, marginBottom: 20 },
+  button: { backgroundColor: '#32720F', padding: 15, borderRadius: 10, marginBottom: 20 },
   buttonText: { color: '#FFFFFF', fontSize: 18, fontWeight: 'bold' },
   image: { width: 300, height: 300, borderRadius: 10, marginBottom: 20 },
-  resultContainer: { marginTop: 20, padding: 20, backgroundColor: '#FFFFFF', borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 5 },
+  resultContainer: { marginTop: 20, padding: 20, backgroundColor: '#E9EAC7', borderRadius: 10, width: '100%', alignItems: 'center', shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 5 },
   resultTitle: { fontSize: 20, fontWeight: 'bold', marginBottom: 10 },
   resultText: { fontSize: 16, marginBottom: 5, textAlign: 'center' },
   plantName: { fontWeight: 'bold', color: '#006400' },
