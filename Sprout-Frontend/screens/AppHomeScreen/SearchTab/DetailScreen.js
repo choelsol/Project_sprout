@@ -90,7 +90,7 @@ const DetailScreen = ({ route, navigation }) => {
             <View style={styles.imageContainer}>
                 {/* ✅✅✅ 수정된 이미지 소스 로직 */}
                 <Image 
-                    source={{ uri: getImageUrl(plantDetails.rtnFileUrl || plantDetails.rtnThumbFileUrl) }} 
+                    source={{ uri: getImageUrl(item.rtnFileUrl || plantDetails.rtnThumbFileUrl) }} 
                     style={styles.image} 
                 />
             </View>
@@ -104,7 +104,7 @@ const DetailScreen = ({ route, navigation }) => {
             <View style={styles.detailContainer}>
                 {/* 각 항목을 감싸는 박스 */}
                 <View style={styles.detailBox}>
-                    <Text style={styles.detailText}>식물명: {plantDetails.cntntsSj || '정보 없음'}</Text>
+                    <Text style={styles.detailText}>식물명: {item.cntntsSj || plantDetails.cntntsSj || '정보 없음'}</Text>
                 </View>
                 <View style={styles.detailBox}>
                     <Text style={styles.detailText}>식물학명: {plantDetails.plntbneNm || '정보 없음'}</Text>

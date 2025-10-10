@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
   //등록: 모달 스타일
   modalTitle: {
     color: '344221',
-    fontSize: '23',
+    fontSize: 23,
     fontWeight: '500',
     marginBottom: 14,
   },
