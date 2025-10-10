@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MyPlantsScreen from './MyPlantsScreen';
 import SearchScreen from './SearchTab/SearchScreen';
 import DiaryScreen from './DiaryScreen';
+import AI_chatbot from './AI_chatbot';
 
 import styles from '../../styles/AppHomeScreenStyles';
 
