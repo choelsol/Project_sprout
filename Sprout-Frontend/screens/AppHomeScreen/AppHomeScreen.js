@@ -39,6 +39,8 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
             }
           };
 
+          // AI_chatbot 탭에만 별도 스타일 적용
+          const isChatbotTab = route.name === 'AI_chatbot';
           return (
             <TouchableOpacity
               key={route.key}
@@ -52,6 +54,7 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
                 source={options.tabBarIconSource}
                 style={[
                   styles.tabIcon,
+                  isChatbotTab && styles.chatbotTabIcon,
                   { tintColor: isFocused ? '#212915ff' : '#FFFFFF' }
                 ]}
               />

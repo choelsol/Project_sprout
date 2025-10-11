@@ -41,6 +41,12 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
   },
+  // AI_chatbot 탭 아이콘만 별도 스타일
+  chatbotTabIcon: {
+    width: 51,
+    height: 51,
+    // 필요시 추가 스타일 지정
+  },
   // 활성화되었을 때 아이콘 뒤에 생기는 동그란 배경
   activeTabBox: {
     backgroundColor: '#DBDEAF',
