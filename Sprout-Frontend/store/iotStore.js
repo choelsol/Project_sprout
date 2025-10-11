@@ -27,7 +27,7 @@ const useIotStore = create((set, get) => ({
 
       // URL에 토큰을 쿼리 파라미터로 추가
       const WEBSOCKET_URL_WITH_TOKEN = `${BASE_WEBSOCKET_URL}?token=${token}`;
-      console.log('🔄 [Zustand] 웹소켓 연결 시도:', WEBSOCKET_URL_WITH_TOKEN);
+      console.log('🔄 [Zustand] 웹소켓 연결 시도...');
 
       const ws = new WebSocket(WEBSOCKET_URL_WITH_TOKEN);
 
@@ -38,15 +38,19 @@ const useIotStore = create((set, get) => ({
 
       ws.onmessage = (event) => {
         try {
-          console.log('📥 [Zustand] 메시지 수신:', event.data);
           const data = JSON.parse(event.data);
           console.log('📊 [Zustand] 파싱된 데이터:', data);
           
-          set({
-            temperature: data.temperature,
-            soilMoisture: data.soilMoisture,
-            lightLevel: data.lightLevel,
-          });
+          // 상태 업데이트: 각 값이 null이나 undefined가 아닐 경우에만 업데이트
+          if (data.temperature !== undefined && data.temperature !== null) {
+            set({ temperature: data.temperature });
+          }
+          if (data.soilMoisture !== undefined && data.soilMoisture !== null) {
+            set({ soilMoisture: data.soilMoisture });
+          }
+          if (data.lightLevel !== undefined && data.lightLevel !== null) {
+            set({ lightLevel: data.lightLevel });
+          }
 
         } catch (e) {
           console.error("❌ [Zustand] 데이터 처리 오류:", e);
@@ -54,7 +58,7 @@ const useIotStore = create((set, get) => ({
       };
 
       ws.onerror = (e) => {
-        console.error("❌ [Zustand] 웹소켓 에러", e);
+        console.error("❌ [Zustand] 웹소켓 에러", e.message);
       };
 
       ws.onclose = () => {

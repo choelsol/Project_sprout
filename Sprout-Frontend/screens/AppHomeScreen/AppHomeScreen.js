@@ -8,6 +8,7 @@ import MyPlantsScreen from './MyPlantsScreen';
 import SearchScreen from './SearchTab/SearchScreen';
 import DiaryScreen from './DiaryScreen';
 import AI_chatbotScreen from './AI_chatbot';
+import { connect } from '../../store/iotStore'; // ✅ 웹소켓 연결 함수 import
 
 import styles from '../../styles/AppHomeScreenStyles';
 
@@ -65,6 +66,11 @@ const CustomTabBar = ({ state, descriptors, navigation }) => {
 const AppHomeScreen = ({ route, navigation }) => {
   console.log("📮 AppHomeScreen이 받은 데이터:", route.params?.surveyData);
   const { surveyData } = route.params || {};
+
+  // ✅ 앱의 메인 화면이 렌더링될 때 웹소켓 연결 시작
+  useEffect(() => {
+    connect(); // zustand 스토어의 connect 함수 호출
+  }, []);
 
   // 탭바 표시 여부 상태
   const [isTabBarVisible, setIsTabBarVisible] = useState(true);
