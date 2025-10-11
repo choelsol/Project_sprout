@@ -17,6 +17,7 @@ const styles = StyleSheet.create({
     backButtonImage: {
         width: 45,
         height: 45,
+        tintColor: '#252925ff', // 진한 색상 적용
     },
     imageContainer: {
         alignItems: 'center', 
