@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 
 // 🔹 EC2 Flask 서버 URL
-const SERVER_URL = "http://54.224.76.10:5000/chat"; // 실제 EC2 퍼블릭 IP로 바꿔주세요
+const SERVER_URL = "http://54.224.76.10:5000/chat"; 
 
 export default function ChatbotScreen({ navigation }) {
   const [messages, setMessages] = useState([
@@ -32,16 +32,13 @@ export default function ChatbotScreen({ navigation }) {
     { id: '4', label: '🍀 기타 식물' },
   ];
 
-  // 🔹 서버와 연결하도록 handleSend 수정
   const handleSend = async (text) => {
     if (!text.trim()) return;
 
-    // 1️⃣ 사용자 메시지 화면에 표시
     const newMessage = { id: Date.now(), sender: 'user', text };
     setMessages((prev) => [...prev, newMessage]);
     setUserInput('');
 
-    // 2️⃣ Flask 서버에 POST 요청
     try {
       const response = await fetch(SERVER_URL, {
         method: 'POST',
@@ -50,7 +47,6 @@ export default function ChatbotScreen({ navigation }) {
       });
       const data = await response.json();
 
-      // 3️⃣ 서버 응답 메시지 화면에 표시
       setMessages((prev) => [
         ...prev,
         { id: Date.now() + 1, sender: 'bot', text: data.reply },
@@ -75,7 +71,8 @@ export default function ChatbotScreen({ navigation }) {
     const isFirstBotMessage = item.id === 1;
 
     return (
-      <View style={{ marginBottom: 10 }}>
+      <View style={{ marginBottom: 20 }}>
+        {/* 메시지 말풍선 */}
         <View
           style={[
             styles.messageRow,
@@ -83,35 +80,31 @@ export default function ChatbotScreen({ navigation }) {
           ]}
         >
           {!isUser && <View style={[styles.circle, styles.botCircle]} />}
-          <View
-            style={[
-              styles.bubble,
-              isUser ? styles.userBubble : styles.botBubble,
-            ]}
-          >
-            <Text
-              style={{
-                color: isUser ? '#000' : '#2e3b1f',
-                fontSize: 15,
-                lineHeight: 20,
-              }}
-            >
-              {item.text}
-            </Text>
+          <View style={[styles.bubble, isUser ? styles.userBubble : styles.botBubble]}>
+              <Text
+                style={{
+                  color: isUser ? '#000' : '#fff',
+                  fontSize: 16,      
+                  fontWeight: isUser ? '400' : '500',
+                  lineHeight: 26,
+                }}
+              >
+                {item.text}
+              </Text>
           </View>
           {isUser && <View style={[styles.circle, styles.userCircle]} />}
         </View>
 
-        {/* 인삿말 아래 메뉴 버튼 표시 */}
-        {isFirstBotMessage && (
-          <View style={styles.menuWrapper}>
+        {/* 첫 챗봇 메시지 아래, 말풍선 밖 버튼 */}
+        {!isUser && isFirstBotMessage && (
+          <View style={styles.menuWrapperVertical}>
             {menuOptions.map((menu) => (
               <TouchableOpacity
                 key={menu.id}
-                style={styles.menuButton}
+                style={styles.menuButtonVertical}
                 onPress={() => handleMenuSelect(menu.label)}
               >
-                <Text style={styles.menuText}>{menu.label}</Text>
+                <Text style={styles.menuTextVertical}>{menu.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -167,24 +160,82 @@ export default function ChatbotScreen({ navigation }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#E8F0D6' },
-  header: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#405623', height: 55, paddingHorizontal: 15 },
-  backArrow: { fontSize: 22, color: '#DBDEAF' },
-  headerTitle: { fontSize: 20, fontWeight: 'bold', color: '#DBDEAF', marginLeft: 10 },
-  chatArea: { padding: 15, flexGrow: 1 },
+  container: { flex: 1, backgroundColor: '#fff' },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#405623',
+    height: 60,
+    paddingHorizontal: 15,
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 3,
+  },
+  backArrow: { fontSize: 22, color: '#fff' },
+  headerTitle: { fontSize: 20, fontWeight: '500', color: '#fff', marginLeft: 12 },
+  chatArea: { padding: 16, flexGrow: 1 },
   messageRow: { flexDirection: 'row', alignItems: 'flex-end' },
   circle: { width: 36, height: 36, borderRadius: 18 },
-  botCircle: { backgroundColor: '#6E8B4C', marginRight: 6 },
-  userCircle: { backgroundColor: '#A2BF77', marginLeft: 6 },
-  bubble: { maxWidth: '70%', borderRadius: 15, paddingVertical: 8, paddingHorizontal: 12 },
-  botBubble: { backgroundColor: '#E4E9D4', marginLeft: 3 },
-  userBubble: { backgroundColor: '#fff', marginRight: 3 },
-  menuWrapper: { flexDirection: 'column', alignItems: 'center', marginVertical: 10, backgroundColor: 'transparent' },
-  menuButton: { backgroundColor: 'rgba(255,255,255,0.4)', borderRadius: 10, paddingVertical: 10, paddingHorizontal: 14, marginVertical: 5, width: 160, alignItems: 'center' },
-  menuText: { fontSize: 15, color: '#2e3b1f', fontWeight: 'bold' },
-  inputContainer: { flexDirection: 'row', backgroundColor: '#E4E9D4', alignItems: 'center', paddingHorizontal: 10, paddingVertical: 8 },
-  input: { flex: 1, backgroundColor: '#fff', borderRadius: 20, paddingHorizontal: 15, paddingVertical: 8, fontSize: 15 },
-  sendButton: { marginLeft: 10, backgroundColor: '#405623', paddingVertical: 8, paddingHorizontal: 14, borderRadius: 20 },
-  sendText: { color: '#DBDEAF', fontWeight: 'bold', fontSize: 15 },
-});
+  botCircle: { backgroundColor: '#6E8B4C', marginRight: 8 },
+  userCircle: { backgroundColor: '#A2BF77', marginLeft: 8 },
+  bubble: {
+    maxWidth: '65%',
+    borderRadius: 18,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    shadowColor: '#000',
+    shadowOpacity: 0.15,
+    shadowOffset: { width: 0, height: 4 },
+    shadowRadius: 8,
+    elevation: 5,
+  },
+  botBubble: { backgroundColor: '#405623', marginLeft: 4 },
+  userBubble: { backgroundColor: '#E4F0D7', marginRight: 4 },
 
+  // 메뉴 버튼 세로 배치, 말풍선 오른쪽 끝보다 살짝 왼쪽
+  menuWrapperVertical: {
+    marginTop: 6,
+    alignSelf: 'flex-end',
+    flexDirection: 'column',
+    marginRight: 80, // 오른쪽에서 살짝 들어오기
+  },
+  menuButtonVertical: {
+    backgroundColor: 'rgba(64, 86, 35, 0.7)', // 말풍선 색과 유사하지만 살짝 투명
+    borderRadius: 12,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    marginVertical: 4,
+    minWidth: 100,
+    alignItems: 'center',
+  },
+  menuTextVertical: { color: '#fff', fontWeight: '500', fontSize: 14 },
+
+  inputContainer: {
+    flexDirection: 'row',
+    backgroundColor: '#F7F9F4',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderTopWidth: 0.5,
+    borderTopColor: '#E0E0E0',
+  },
+  input: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderRadius: 25,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    fontSize: 15,
+    borderWidth: 0.5,
+    borderColor: '#E0E0E0',
+  },
+  sendButton: {
+    marginLeft: 10,
+    backgroundColor: '#405623',
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderRadius: 25,
+  },
+  sendText: { color: '#fff', fontWeight: '400', fontSize: 15 },
+});
