@@ -149,8 +149,8 @@ const SearchScreen = ({ navigation, route }) => {
             if (item.cntntsNo) {
                 detailData = await fetchPlantDetailsFromNongsaroAPI(item.cntntsNo);
                 if (detailData) {
-                    // 성공적으로 상세 데이터를 가져왔을 경우
-                    navigation.navigate('DetailScreen', { item: detailData });
+                    // 성공적으로 상세 데이터를 가져왔을 경우, 원본 item도 함께 전달
+                    navigation.navigate('DetailScreen', { item: detailData, original: item });
                 } else {
                     Alert.alert("오류", "식물 상세 정보를 불러오는 데 실패했습니다.");
                 }

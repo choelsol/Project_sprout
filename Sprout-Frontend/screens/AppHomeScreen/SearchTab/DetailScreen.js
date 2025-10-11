@@ -5,7 +5,7 @@ import xml2js from 'xml2js';
 import styles from '../../../styles/DetailScreenStyles';
 
 const DetailScreen = ({ route, navigation }) => {
-    const { item } = route.params;
+    const { item, original } = route.params;
     const [plantDetails, setPlantDetails] = useState(null);
     const [loading, setLoading] = useState(true);
 
@@ -14,8 +14,6 @@ const DetailScreen = ({ route, navigation }) => {
         if (!url) return 'https://via.placeholder.com/100';
         const imageUrls = url.split('|');
         const firstUrl = imageUrls[0];
-
-        // 이미지 URL이 'http'로 시작하지 않으면 기본 URL을 추가합니다.
         return firstUrl.startsWith('http') ? firstUrl : `http://nongsaro.go.kr${firstUrl}`;
     };
 
@@ -90,23 +88,23 @@ const DetailScreen = ({ route, navigation }) => {
     
             {/* 이미지 감싸는 View 추가 */}
             <View style={styles.imageContainer}>
-                {/* ✅✅✅ 수정된 이미지 소스 로직 */}
+                {/* 추천탭/전체탭 모두에서 이미지가 잘 보이도록 우선순위 보완 */}
                 <Image 
-                    source={{ uri: getImageUrl(item.rtnFileUrl || plantDetails.rtnThumbFileUrl) }} 
+                    source={{ uri: getImageUrl(item.rtnFileUrl || plantDetails?.rtnThumbFileUrl || original?.imageUrl || '') }} 
                     style={styles.image} 
                 />
             </View>
     
             {/* 🔽 이미지 아래로 제목 이동 */}
             <View style={styles.titleContainer}>
-                {/* ✅✅✅ 수정된 제목 */}
-                <Text style={styles.title}>{plantDetails.cntntsSj || plantDetails.plntbneNm}</Text>
+                {/* 추천탭/전체탭 모두에서 식물명이 잘 보이도록 우선순위 보완 */}
+                <Text style={styles.title}>{plantDetails.cntntsSj || plantDetails.plntbneNm || original?.name || '정보 없음'}</Text>
             </View>
     
             <View style={styles.detailContainer}>
                 {/* 각 항목을 감싸는 박스 */}
                 <View style={styles.detailBox}>
-                    <Text style={styles.detailText}>식물명: {item.cntntsSj || plantDetails.cntntsSj || '정보 없음'}</Text>
+                    <Text style={styles.detailText}>식물명: {item.cntntsSj || plantDetails.cntntsSj || original?.name || plantDetails.plntbneNm || '정보 없음'}</Text>
                 </View>
                 <View style={styles.detailBox}>
                     <Text style={styles.detailText}>식물학명: {plantDetails.plntbneNm || '정보 없음'}</Text>
