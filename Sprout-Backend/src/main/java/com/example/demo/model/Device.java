@@ -20,8 +20,9 @@ public class Device {
     @Column(name = "device_id", unique = true, nullable = false)
     private String deviceId;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private User user;
 
     @Column(name = "device_name")
     private String deviceName;
