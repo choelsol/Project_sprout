@@ -11,6 +11,8 @@ import com.example.demo.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.http.HttpStatus; // 💡 추가: HTTP 상태 코드 사용
+import org.springframework.web.server.ResponseStatusException; // 💡 추가: 명시적 오류 응답
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -50,7 +52,13 @@ public class PlantService {
             try {
                 imageUrl = saveImageFile(imageFile);
             } catch (IOException e) {
-                throw new RuntimeException("Failed to save image file", e);
+                // ⭐️ 핵심 수정: 파일 저장 실패 시 HTTP 500 응답 강제 및 로그 출력 ⭐️
+                System.err.println("파일 저장 실패 (권한 문제 예상): " + e.getMessage());
+                throw new ResponseStatusException(
+                    HttpStatus.INTERNAL_SERVER_ERROR, 
+                    "식물 이미지 저장에 실패했습니다. 서버 파일 권한을 확인하세요.", 
+                    e
+                );
             }
         } else {
             // 이미지 파일이 없는 경우 DTO의 URL을 사용 (수정 시)
@@ -63,6 +71,7 @@ public class PlantService {
 
             if (optionalPlant.isPresent()) {
                 Plant existingPlant = optionalPlant.get();
+                // 권한 확인
                 if (!existingPlant.getUser().getId().equals(user.getId())) {
                     throw new SecurityException("User not authorized to update this plant.");
                 }
