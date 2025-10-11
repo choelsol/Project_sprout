@@ -1,8 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
+import { StatusBar } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   SafeAreaView,
   StyleSheet,
+  Image,
   Text,
   TouchableOpacity,
   View,
@@ -19,6 +22,7 @@ const SERVER_URL = "http://54.224.76.10:5000/chat";
 
 // ✨ 2. props로 showTabBar를 받도록 수정
 export default function AI_chatbotScreen({ navigation }) {
+  const insets = useSafeAreaInsets();
   // 디버깅: 컴포넌트 마운트 시
   useEffect(() => {
     console.log('[AI_chatbot] 마운트됨');
@@ -149,14 +153,19 @@ export default function AI_chatbotScreen({ navigation }) {
     );
   };
 
+  // 동적 header 스타일
+  const dynamicHeaderStyle = {
+    paddingTop: insets.top || (Platform.OS === 'android' ? StatusBar.currentHeight : 20),
+    height: (insets.top || (Platform.OS === 'android' ? StatusBar.currentHeight : 20)) + 59, // 59는 기존 header 높이(75-16)
+  };
+
   return (
-    // ✨ 4. 화면 전체를 GestureDetector로 감싸서 제스처를 감지
     <GestureDetector gesture={flingUp}>
       <SafeAreaView style={styles.container}>
         {/* 상단바 */}
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation && navigation.goBack()}>
-            <Text style={styles.backArrow}>←</Text>
+        <View style={[styles.header, dynamicHeaderStyle]}>
+          <TouchableOpacity onPress={() => navigation && navigation.goBack()} style={styles.backButton}>
+            <Image source={require('../../assets/back_icon2.png')} style={styles.backButtonImage} />
           </TouchableOpacity>
           <Text style={styles.headerTitle}>식물 챗봇</Text>
         </View>
@@ -204,15 +213,34 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#405623',
-    height: 60,
+    height: 75,
     paddingHorizontal: 15,
+    paddingTop: 16, // 아래로 내림
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowOffset: { width: 0, height: 3 },
     elevation: 3,
   },
-  backArrow: { fontSize: 22, color: '#fff' },
-  headerTitle: { fontSize: 20, fontWeight: '500', color: '#fff', marginLeft: 12 },
+  backButton: {
+    // position: 'absolute', // 제거하여 flow layout 적용
+    marginLeft: 0,
+    marginRight: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    // marginTop: 25, // 필요시 조정
+  },
+  backButtonImage: {
+    width: 42,
+    height: 42,
+    resizeMode: 'contain',
+    tintColor: '#f3f3f3ff', // 진한 색상 적용
+  },
+  headerTitle: {
+    fontSize: 20,
+    fontWeight: '500',
+    color: '#fff',
+    marginLeft: 4, // 이미지와 텍스트 간격
+  },
   chatArea: { padding: 16, flexGrow: 1 },
   messageRow: { flexDirection: 'row', alignItems: 'flex-end' },
   circle: { width: 36, height: 36, borderRadius: 18 },
