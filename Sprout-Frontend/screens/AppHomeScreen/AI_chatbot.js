@@ -14,7 +14,6 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-// ✨ 1. 제스처 핸들러 관련 import 추가
 import { GestureDetector, Gesture, Directions } from 'react-native-gesture-handler';
 
 // 🔹 EC2 Flask 서버 URL
@@ -213,7 +212,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#405623',
-    height: 75,
+    height: 73,
     paddingHorizontal: 15,
     paddingTop: 16, // 아래로 내림
     shadowColor: '#000',
