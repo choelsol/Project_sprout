@@ -78,13 +78,13 @@ public class PlantController {
         User user = (User) authentication.getPrincipal();
         List<Plant> recommendedPlants = plantService.recommendPlants(dto);
         List<RecommendedPlant> savedPlants = plantService.saveRecommendedPlants(recommendedPlants, user);
-        return ResponseEntity.ok(savedPlants);
-    }
+    return ResponseEntity.ok(savedPlants);
+    }
 
-    // 저장된 추천 식물 목록을 조회하는 API
-    @GetMapping("/recommendations")
-    public List<RecommendedPlant> getSavedRecommendedPlants(Authentication authentication) {
-        User user = (User) authentication.getPrincipal();
-        return plantService.getSavedRecommendedPlants(user);
-    }
+    // 저장된 추천 식물 목록을 조회하는 API
+    @GetMapping("/recommendations")
+    public List<RecommendedPlant> getSavedRecommendedPlants(Authentication authentication) {
+    User user = (User) authentication.getPrincipal();
+    return plantService.getSavedRecommendedPlants(user);
+    }
 }

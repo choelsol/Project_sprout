@@ -33,49 +33,49 @@ import java.util.UUID;
 @Service
 public class PlantService {
 
-    private final PlantRepository plantRepository;
-    private final RestTemplate restTemplate;
-    private final UserRepository userRepository;
-    private final RecommendedPlantRepository recommendedPlantRepository;
+        private final PlantRepository plantRepository;
+        private final RestTemplate restTemplate;
+        private final UserRepository userRepository;
+        private final RecommendedPlantRepository recommendedPlantRepository;
 
-    public PlantService(PlantRepository plantRepository, RestTemplate restTemplate, UserRepository userRepository,
-                        RecommendedPlantRepository recommendedPlantRepository) {
-        this.plantRepository = plantRepository;
-        this.restTemplate = restTemplate;
-        this.userRepository = userRepository;
-        this.recommendedPlantRepository = recommendedPlantRepository;
-    }
+        public PlantService(PlantRepository plantRepository, RestTemplate restTemplate, UserRepository userRepository,
+                                                RecommendedPlantRepository recommendedPlantRepository) {
+                this.plantRepository = plantRepository;
+                this.restTemplate = restTemplate;
+                this.userRepository = userRepository;
+                this.recommendedPlantRepository = recommendedPlantRepository;
+        }
 
-    // ✅ 이미지 업로드 로직과 ID를 기준으로 수정/등록 로직을 포함한 savePlant 메서드
-    public Plant savePlant(PlantRequestDto dto, MultipartFile imageFile, User user) {
+        // ✅ 이미지 업로드 로직과 ID를 기준으로 수정/등록 로직을 포함한 savePlant 메서드
+        public Plant savePlant(PlantRequestDto dto, MultipartFile imageFile, User user) {
         
         // ⭐️ 디버깅 로깅: 서비스 진입 및 DTO 내용 확인 (2단계) ⭐️
         System.out.println("✅ [Service] savePlant 진입. DTO Name: " + dto.getName());
         System.out.println("   DTO WaterCode: " + dto.getWaterCycleCode());
         // ----------------------------------------------------
 
-        String imageUrl = null;
-        if (imageFile != null && !imageFile.isEmpty()) {
+        String imageUrl = null;
+        if (imageFile != null && !imageFile.isEmpty()) {
             
             // ⭐️ 디버깅 로깅: 파일 저장 시도 직전 확인 (3단계) ⭐️
             System.out.println("✅ [Service] saveImageFile 시도. 파일 크기: " + imageFile.getSize() + " bytes");
             // ----------------------------------------------------
 
-            try {
-                imageUrl = saveImageFile(imageFile);
-            } catch (IOException e) {
-                // ⭐️ 핵심 수정: 파일 저장 실패 시 HTTP 500 응답 강제 및 로그 출력 ⭐️
-                System.err.println("❌ 파일 저장 실패 (권한 문제 예상): " + e.getMessage());
-                throw new ResponseStatusException(
-                    HttpStatus.INTERNAL_SERVER_ERROR, 
-                    "식물 이미지 저장에 실패했습니다. 서버 파일 권한을 확인하세요.", 
-                    e
-                );
-            }
-        } else {
-            // 이미지 파일이 없는 경우 DTO의 URL을 사용 (수정 시)
-            imageUrl = dto.getImageUrl();
-        }
+                        try {
+                                imageUrl = saveImageFile(imageFile);
+                        } catch (IOException e) {
+                                // ⭐️ 핵심 수정: 파일 저장 실패 시 HTTP 500 응답 강제 및 로그 출력 ⭐️
+                                System.err.println("❌ 파일 저장 실패 (권한 문제 예상): " + e.getMessage());
+                                throw new ResponseStatusException(
+                                        HttpStatus.INTERNAL_SERVER_ERROR, 
+                                        "식물 이미지 저장에 실패했습니다. 서버 파일 권한을 확인하세요.", 
+                                        e
+                                );
+                        }
+                } else {
+                        // 이미지 파일이 없는 경우 DTO의 URL을 사용 (수정 시)
+                        imageUrl = dto.getImageUrl();
+                }
 
         // ID가 있으면 수정, 없으면 등록 로직
         if (dto.getId() != null) {
