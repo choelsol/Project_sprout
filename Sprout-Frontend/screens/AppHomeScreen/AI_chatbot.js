@@ -16,48 +16,36 @@ import {
 } from 'react-native';
 import { GestureDetector, Gesture, Directions } from 'react-native-gesture-handler';
 
-// 🔹 EC2 Flask 서버 URL
-const SERVER_URL = "http://54.224.76.10:5000/chat"; 
+const SERVER_URL = "http://54.224.76.10:5000/chat";
 
-// ✨ 2. props로 showTabBar를 받도록 수정
 export default function AI_chatbotScreen({ navigation }) {
   const insets = useSafeAreaInsets();
-  // 디버깅: 컴포넌트 마운트 시
+
   useEffect(() => {
     console.log('[AI_chatbot] 마운트됨');
-    return () => {
-      console.log('[AI_chatbot] 언마운트됨');
-    };
+    return () => console.log('[AI_chatbot] 언마운트됨');
   }, []);
 
-  // 포커스 시 탭바 숨기기, 포커스 해제 시 보이기 (AppHomeScreen과 연동)
   useFocusEffect(
     React.useCallback(() => {
       navigation.getParent()?.setParams({ tabBarVisible: false });
-      console.log('[AI_chatbot] useFocusEffect: 탭바 숨김 (setParams)');
-      return () => {
-        navigation.getParent()?.setParams({ tabBarVisible: true });
-        console.log('[AI_chatbot] useFocusEffect cleanup: 탭바 표시 (setParams)');
-      };
+      return () => navigation.getParent()?.setParams({ tabBarVisible: true });
     }, [navigation])
   );
+
   const [messages, setMessages] = useState([
     {
       id: 1,
       sender: 'bot',
-      text: '안녕하세요! 저는 식물 키우기를 도와주는 챗봇입니다 🌱\n어떤 식물이 궁금하신가요?',
+      text: '안녕하세요! 저는 식물 키우기를 도와주는 Sprout AI입니다 🌱\n어떤 식물이 궁금하신가요?',
     },
   ]);
   const [userInput, setUserInput] = useState('');
   const flatListRef = useRef();
 
-  // ✨ 3. 위로 스와이프하는 제스처 정의
   const flingUp = Gesture.Fling()
     .direction(Directions.UP)
-    .onEnd(() => {
-      console.log('[AI_chatbot] 👆 위로 스와이프 감지! 탭바 표시 (setParams)');
-      navigation.getParent()?.setParams({ tabBarVisible: true });
-    });
+    .onEnd(() => navigation.getParent()?.setParams({ tabBarVisible: true }));
 
   const menuOptions = [
     { id: '1', label: '🌿 관엽식물' },
@@ -67,9 +55,7 @@ export default function AI_chatbotScreen({ navigation }) {
   ];
 
   const handleSend = async (text) => {
-    console.log('[AI_chatbot] handleSend 호출, 입력값:', text);
     if (!text.trim()) return;
-
     const newMessage = { id: Date.now(), sender: 'user', text };
     setMessages((prev) => [...prev, newMessage]);
     setUserInput('');
@@ -81,29 +67,19 @@ export default function AI_chatbotScreen({ navigation }) {
         body: JSON.stringify({ message: text }),
       });
       const data = await response.json();
-      console.log('[AI_chatbot] 서버 응답:', data);
-
       setMessages((prev) => [
         ...prev,
         { id: Date.now() + 1, sender: 'bot', text: data.reply },
       ]);
     } catch (err) {
-      console.error('[AI_chatbot] 서버 통신 오류:', err);
       setMessages((prev) => [
         ...prev,
-        {
-          id: Date.now() + 1,
-          sender: 'bot',
-          text: '서버와 연결할 수 없습니다 😢',
-        },
+        { id: Date.now() + 1, sender: 'bot', text: '서버와 연결할 수 없습니다 😢' },
       ]);
     }
   };
 
-  const handleMenuSelect = (label) => {
-    console.log('[AI_chatbot] 메뉴 버튼 선택:', label);
-    handleSend(label);
-  };
+  const handleMenuSelect = (label) => handleSend(label);
 
   const renderMessage = ({ item }) => {
     const isUser = item.sender === 'user';
@@ -111,39 +87,47 @@ export default function AI_chatbotScreen({ navigation }) {
 
     return (
       <View style={{ marginBottom: 20 }}>
-        {/* 메시지 말풍선 */}
         <View
           style={[
             styles.messageRow,
             { justifyContent: isUser ? 'flex-end' : 'flex-start' },
           ]}
         >
-          {!isUser && <View style={[styles.circle, styles.botCircle]} />}
-          <View style={[styles.bubble, isUser ? styles.userBubble : styles.botBubble]}>
-              <Text
-                style={{
-                  color: isUser ? '#000' : '#fff',
-                  fontSize: 16,            
-                  fontWeight: isUser ? '400' : '500',
-                  lineHeight: 26,
-                }}
-              >
-                {item.text}
-              </Text>
+          {/* 챗봇 동그라미 + AI 텍스트 */}
+          {!isUser && (
+            <View style={[styles.circle, styles.botCircle]}>
+              <Text style={styles.aiText}>AI</Text>
+            </View>
+          )}
+
+          {/* 말풍선 */}
+          <View style={[
+            styles.bubble,
+            isUser ? styles.userBubbleCustom : styles.botBubble,
+          ]}>
+            <Text
+              style={{
+                color: isUser ? '#000' : '#fff',
+                fontSize: 14,
+                fontWeight: isUser ? '400' : '500',
+                lineHeight: 22,
+              }}
+            >
+              {item.text}
+            </Text>
           </View>
-          {isUser && <View style={[styles.circle, styles.userCircle]} />}
         </View>
 
-        {/* 첫 챗봇 메시지 아래, 말풍선 밖 버튼 */}
+        {/* 🌿 첫 챗봇 메시지 아래 버튼 */}
         {!isUser && isFirstBotMessage && (
           <View style={styles.menuWrapperVertical}>
             {menuOptions.map((menu) => (
               <TouchableOpacity
                 key={menu.id}
-                style={styles.menuButtonVertical}
+                style={styles.menuButtonBubble}
                 onPress={() => handleMenuSelect(menu.label)}
               >
-                <Text style={styles.menuTextVertical}>{menu.label}</Text>
+                <Text style={styles.menuTextRect}>{menu.label}</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -152,10 +136,10 @@ export default function AI_chatbotScreen({ navigation }) {
     );
   };
 
-  // 동적 header 스타일
+  // 상단 탭바 높이 축소 (기존 45 -> 30)
   const dynamicHeaderStyle = {
-    paddingTop: insets.top || (Platform.OS === 'android' ? StatusBar.currentHeight : 20),
-    height: (insets.top || (Platform.OS === 'android' ? StatusBar.currentHeight : 20)) + 59, // 59는 기존 header 높이(75-16)
+    paddingTop: insets.top || (Platform.OS === 'android' ? StatusBar.currentHeight : 16),
+    height: (insets.top || (Platform.OS === 'android' ? StatusBar.currentHeight : 16)) + 30,
   };
 
   return (
@@ -166,7 +150,7 @@ export default function AI_chatbotScreen({ navigation }) {
           <TouchableOpacity onPress={() => navigation && navigation.goBack()} style={styles.backButton}>
             <Image source={require('../../assets/back_icon2.png')} style={styles.backButtonImage} />
           </TouchableOpacity>
-          <Text style={styles.headerTitle}>식물 챗봇</Text>
+          <Text style={styles.headerTitle}>Sprout AI</Text>
         </View>
 
         {/* 채팅 영역 */}
@@ -176,15 +160,11 @@ export default function AI_chatbotScreen({ navigation }) {
           keyExtractor={(item) => item.id.toString()}
           renderItem={renderMessage}
           contentContainerStyle={styles.chatArea}
-          onContentSizeChange={() =>
-            flatListRef.current?.scrollToEnd({ animated: true })
-          }
+          onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
         />
 
-        {/* 메시지 입력창 */}
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        >
+        {/* 입력창 */}
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
           <View style={styles.inputContainer}>
             <TextInput
               value={userInput}
@@ -193,10 +173,7 @@ export default function AI_chatbotScreen({ navigation }) {
               placeholderTextColor="#ccc"
               style={styles.input}
             />
-            <TouchableOpacity
-              onPress={() => handleSend(userInput)}
-              style={styles.sendButton}
-            >
+            <TouchableOpacity onPress={() => handleSend(userInput)} style={styles.sendButton}>
               <Text style={styles.sendText}>전송</Text>
             </TouchableOpacity>
           </View>
@@ -208,86 +185,99 @@ export default function AI_chatbotScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
+
   header: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#405623',
-    height: 73,
+    backgroundColor: 'rgba(90, 116, 68, 0.8)',
+    height: 65,
     paddingHorizontal: 15,
-    paddingTop: 16, // 아래로 내림
+    justifyContent: 'center', // 제목 가운데 정렬
     shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowOffset: { width: 0, height: 3 },
-    elevation: 3,
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.9,
+    shadowRadius: 2,
+    elevation: 8,
   },
-  backButton: {
-    // position: 'absolute', // 제거하여 flow layout 적용
-    marginLeft: 0,
-    marginRight: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    // marginTop: 25, // 필요시 조정
-  },
-  backButtonImage: {
-    width: 42,
-    height: 42,
-    resizeMode: 'contain',
-    tintColor: '#f3f3f3ff', // 진한 색상 적용
-  },
-  headerTitle: {
-    fontSize: 20,
-    fontWeight: '500',
-    color: '#fff',
-    marginLeft: 4, // 이미지와 텍스트 간격
-  },
+  backButton: { position: 'absolute', left: 15 },
+  backButtonImage: { width: 36, height: 36, resizeMode: 'contain', tintColor: '#f3f3f3' },
+  headerTitle: { fontSize: 20, fontWeight: '500', color: '#fff' },
+
   chatArea: { padding: 16, flexGrow: 1 },
   messageRow: { flexDirection: 'row', alignItems: 'flex-end' },
-  circle: { width: 36, height: 36, borderRadius: 18 },
-  botCircle: { backgroundColor: '#6E8B4C', marginRight: 8 },
-  userCircle: { backgroundColor: '#A2BF77', marginLeft: 8 },
-  bubble: {
-    maxWidth: '65%',
-    borderRadius: 18,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowOffset: { width: 0, height: 4 },
-    shadowRadius: 8,
-    elevation: 5,
-  },
-  botBubble: { backgroundColor: '#405623', marginLeft: 4 },
-  userBubble: { backgroundColor: '#E4F0D7', marginRight: 4 },
 
-  // 메뉴 버튼 세로 배치, 말풍선 오른쪽 끝보다 살짝 왼쪽
+  circle: { width: 36, height: 36, borderRadius: 18, justifyContent: 'center', alignItems: 'center' },
+  botCircle: { backgroundColor: 'rgba(90, 116, 68, 0.8)', marginRight: 8 },
+  aiText: { color: '#fff', fontWeight: '700', fontSize: 14 },
+
+  bubble: {
+    maxWidth: '70%',
+    borderRadius: 18,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.9,
+    shadowRadius: 2,
+    elevation: 8,
+  },
+  botBubble: { backgroundColor: 'rgba(90, 116, 68, 0.8)', marginLeft: 4 },
+  // 기존 사용자 말풍선 색상 유지, botBubble 스타일 그대로 적용
+  userBubbleCustom: {
+    backgroundColor: '#E4F0D7', // 색상만 다름
+    marginLeft: 4, // botBubble과 동일하게
+    borderRadius: 18,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    maxWidth: '70%',
+    shadowColor: '#bbb', // 더 연한 그림자
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.4, // 더 연하게
+    shadowRadius: 2,
+    elevation: 8,
+  },
+
   menuWrapperVertical: {
-    marginTop: 6,
-    alignSelf: 'flex-end',
-    flexDirection: 'column',
-    marginRight: 80, // 오른쪽에서 살짝 들어오기
-  },
-  menuButtonVertical: {
-    backgroundColor: 'rgba(64, 86, 35, 0.7)', // 말풍선 색과 유사하지만 살짝 투명
-    borderRadius: 12,
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    marginVertical: 4,
-    minWidth: 100,
+    marginTop: 10,
     alignItems: 'center',
+    flexDirection: 'column',
+    justifyContent: 'center',
   },
-  menuTextVertical: { color: '#fff', fontWeight: '500', fontSize: 14 },
+  // 버튼도 botBubble 스타일 그대로, 색상만 투명하게
+  menuButtonBubble: {
+    backgroundColor: 'rgba(255,255,255,0.15)', // 완전 투명
+    marginVertical: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 12, // 경계 부드럽게
+    paddingVertical: 12, // 적당한 높이
+    paddingHorizontal: 22,
+    width: 150,
+    // height 제거
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.9,
+    shadowRadius: 2,
+    elevation: 8,
+  },
+  menuTextRect: {
+    color: '#333',
+    fontWeight: '400',
+    fontSize: 14,
+    // 그림자 효과 없음
+  },
 
   inputContainer: {
     flexDirection: 'row',
     backgroundColor: '#F7F9F4',
     alignItems: 'center',
     paddingHorizontal: 12,
-    paddingVertical: 22,
+    paddingVertical: 18,
     borderTopWidth: 0.5,
     borderTopColor: '#E0E0E0',
   },
   input: {
-    flex: 1, 
+    flex: 1,
     backgroundColor: '#fff',
     borderRadius: 25,
     paddingHorizontal: 18,
@@ -298,7 +288,7 @@ const styles = StyleSheet.create({
   },
   sendButton: {
     marginLeft: 10,
-    backgroundColor: '#405623',
+    backgroundColor: 'rgba(90, 116, 68, 0.8)',
     paddingVertical: 10,
     paddingHorizontal: 16,
     borderRadius: 25,
