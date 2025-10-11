@@ -29,8 +29,8 @@ public class CommandController {
         this.userRepository = userRepository;
     }
 
-    @PostMapping("/command")
-    public ResponseEntity<?> postCommand(@RequestBody CommandPayload payload, Authentication authentication) {
+    @PostMapping("/command/{deviceId}")
+    public ResponseEntity<?> postCommand(@PathVariable String deviceId, @RequestBody CommandPayload payload, Authentication authentication) {
         // 1. 현재 로그인한 사용자 정보 가져오기 (JWT 필터에서 이미 검증됨)
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Object principal = auth.getPrincipal();
@@ -41,14 +41,13 @@ public class CommandController {
         Long currentUserId = currentUser.getId();
 
         // 2. 요청된 deviceId로 디바이스 정보 조회
-        Optional<Device> deviceOpt = deviceRepository.findByDeviceId(payload.getDeviceId());
+        Optional<Device> deviceOpt = deviceRepository.findByDeviceId(deviceId);
 
         // 3. 디바이스 존재 여부 및 소유권 확인
         if (deviceOpt.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Device not found");
         }
 
-        // ✅ 이 부분을 수정합니다.
         if (!deviceOpt.get().getUser().getId().equals(currentUserId)) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("You do not own this device");
         }
@@ -59,7 +58,7 @@ public class CommandController {
             return ResponseEntity.badRequest().body("'command' 필드가 비어있거나 누락되었습니다.");
         }
 
-        commandService.setCommand(payload.getDeviceId(), command);
+        commandService.setCommand(deviceId, command);
         return ResponseEntity.ok("명령이 성공적으로 전송되었습니다.");
     }
 
