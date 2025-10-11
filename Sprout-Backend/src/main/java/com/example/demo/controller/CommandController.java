@@ -63,7 +63,7 @@ public class CommandController {
         return ResponseEntity.ok("명령이 성공적으로 전송되었습니다.");
     }
 
-    @GetMapping("/{deviceId}")
+    @GetMapping("/command/{deviceId}")
     public ResponseEntity<String> getCommand(@PathVariable String deviceId) {
         String command = commandService.getCommand(deviceId);
         if (command != null) {
