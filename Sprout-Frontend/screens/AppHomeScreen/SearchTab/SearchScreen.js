@@ -149,8 +149,13 @@ const SearchScreen = ({ navigation, route }) => {
             if (item.cntntsNo) {
                 detailData = await fetchPlantDetailsFromNongsaroAPI(item.cntntsNo);
                 if (detailData) {
-                    // 성공적으로 상세 데이터를 가져왔을 경우, 원본 item도 함께 전달
-                    navigation.navigate('DetailScreen', { item: detailData, original: item });
+                    // masterPlantList에서 동일 cntntsNo의 식물 찾기 (고화질 이미지용)
+                    const masterPlant = masterPlantList.find(p => p.cntntsNo == item.cntntsNo);
+                    // original에 rtnFileUrl 추가
+                    const originalWithImage = masterPlant && masterPlant.rtnFileUrl
+                        ? { ...item, rtnFileUrl: masterPlant.rtnFileUrl }
+                        : item;
+                    navigation.navigate('DetailScreen', { item: detailData, original: originalWithImage });
                 } else {
                     Alert.alert("오류", "식물 상세 정보를 불러오는 데 실패했습니다.");
                 }

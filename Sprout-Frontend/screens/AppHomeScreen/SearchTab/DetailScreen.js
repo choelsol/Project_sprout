@@ -9,12 +9,25 @@ const DetailScreen = ({ route, navigation }) => {
     const [plantDetails, setPlantDetails] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // ✅✅✅ 수정된 함수: 모든 이미지 URL 형식을 처리하도록 개선
-    const getImageUrl = (url) => {
-        if (!url) return 'https://via.placeholder.com/100';
-        const imageUrls = url.split('|');
-        const firstUrl = imageUrls[0];
-        return firstUrl.startsWith('http') ? firstUrl : `http://nongsaro.go.kr${firstUrl}`;
+    // 전체탭: item.rtnFileUrl → plantDetails.rtnFileUrl → 썸네일, 추천탭: original.rtnFileUrl → ...
+    const getImageUrl = () => {
+        if (original?.rtnFileUrl) {
+            const urls = original.rtnFileUrl.split('|');
+            if (urls[0]) return urls[0].startsWith('http') ? urls[0] : `http://nongsaro.go.kr${urls[0]}`;
+        }
+        if (item?.rtnFileUrl) {
+            const urls = item.rtnFileUrl.split('|');
+            if (urls[0]) return urls[0].startsWith('http') ? urls[0] : `http://nongsaro.go.kr${urls[0]}`;
+        }
+        if (plantDetails?.rtnFileUrl) {
+            const urls = plantDetails.rtnFileUrl.split('|');
+            if (urls[0]) return urls[0].startsWith('http') ? urls[0] : `http://nongsaro.go.kr${urls[0]}`;
+        }
+        if (plantDetails?.rtnThumbFileUrl) {
+            const urls = plantDetails.rtnThumbFileUrl.split('|');
+            if (urls[0]) return urls[0].startsWith('http') ? urls[0] : `http://nongsaro.go.kr${urls[0]}`;
+        }
+        return 'https://via.placeholder.com/100';
     };
 
     // ✅✅✅ 수정된 함수: 상세 정보를 가져오는 로직 통합
@@ -90,8 +103,9 @@ const DetailScreen = ({ route, navigation }) => {
             <View style={styles.imageContainer}>
                 {/* 추천탭/전체탭 모두에서 이미지가 잘 보이도록 우선순위 보완 */}
                 <Image 
-                    source={{ uri: getImageUrl(item.rtnFileUrl || plantDetails?.rtnThumbFileUrl || original?.imageUrl || '') }} 
-                    style={styles.image} 
+                    source={{ uri: getImageUrl() }}
+                    style={styles.image}
+                    resizeMode="cover"
                 />
             </View>
     
