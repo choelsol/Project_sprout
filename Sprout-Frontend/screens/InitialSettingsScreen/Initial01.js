@@ -74,14 +74,11 @@ const Initial01 = () => {
                 console.error("🔴 추천 기준 저장 실패:", error.response ? error.response.data : error.message);
                 Alert.alert("오류", "추천 정보를 저장하는 중 오류가 발생했습니다.");
             } finally {
-                navigation.navigate("AppHomeScreen", {
-                    screen: 'SearchTab',
-                    params: {
-                        screen: 'SearchScreen',
-                        params: {
-                            initialTab: 'recommend'
-                        }
-                    }
+                // 최초설정 완료 플래그 저장
+                await AsyncStorage.setItem('initialSurvey', 'done');
+                navigation.reset({
+                  index: 0,
+                  routes: [{ name: 'AppHomeScreen' }],
                 });
             }
         };
@@ -93,7 +90,7 @@ const Initial01 = () => {
 
     return (
         <SafeAreaView style={styles.container}>
-            <TouchableOpacity onPress={() => navigation.navigate("Home")} style={styles.homeButton}>
+            <TouchableOpacity onPress={() => navigation.navigate("Start")} style={styles.homeButton}>
                 <Image source={require("../../assets/back_icon2.png")} style={styles.homeIcon} />
             </TouchableOpacity>
 

@@ -51,7 +51,7 @@ export default function LoginScreen() {
         await AsyncStorage.setItem("userSession", JSON.stringify(response.data));
         navigation.reset({
           index: 0,
-          routes: [{ name: "Home", params: { username: response.data.username } }],
+          routes: [{ name: "Initial01" }],
         });
       } else {
         setIsLoading(false);
@@ -83,7 +83,7 @@ export default function LoginScreen() {
 
         navigation.reset({
           index: 0,
-          routes: [{ name: "Home", params: { username } }],
+          routes: [{ name: "Initial01" }],
         });
       } else {
         Alert.alert("⚠️ 로그인 실패", response.data.message || "이메일 또는 비밀번호가 잘못되었습니다.");
@@ -107,7 +107,7 @@ export default function LoginScreen() {
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} scrollEnabled={true}>
           <View style={styles.container}>
-            <TouchableOpacity onPress={() => navigation.navigate("Home")}>
+            <TouchableOpacity onPress={() => navigation.navigate("Start")}> 
               <Image source={require('../../assets/Logo.png')} style={styles.logo} />
             </TouchableOpacity>
 

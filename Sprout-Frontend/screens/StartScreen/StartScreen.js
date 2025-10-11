@@ -1,16 +1,25 @@
 import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { View, Image, Text } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import styles from '../../styles/StartScreenStyles';
 
 export default function StartScreen({ navigation }) {
   useEffect(() => {
-    // 2.5초 후에 HomeScreen으로 네비게이션
-    const timer = setTimeout(() => {
-      navigation.navigate('Home');
+    const timer = setTimeout(async () => {
+      try {
+        const token = await AsyncStorage.getItem('authToken');
+        if (token) {
+          // 자동로그인: AppHomeScreen으로 이동
+          navigation.reset({ index: 0, routes: [{ name: 'AppHomeScreen' }] });
+        } else {
+          // 로그인 필요: LoginScreen으로 이동
+          navigation.replace('Login');
+        }
+      } catch (e) {
+        navigation.replace('Login');
+      }
     }, 2500);
-
-    // 컴포넌트가 언마운트 될 때 타이머 클리어
     return () => clearTimeout(timer);
   }, [navigation]);
 

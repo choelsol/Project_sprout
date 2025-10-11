@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { NavigationContainer } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import StartScreen from '../screens/StartScreen/StartScreen';
-import HomeScreen from '../screens/HomeScreen/HomeScreen';
+// import HomeScreen from '../screens/HomeScreen/HomeScreen'; // 더이상 사용하지 않음
 import LoginScreen from '../screens/LoginScreen/LoginScreen';
 import RegisterScreen from '../screens/RegisterScreen/RegisterScreen';
 import RegisterMake from '../screens/RegisterScreen/RegisterMake'; // 추가
@@ -20,20 +21,24 @@ import DetailScreen from '../screens/AppHomeScreen/SearchTab/DetailScreen'; // �
 const Stack = createNativeStackNavigator();
 
 export default function Navigation() {
-  const [image, setImage] = useState(null);
+  const [initialRoute, setInitialRoute] = useState('Start');
+  const [loading, setLoading] = useState(false); // StartScreen은 항상 먼저 보여주므로 loading X
+
+  // StartScreen에서 navigation.navigate('Login') 또는 자동로그인 분기
+  // LoginScreen에서 로그인 성공 시 navigation.replace('Initial01')
+  // Initial01에서 완료 시 navigation.replace('AppHomeScreen')
 
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Start"
+        initialRouteName={initialRoute}
         screenOptions={{
           headerShown: false,
           gestureEnabled: true,
         }}
       >
-        {/* 기존 화면들 */}
         <Stack.Screen name="Start" component={StartScreen} />
-        <Stack.Screen name="Home" component={HomeScreen} />
+        {/* <Stack.Screen name="Home" component={HomeScreen} /> */}
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="Register" component={RegisterScreen} />
         <Stack.Screen name="RegisterMake" component={RegisterMake} />
@@ -45,11 +50,8 @@ export default function Navigation() {
         <Stack.Screen name="Iot" component={Iot} /> 
         <Stack.Screen name="AI_Cam" component={AI_Cam} /> 
         <Stack.Screen name="AI_chatbot" component={AI_chatbot} /> 
-
-        {/* 추가된 SearchScreen과 DetailScreen */}
         <Stack.Screen name="SearchScreen" component={SearchScreen} />
         <Stack.Screen name="DetailScreen" component={DetailScreen} />
-        
       </Stack.Navigator>
     </NavigationContainer>
   );
