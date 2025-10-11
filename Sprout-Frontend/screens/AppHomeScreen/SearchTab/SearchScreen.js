@@ -121,14 +121,13 @@ const SearchScreen = ({ navigation, route }) => {
     }, [route.params?.initialTab]);
 
     const handleRecommendTabPress = async () => {
-        if (recommendedPlants.length > 0) {
-            setActiveTab('recommend');
-            return;
-        }
         setIsRecommendLoading(true);
         const recommended = await fetchRecommendedPlantsFromBackend();
         if (recommended && Array.isArray(recommended)) {
-            setRecommendedPlants(recommended);
+            // 최신 3개만 보여주기 (가장 최근 추천이 배열 뒤쪽에 있다고 가정)
+            setRecommendedPlants(recommended.slice(-3).reverse());
+        } else {
+            setRecommendedPlants([]);
         }
         setIsRecommendLoading(false);
         setActiveTab('recommend');

@@ -26,6 +26,7 @@ const DetailScreen = ({ route, navigation }) => {
     
         try {
             const response = await axios.get(url);
+            console.log('[DetailScreen] 추천탭 API XML 원본:', response.data); // XML 전체 출력
             const parser = new xml2js.Parser({ explicitArray: false });
             const result = await parser.parseStringPromise(response.data);
             
@@ -46,6 +47,7 @@ const DetailScreen = ({ route, navigation }) => {
                 // SearchScreen의 '추천' 탭에서 온 데이터
                 const details = await fetchPlantDetails(item.cntntsNo);
                 if (details) {
+                    console.log('[DetailScreen] 추천탭 API 상세 응답:', details);
                     setPlantDetails(details);
                 } else {
                     Alert.alert("정보 없음", "해당 식물에 대한 상세 정보가 없습니다.");
