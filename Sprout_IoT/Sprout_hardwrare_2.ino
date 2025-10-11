@@ -183,7 +183,7 @@ void checkServerForCommand() {
       
       ledsToTurnOn = min(ledsToTurnOn, NUM_PIXELS); 
       for (int i = 0; i < ledsToTurnOn; i++) {
-        strip.setPixelColor(i, strip.Color(255, 30, 50));
+        strip.setPixelColor(i, strip.Color(100, 12, 20)); // 밝기를 약 40%로 줄여 전력 소모 감소
       }
       strip.show();
     } else if (payload.equals("off")) {
