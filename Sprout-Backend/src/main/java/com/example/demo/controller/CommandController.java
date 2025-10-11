@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.model.CommandPayload;
 import com.example.demo.model.Device;
 import com.example.demo.model.User;
 import com.example.demo.repository.DeviceRepository;
