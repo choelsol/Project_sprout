@@ -163,7 +163,7 @@ export default function DiaryScreen() {
             setShowModal(false);
             setMemoText('');
             // 메모 삭제 성공 알림 추가
-            Alert.alert('성공', '메모가 삭제되었습니다.'); 
+            Alert.alert('성공', '메모가 삭제되었습니다.');
         } catch (e) {
             console.error('Failed to delete memo.', e);
             Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
@@ -177,7 +177,7 @@ export default function DiaryScreen() {
             Alert.alert("인증 오류", "로그인이 필요합니다.");
             return;
         }
-        
+
         // 1. 유효성 검사 (이미지 포함 필수)
         if (!form.name || !form.water || !form.sun || !form.image) {
             Alert.alert('알림', '모든 정보를 입력해주세요! (사진 포함)');
@@ -194,25 +194,23 @@ export default function DiaryScreen() {
         };
 
         const formData = new FormData();
-        formData.append('dto', new Blob([JSON.stringify(plantDto)], {
-            type: 'application/json'
-        }));
+        formData.append('dto', JSON.stringify(plantDto));
 
         if (form.image && form.image.startsWith('file://')) {
             const filename = form.image.split('/').pop();
             const match = /\.(\w+)$/.exec(filename);
             // 안드로이드 환경에서 type이 너무 구체적이면 오류가 발생할 수 있어 image/* 형태로 조정
-            const type = match ? `image/${match[1]}` : `image`; 
-            
+            const type = match ? `image/${match[1]}` : `image`;
+
             // 파일이름에 확장자가 없는 경우 'image/jpeg'를 기본으로 사용 (iOS 호환성 확보)
-            const finalType = type === 'image' ? 'image/jpeg' : type; 
+            const finalType = type === 'image' ? 'image/jpeg' : type;
 
             formData.append('imageFile', {
                 uri: form.image,
                 name: filename,
                 type: finalType, // 💡 타입 설정을 조금 더 일반화
             });
-            
+
             console.log(`[File Debug] URI: ${form.image}, Name: ${filename}, Type: ${finalType}`);
         }
 
@@ -220,7 +218,7 @@ export default function DiaryScreen() {
             // ✅✅ 1. Content-Type 헤더 제거: FormData를 사용할 때는 RN이 자동으로 처리하도록 함
             const response = await fetch(`${API_BASE_URL}/plants`, {
                 method: 'POST',
-                // Content-Type 헤더를 명시적으로 설정하지 않음. 
+                // Content-Type 헤더를 명시적으로 설정하지 않음.
                 headers: { 'Authorization': `Bearer ${token}` },
                 body: formData,
             });
@@ -231,10 +229,10 @@ export default function DiaryScreen() {
                 console.error(`서버 응답 오류 (HTTP ${response.status}):`, errorText);
                 throw new Error(`서버 응답 오류 (HTTP ${response.status})`);
             }
-            
+
             // ✅✅ 2. 성공 알림 추가: 등록이 완료되었음을 사용자에게 명확히 알림 (무반응 문제 해결)
             Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
-            
+
             setModalVisible(false);
             resetForm();
             await loadPlantData(); // 목록 새로고침
@@ -326,7 +324,7 @@ export default function DiaryScreen() {
 
             setShowModal(false);
             // 메모 저장 성공 알림 추가
-            Alert.alert('성공', '메모가 저장되었습니다.'); 
+            Alert.alert('성공', '메모가 저장되었습니다.');
         } catch (e) {
             Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
         }
@@ -478,7 +476,7 @@ export default function DiaryScreen() {
                         dayTextColor: '#2d4150',
                         textMonthFontWeight: 'bold',
                         textDayFontSize: 16,
-                    }} 
+                    }}
                     dayComponent={({ date, state }) => {
                         const dateKey = date.dateString;
                         const hasMemo = memos[dateKey] !== undefined && memos[dateKey].trim() !== '';
