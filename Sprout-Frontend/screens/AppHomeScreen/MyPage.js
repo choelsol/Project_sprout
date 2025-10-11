@@ -7,14 +7,14 @@ import {
   Alert,
   Image,
   ActivityIndicator,
-  ScrollView, // ✅ 1. ScrollView를 import 합니다.
+  ScrollView,
 } from "react-native";
 import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
 import styles from '../../styles/MyPageStyles';
 
-const API_BASE_URL= "http://54.224.76.10:9090";
+const API_BASE_URL = "http://54.224.76.10:9090";
 
 const MyPage = () => {
   const [userData, setUserData] = useState(null);
@@ -31,13 +31,13 @@ const MyPage = () => {
   const fetchUserData = async () => {
     try {
       const token = await AsyncStorage.getItem("authToken");
-  
+
       const response = await axios.get(`${API_BASE_URL}/auth/session`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
-  
+
       if (response.data) {
         setUserData(response.data);
         await AsyncStorage.setItem("userSession", JSON.stringify(response.data));
@@ -49,7 +49,7 @@ const MyPage = () => {
       handleSessionExpired();
     }
   };
-  
+
   const handleSessionExpired = async () => {
     await AsyncStorage.removeItem("userSession");
     await AsyncStorage.removeItem("authToken");
@@ -163,7 +163,7 @@ const MyPage = () => {
   }
 
   return (
-    // ✅ 2. View를 ScrollView로 변경합니다.
+    // ✅ 이 부분이 수정되었습니다.
     <ScrollView style={styles.container}>
       {/* 상단 헤더 */}
       <View style={styles.header}>
@@ -177,27 +177,10 @@ const MyPage = () => {
         <Text style={styles.headerText}>설정</Text>
       </View>
 
-      {/* ✅ 로그인된 사용자 username 표시 */}
-      <Text style={styles.welcomeText}>{userData?.username}님 환영합니다!</Text>
-
-      {/* 알림 온/오프 버튼 */}
-      <View style={styles.notificationBox}>
-        <View style={styles.notificationContainer}>
-          <Text style={styles.label}>알림 (off/on)</Text>
-          <TouchableOpacity
-            style={[
-              styles.notificationButton,
-              { backgroundColor: isNotificationOn ? '#32720F' : '#CCC' },
-            ]}
-            onPress={() => setIsNotificationOn(prev => !prev)}
-          >
-            <View style={[
-              styles.notificationCircle,
-              { transform: [{ translateX: isNotificationOn ? 30 : 0 }] },
-            ]} />
-
-          </TouchableOpacity>
-        </View>
+      {/* 로그인된 사용자 username 표시 (둥근 흰색 박스) */}
+      <View style={styles.welcomeBox}>
+        <Image source={require('../../assets/Logo.png')} style={styles.welcomeCircle} />
+        <Text style={styles.welcomeText}>{userData?.username}님 환영합니다!</Text>
       </View>
 
       {/* 사용자 정보 수정 */}
@@ -265,10 +248,7 @@ const MyPage = () => {
           <Text style={styles.deleteText}>탈퇴하기</Text>
         </TouchableOpacity>
       </View>
-
-      
-
-    </ScrollView> // ✅ ScrollView로 닫아줍니다.
+    </ScrollView>
   );
 };
 

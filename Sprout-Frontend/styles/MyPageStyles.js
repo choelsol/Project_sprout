@@ -1,6 +1,20 @@
+
 import { StyleSheet } from 'react-native';
 
 const styles = StyleSheet.create({
+  welcomeBox: {
+    backgroundColor: 'white',
+    borderRadius: 12,
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    marginBottom: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.06,
+    shadowRadius: 4,
+    elevation: 2,
+  },
   container: {
     flex: 1,
     padding: 20,
@@ -23,18 +37,27 @@ const styles = StyleSheet.create({
     color: '#333',
   },
   welcomeText: {
-    fontSize: 16,
+    fontSize: 20,
     fontWeight: 'bold',
     color: '#32720F',
-    marginBottom: 20, // 환영 메시지와 알림 칸 간격을 더 멀게
-
-    marginLeft: 10,
+    marginTop: 8,
+    marginBottom: 0,
+    marginLeft: 0,
+    textAlign: 'center',
+  },
+  welcomeCircle: {
+    width: 120,
+    height: 80,
+    borderRadius: 5,
+    marginBottom: 4,
+    resizeMode: 'cover',
+    overflow: 'hidden',
   },
   infoBox: {
     backgroundColor: 'white',
     padding: 25,
     borderRadius: 10,
-    marginTop: 50,
+    marginTop: 10,
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowRadius: 5,
