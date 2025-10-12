@@ -13,18 +13,33 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+// 추가
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
 import java.util.Arrays;
 import java.util.List;
 
 @Configuration
-public class SecurityConfig {
+// 수정 1: WebMvcConfigurer 인터페이스 구현
+public class SecurityConfig implements WebMvcConfigurer {
 
     private final JwtAuthenticationFilter jwtFilter;
 
     public SecurityConfig(JwtAuthenticationFilter jwtFilter) {
         this.jwtFilter = jwtFilter;
     }
-    
+
+    // 수정 2: 정적 리소스 핸들러 명시적 등록 (핵심 해결책)
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // 앱에서 /images/ 경로로 요청이 오면, Spring이 JAR 외부의 'file:./images/' 폴더를 탐색하도록 명시합니다.
+        // setCachePeriod(0)으로 캐시를 비활성화하여 등록 직후 새 파일을 즉시 인식하게 합니다.
+        registry.addResourceHandler("/images/**")
+                .addResourceLocations("classpath:/static/", "file:./images/")
+                .setCachePeriod(0);
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
