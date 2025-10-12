@@ -18,7 +18,8 @@ public class PlantRequestDto {
 
     // ⭐️⭐️ 수정: JSON 필드 이름을 명시적으로 매핑하여 400 오류 해결 ⭐️⭐️
 
-    @JsonProperty("image_url") // ⬅️ 기존 매핑 유지
+    // ⭐️⭐️ 수정 필요: 클라이언트가 보낸 "imageUrl" 필드를 인식하도록 명시 ⭐️⭐️
+    @JsonProperty("imageUrl") // 💡 imageUrl 필드도 카멜케이스로 명시적으로 매핑
     private String imageUrl;
 
     @JsonProperty("waterCycleDays") // 💡 수정: "waterCycleDays" 필드를 인식하도록 명시
