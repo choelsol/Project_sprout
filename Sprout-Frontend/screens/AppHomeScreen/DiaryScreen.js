@@ -163,7 +163,7 @@ export default function DiaryScreen() {
             setShowModal(false);
             setMemoText('');
             // 메모 삭제 성공 알림 추가
-            Alert.alert('성공', '메모가 삭제되었습니다.'); 
+            Alert.alert('성공', '메모가 삭제되었습니다.');
         } catch (e) {
             console.error('Failed to delete memo.', e);
             Alert.alert('오류', '메모 삭제 중 오류가 발생했습니다.');
@@ -190,7 +190,6 @@ const handlePlantSubmit = useCallback(async () => {
     let fileType = null;
 
     // 2. 이미지가 로컬 파일인 경우 Base64로 인코딩
-    // (수정 시, 기존 URL('http'로 시작)은 인코딩하지 않습니다.)
     if (form.image && form.image.startsWith('file://')) {
         try {
             // 💡 FileSystem을 사용하여 이미지 URI를 Base64 문자열로 변환합니다.
@@ -259,9 +258,6 @@ const handlePlantSubmit = useCallback(async () => {
         Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: ${e.message}`);
     }
 }, [form]);
-
-//-------------------------------------------------------------------------------
-
 
     // 앱 시작 및 화면 포커스 시 데이터 로딩
     useEffect(() => {
@@ -456,18 +452,23 @@ const handlePlantSubmit = useCallback(async () => {
         ]);
     };
 
-    const renderItem = useCallback(({ item }) => (
-        <TouchableOpacity onPress={() => openDetailModal(item)} style={styles.card}>
-            <View style={styles.infoContainer}>
-                <Image source={{ uri: item.image }} style={styles.imagePlaceholder} />
-                <Text style={styles.name}>{item.name}</Text>
-            </View>
-            <View style={styles.iconsContainer}>
-                <Image source={waterLevels.find(w => w.id === item.water)?.on} style={styles.icon} />
-                <Image source={sunLevels.find(s => s.id === item.sun)?.on} style={styles.icon} />
-            </View>
-        </TouchableOpacity>
-    ), [openDetailModal]);
+    const renderItem = useCallback(({ item }) => {
+        // ⭐️⭐️ 수정: DB 경로와 API_BASE_URL을 결합하여 전체 URL 생성 ⭐️⭐️
+        const fullImageUrl = item.image ? `${API_BASE_URL}${item.image}` : null; // ✅✅ 수정
+
+        return (
+            <TouchableOpacity onPress={() => openDetailModal(item)} style={styles.card}>
+                <View style={styles.infoContainer}>
+                    <Image source={{ uri: fullImageUrl }} style={styles.imagePlaceholder} /> {/* ✅✅ 수정 */}
+                    <Text style={styles.name}>{item.name}</Text>
+                </View>
+                <View style={styles.iconsContainer}>
+                    <Image source={waterLevels.find(w => w.id === item.water)?.on} style={styles.icon} />
+                    <Image source={sunLevels.find(s => s.id === item.sun)?.on} style={styles.icon} />
+                </View>
+            </TouchableOpacity>
+        );
+    }, [openDetailModal]);
 
     return (
         <View style={styles.container}>
@@ -496,7 +497,7 @@ const handlePlantSubmit = useCallback(async () => {
                         dayTextColor: '#2d4150',
                         textMonthFontWeight: 'bold',
                         textDayFontSize: 16,
-                    }} 
+                    }}
                     dayComponent={({ date, state }) => {
                         const dateKey = date.dateString;
                         const hasMemo = memos[dateKey] !== undefined && memos[dateKey].trim() !== '';
@@ -519,7 +520,7 @@ const handlePlantSubmit = useCallback(async () => {
                                     )}
                                     {/* ✅ 수정: 오늘 날짜 스타일과 일반 날짜 스타일을 분리해서 적용 */}
                                     {state === 'today' ? (
-                                        <View style={{...styles.todayContainer, zIndex: 1}}>
+                                        <View style={{ ...styles.todayContainer, zIndex: 1 }}>
                                             <Text style={styles.todayText}>{date.day}</Text>
                                         </View>
                                     ) : (
@@ -674,7 +675,13 @@ const handlePlantSubmit = useCallback(async () => {
                                 </TouchableOpacity>
                             </View>
                         )}
-                        <Image source={{ uri: selectedPlant?.image }} style={styles.detailImage} />
+
+                        {/* ⭐️⭐️ 수정된 부분: selectedPlant?.image URL 완성 ⭐️⭐️ */}
+                        <Image
+                            source={{ uri: selectedPlant?.image ? `${API_BASE_URL}${selectedPlant.image}` : undefined }} // ✅✅ 수정
+                            style={styles.detailImage}
+                        />
+
                         <Text style={styles.detailName}>{selectedPlant?.name}</Text>
                         <Text style={styles.label}>물 주는 주기</Text>
                         <Text style={styles.badge}>
