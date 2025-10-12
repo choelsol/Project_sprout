@@ -44,7 +44,8 @@ public class SecurityConfig {
                     "/ws/**",                   // 웹소켓 연결 경로 허용
                     "/plants/recommendations",  // 식물 추천 경로 임시 허용
                     "/error",                   // 비밀번호 찾기
-                    "/favicon.ico"              // 파비콘
+                    "/favicon.ico" ,            // 파비콘
+                        "/images/**"// 파비콘
                 ).permitAll()
 
                 // 그 외 모든 요청은 인증 필요
