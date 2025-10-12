@@ -13,6 +13,7 @@ import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -37,6 +38,7 @@ public class PlantService {
     private final RestTemplate restTemplate;
     private final UserRepository userRepository;
     private final RecommendedPlantRepository recommendedPlantRepository;
+    private final ObjectMapper objectMapper; // 💡 추가
 
     public PlantService(PlantRepository plantRepository, RestTemplate restTemplate, UserRepository userRepository,
                         RecommendedPlantRepository recommendedPlantRepository) {
@@ -44,14 +46,24 @@ public class PlantService {
         this.restTemplate = restTemplate;
         this.userRepository = userRepository;
         this.recommendedPlantRepository = recommendedPlantRepository;
+        this.objectMapper = new ObjectMapper(); // 💡 초기화
     }
 
-    // ✅ 이미지 업로드 로직과 ID를 기준으로 수정/등록 로직을 포함한 savePlant 메서드
-    public Plant savePlant(PlantRequestDto dto, MultipartFile imageFile, User user) {
+    // ⭐️⭐️ 수정: PlantRequestDto 대신 String을 받는 메서드로 변경 ⭐️⭐️
+    public Plant savePlant(String dtoJson, MultipartFile imageFile, User user) {
+
+        PlantRequestDto dto;
+        try {
+            // ⭐️ String JSON을 PlantRequestDto 객체로 수동 변환 ⭐️
+            dto = objectMapper.readValue(dtoJson, PlantRequestDto.class);
+        } catch (IOException e) {
+            System.err.println("❌ JSON DTO 파싱 실패: " + dtoJson);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "전송된 식물 정보 형식이 잘못되었습니다.", e);
+        }
 
         // ⭐️ 디버깅 로깅: 서비스 진입 및 DTO 내용 확인 (2단계) ⭐️
-        System.out.println("✅ [Service] savePlant 진입. DTO Name: " + dto.getName());
-        System.out.println("   DTO WaterCode: " + dto.getWaterCycleCode());
+        System.out.println("✅ [Service] savePlant 진입. DTO Name: " + dto.getName()); // ⬅️ DTO 객체 사용
+        System.out.println("   DTO WaterCode: " + dto.getWaterCycleCode()); // ⬅️ DTO 객체 사용
         // ----------------------------------------------------
 
         String imageUrl = null;
@@ -67,9 +79,9 @@ public class PlantService {
                 // ⭐️ 핵심 수정: 파일 저장 실패 시 HTTP 500 응답 강제 및 로그 출력 ⭐️
                 System.err.println("❌ 파일 저장 실패 (권한 문제 예상): " + e.getMessage());
                 throw new ResponseStatusException(
-                    HttpStatus.INTERNAL_SERVER_ERROR,
-                    "식물 이미지 저장에 실패했습니다. 서버 파일 권한을 확인하세요.",
-                    e
+                        HttpStatus.INTERNAL_SERVER_ERROR,
+                        "식물 이미지 저장에 실패했습니다. 서버 파일 권한을 확인하세요.",
+                        e
                 );
             }
         } else {

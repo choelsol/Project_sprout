@@ -170,84 +170,83 @@ export default function DiaryScreen() {
         }
     };
 
-    // DiaryScreen.js 의 handlePlantSubmit 함수
-    const handlePlantSubmit = useCallback(async () => {
-        const token = await getAuthToken();
-        if (!token) {
-            Alert.alert("인증 오류", "로그인이 필요합니다.");
-            return;
+    // ✅ 식물 등록: handlePlantSubmit 함수
+const handlePlantSubmit = useCallback(async () => {
+    // 💡 파일 상단에서 import axios from 'axios'; 문을 반드시 제거해야 합니다.
+    
+    const token = await getAuthToken();
+    if (!token) {
+        Alert.alert("인증 오류", "로그인이 필요합니다.");
+        return;
+    }
+    
+    // 1. 유효성 검사 (이미지 포함 필수)
+    if (!form.name || !form.water || !form.sun || !form.image) {
+        Alert.alert('알림', '모든 정보를 입력해주세요! (사진 포함)');
+        return;
+    }
+
+    const plantDto = {
+        id: form.id,
+        name: form.name,
+        waterCycleDays: form.wateringInterval || 0,
+        waterCycleCode: waterIdToCode(form.water),
+        lightExposureCode: sunIdToCode(form.sun),
+        imageUrl: (form.image && !form.image.startsWith('file://')) ? form.image : null
+    };
+
+    const formData = new FormData();
+
+    // 1. 이미지 파일을 먼저 추가합니다.
+    if (form.image && form.image.startsWith('file://')) {
+        const filename = form.image.split('/').pop();
+        formData.append('imageFile', { 
+            uri: form.image,
+            name: filename,
+            type: 'image/jpeg', // ✅ 가장 안전한 타입 유지
+        });
+    }
+
+    // ⭐️⭐️ 백엔드 String 파라미터에 맞추어 DTO를 순수 JSON 문자열로 전송 ⭐️⭐️
+    // 백엔드는 이 문자열을 받아 ObjectMapper로 수동 파싱합니다.
+    formData.append('dto', JSON.stringify(plantDto)); 
+
+    try {
+        // ⭐️⭐️ fetch로 복구: axios 문제 우회 ⭐️⭐️
+        const response = await fetch(`${API_BASE_URL}/plants`, {
+            method: 'POST',
+            headers: { 'Authorization': `Bearer ${token}` }, // Content-Type은 RN이 자동으로 설정
+            body: formData,
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error(`서버 응답 오류 (HTTP ${response.status}):`, errorText);
+            
+            // 오류 발생 시 서버 로그 확인 메시지를 명확히 전달
+            Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: HTTP ${response.status}. 서버 로그를 확인하세요.`); 
+            throw new Error(`서버 응답 오류 (HTTP ${response.status})`);
         }
         
-        // 1. 유효성 검사 (이미지 포함 필수)
-        if (!form.name || !form.water || !form.sun || !form.image) {
-            Alert.alert('알림', '모든 정보를 입력해주세요! (사진 포함)');
-            return;
-        }
-    
-        const plantDto = {
-            id: form.id,
-            name: form.name,
-            waterCycleDays: form.wateringInterval || 0,
-            waterCycleCode: waterIdToCode(form.water),
-            lightExposureCode: sunIdToCode(form.sun),
-            imageUrl: (form.image && !form.image.startsWith('file://')) ? form.image : null
-        };
-    
-        const formData = new FormData();
-    
-        // 1. 이미지 파일을 먼저 추가합니다. (순서 유지)
-        if (form.image && form.image.startsWith('file://')) {
-            const filename = form.image.split('/').pop();
-            formData.append('imageFile', { 
-                uri: form.image,
-                name: filename,
-                type: 'image/jpeg', // 가장 안전한 타입 유지
-            });
-        }
-    
-        // 2. DTO를 순수한 JSON 문자열로 추가합니다. (Blob 없이)
-        formData.append('dto', JSON.stringify(plantDto)); 
-    
-        try {
-            // ⭐️⭐️ fetch 대신 axios.post 사용 ⭐️⭐️
-            const response = await axios.post(`${API_BASE_URL}/plants`, formData, {
-                headers: {
-                    'Authorization': `Bearer ${token}`,
-                },
-                // 긴 이미지 업로드를 위한 타임아웃 (60초)
-                timeout: 60000 
-            });
-    
-            // axios는 response.status로 성공을 확인합니다.
-            if (response.status >= 200 && response.status < 300) {
-                Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
-                
-                setModalVisible(false);
-                resetForm();
-                await loadPlantData(); 
-    
-            } else {
-                Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: HTTP ${response.status}`);
-            }
-    
-        } catch (e) {
-            // 4xx, 5xx 에러나 네트워크 에러는 이 catch 블록으로 들어옵니다.
-            const status = e.response ? e.response.status : '네트워크';
-            const message = e.message;
-            
-            console.error(`식물 등록/수정 실패:`, e);
-            
-            // 오류 유형에 따른 명확한 피드백 제공
-            if (status === 500) {
-                 Alert.alert("요청 실패", "서버 내부 오류(500). EC2 파일 권한(chmod)을 재확인하세요.");
-            } else if (status === '네트워크') {
-                 Alert.alert("요청 실패", `네트워크 연결이 끊겼거나 타임아웃되었습니다.`);
-            } else {
-                 Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: ${message}`);
-            }
-        }
-    }, [form]);
-    
+        // 응답 본문 처리 (무응답 방지)
+        try { await response.json(); } catch (e) { /* 본문 무시 */ }
+
+        Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
+        
+        setModalVisible(false);
+        resetForm();
+        await loadPlantData(); 
+
+    } catch (e) {
+        // fetch는 catch 블록에서 HTTP 상태 코드를 직접 알 수 없습니다.
+        console.error(`식물 등록/수정 실패:`, e);
+        Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: ${e.message}`);
+    }
+}, [form]);
+
+//-------------------------------------------------------------------------------
+
+
     // 앱 시작 및 화면 포커스 시 데이터 로딩
     useEffect(() => {
         const loadAllData = () => {

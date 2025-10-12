@@ -26,24 +26,20 @@ public class PlantController {
         // ✅ 이미지 업로드 기능을 포함한 식물 등록/수정 API
         @PostMapping(consumes = { MediaType.MULTIPART_FORM_DATA_VALUE })
         public Plant registerOrUpdatePlant(
-            @RequestPart("dto") PlantRequestDto dto,
-            @RequestPart(value = "imageFile", required = false) MultipartFile imageFile,
-            Authentication authentication) {
-        
-        // ⭐️⭐️ 디버깅 로깅: 컨트롤러에 요청이 도착했는지 확인 (1단계) ⭐️⭐️
-        System.out.println("✅ [Controller] POST /plants 요청 도착!");
-        System.out.println("   DTO Name: " + (dto != null ? dto.getName() : "DTO_NULL_ERROR"));
-        System.out.println("   File Check: " + (imageFile != null && !imageFile.isEmpty() ? "OK - " + imageFile.getOriginalFilename() : "NULL or Empty"));
-        // ----------------------------------------------------
+                // ❌ PlantRequestDto 대신 String으로 받습니다.
+                @RequestPart("dto") String dtoJson,
+                @RequestPart(value = "imageFile", required = false) MultipartFile imageFile,
+                Authentication authentication) {
 
-        User user = (User) authentication.getPrincipal();
-        
-        Plant savedPlant = plantService.savePlant(dto, imageFile, user);
+                // ⭐️⭐️ 수정: DTO를 String으로 받도록 변경 ⭐️⭐️
+                User user = (User) authentication.getPrincipal();
 
-        // ⭐️⭐️ 디버깅 로깅: 서비스 처리 후 응답 직전 확인 ⭐️⭐️
-        System.out.println("✅ [Controller] 서비스 처리 완료. 응답 반환 준비.");
-        
-        return savedPlant;
+                Plant savedPlant = plantService.savePlant(dtoJson, imageFile, user); // ⬅️ savePlant 호출 변경
+
+                // ⭐️⭐️ 디버깅 로깅: 서비스 처리 후 응답 직전 확인 ⭐️⭐️
+                System.out.println("✅ [Controller] 서비스 처리 완료. 응답 반환 준비.");
+
+                return savedPlant;
         }
 
         // 사용자 등록 식물 목록 조회 API
