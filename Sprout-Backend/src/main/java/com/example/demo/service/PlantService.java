@@ -15,6 +15,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+// 💡 Base64 디코딩에 필요한 import 추가
+import java.util.Base64;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
@@ -49,32 +54,33 @@ public class PlantService {
         this.objectMapper = new ObjectMapper(); // 💡 초기화
     }
 
-    // ⭐️⭐️ 수정: PlantRequestDto 대신 String을 받는 메서드로 변경 ⭐️⭐️
-    public Plant savePlant(String dtoJson, MultipartFile imageFile, User user) {
+    // ⭐️⭐️ 수정: Base64 JSON Body를 받기 위해 파라미터를 DTO 객체만 받도록 변경 ⭐️⭐️
+    public Plant savePlant(PlantRequestDto dto, User user) {
 
-        PlantRequestDto dto;
-        try {
-            // ⭐️ String JSON을 PlantRequestDto 객체로 수동 변환 ⭐️
-            dto = objectMapper.readValue(dtoJson, PlantRequestDto.class);
-        } catch (IOException e) {
-            System.err.println("❌ JSON DTO 파싱 실패: " + dtoJson);
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "전송된 식물 정보 형식이 잘못되었습니다.", e);
-        }
+        // ❌ 이전의 String 수동 파싱 로직은 Controller에서 DTO를 받으므로 여기서 제거합니다.
+        // ❌ (Controller에서 @RequestBody PlantRequestDto dto 로 받도록 수정했으므로)
 
-        // ⭐️ 디버깅 로깅: 서비스 진입 및 DTO 내용 확인 (2단계) ⭐️
-        System.out.println("✅ [Service] savePlant 진입. DTO Name: " + dto.getName()); // ⬅️ DTO 객체 사용
-        System.out.println("   DTO WaterCode: " + dto.getWaterCycleCode()); // ⬅️ DTO 객체 사용
+        // ⭐️ 디버깅 로깅: 서비스 진입 및 DTO 내용 확인 ⭐️
+        System.out.println("✅ [Service] savePlant 진입. DTO Name: " + dto.getName());
+        System.out.println("   Base64 Status: " + (dto.getBase64Image() != null ? "Image Present" : "No New Image"));
         // ----------------------------------------------------
 
         String imageUrl = null;
-        if (imageFile != null && !imageFile.isEmpty()) {
 
-            // ⭐️ 디버깅 로깅: 파일 저장 시도 직전 확인 (3단계) ⭐️
-            System.out.println("✅ [Service] saveImageFile 시도. 파일 크기: " + imageFile.getSize() + " bytes");
-            // ----------------------------------------------------
+        // 💡 Base64 이미지가 전송되었는지 확인 (새 이미지 등록 또는 수정 시)
+        if (dto.getBase64Image() != null && !dto.getBase64Image().isEmpty()) {
 
             try {
-                imageUrl = saveImageFile(imageFile);
+                // Base64 문자열을 디코딩
+                byte[] imageBytes = Base64.getDecoder().decode(dto.getBase64Image());
+
+                // ⭐️ Base64 바이트 배열을 파일로 저장하도록 saveImageFile 호출 ⭐️
+                imageUrl = saveImageFile(imageBytes, dto.getFileName());
+
+            } catch (IllegalArgumentException e) {
+                System.err.println("❌ Base64 디코딩 실패: " + e.getMessage());
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "Base64 이미지 데이터 형식이 올바르지 않습니다.", e);
             } catch (IOException e) {
                 // ⭐️ 핵심 수정: 파일 저장 실패 시 HTTP 500 응답 강제 및 로그 출력 ⭐️
                 System.err.println("❌ 파일 저장 실패 (권한 문제 예상): " + e.getMessage());
@@ -123,8 +129,8 @@ public class PlantService {
         return plantRepository.save(newPlant);
     }
 
-    // ✅ 이미지 파일을 로컬에 저장하고 URL을 반환하는 프라이빗 메서드
-    private String saveImageFile(MultipartFile imageFile) throws IOException {
+    // ⭐️⭐️ 수정: MultipartFile 대신 byte[]와 파일명을 받도록 변경 ⭐️⭐️
+    private String saveImageFile(byte[] imageBytes, String originalFilename) throws IOException {
         String uploadDir = "src/main/resources/static/images/";
         Path uploadPath = Paths.get(uploadDir);
 
@@ -132,7 +138,7 @@ public class PlantService {
             Files.createDirectories(uploadPath);
         }
 
-        String originalFilename = imageFile.getOriginalFilename();
+        // String originalFilename = imageFile.getOriginalFilename(); // ❌ MultipartFile 제거
         String fileExtension = "";
         if (originalFilename != null && originalFilename.contains(".")) {
             fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
@@ -140,10 +146,13 @@ public class PlantService {
         String uniqueFilename = UUID.randomUUID().toString() + fileExtension;
 
         Path filePath = uploadPath.resolve(uniqueFilename);
-        Files.copy(imageFile.getInputStream(), filePath);
+
+        // 💡 바이트 배열을 파일 시스템에 직접 복사
+        Files.write(filePath, imageBytes);
 
         return "/images/" + uniqueFilename;
     }
+
 
     public List<Plant> getPlantsByUser(User user) {
         return plantRepository.findByUserId(user.getId());

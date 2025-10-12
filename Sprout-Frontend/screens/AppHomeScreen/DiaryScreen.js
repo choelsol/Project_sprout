@@ -19,7 +19,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import * as Notifications from 'expo-notifications';
-import * as FileSystem from 'expo-file-system/legacy';
+import * as FileSystem from 'expo-file-system/legacy'; // Base64 인코딩을 위해 필요
 import { Calendar } from 'react-native-calendars';
 import { format } from 'date-fns';
 import styles from '../../styles/DiaryScreenStyles';
@@ -170,9 +170,8 @@ export default function DiaryScreen() {
         }
     };
 
-    // ✅ 식물 등록: handlePlantSubmit 함수
+    // ✅ 식물 등록: handlePlantSubmit 함수 (Base64 방식으로 수정됨)
 const handlePlantSubmit = useCallback(async () => {
-    // 💡 파일 상단에서 import axios from 'axios'; 문을 반드시 제거해야 합니다.
     
     const token = await getAuthToken();
     if (!token) {
@@ -186,50 +185,68 @@ const handlePlantSubmit = useCallback(async () => {
         return;
     }
 
+    let base64Image = null;
+    let filename = null;
+    let fileType = null;
+
+    // 2. 이미지가 로컬 파일인 경우 Base64로 인코딩
+    // (수정 시, 기존 URL('http'로 시작)은 인코딩하지 않습니다.)
+    if (form.image && form.image.startsWith('file://')) {
+        try {
+            // 💡 FileSystem을 사용하여 이미지 URI를 Base64 문자열로 변환합니다.
+            base64Image = await FileSystem.readAsStringAsync(form.image, {
+                encoding: FileSystem.EncodingType.Base64,
+            });
+            // 파일명과 타입 추출 (백엔드에서 사용될 수 있음)
+            filename = form.image.split('/').pop();
+            // 파일 확장자에 따라 동적으로 type을 설정할 수 있지만, 여기서는 안전하게 jpeg로 가정
+            fileType = 'image/jpeg'; 
+        } catch (e) {
+            console.error("Base64 인코딩 실패:", e);
+            Alert.alert("오류", "이미지를 처리하는 데 실패했습니다.");
+            return;
+        }
+    }
+
+    // 3. JSON DTO 객체 생성 (Base64 데이터 포함)
+    // 이 객체가 fetch의 body로 JSON 형태로 전송됩니다.
     const plantDto = {
         id: form.id,
         name: form.name,
         waterCycleDays: form.wateringInterval || 0,
         waterCycleCode: waterIdToCode(form.water),
         lightExposureCode: sunIdToCode(form.sun),
-        imageUrl: (form.image && !form.image.startsWith('file://')) ? form.image : null
+        // 수정 시 기존 URL은 imageUrl에 유지 (새 파일 등록 시에는 null)
+        imageUrl: (form.image && !form.image.startsWith('file://')) ? form.image : null, 
+        
+        // 💡💡 Base64 전송을 위한 3가지 필드 추가 💡💡
+        base64Image: base64Image, 
+        fileName: filename,
+        fileType: fileType
     };
 
-    const formData = new FormData();
-
-    // 1. 이미지 파일을 먼저 추가합니다.
-    if (form.image && form.image.startsWith('file://')) {
-        const filename = form.image.split('/').pop();
-        formData.append('imageFile', { 
-            uri: form.image,
-            name: filename,
-            type: 'image/jpeg', // ✅ 가장 안전한 타입 유지
-        });
-    }
-
-    // ⭐️⭐️ 백엔드 String 파라미터에 맞추어 DTO를 순수 JSON 문자열로 전송 ⭐️⭐️
-    // 백엔드는 이 문자열을 받아 ObjectMapper로 수동 파싱합니다.
-    formData.append('dto', JSON.stringify(plantDto)); 
-
     try {
-        // ⭐️⭐️ fetch로 복구: axios 문제 우회 ⭐️⭐️
+        // 4. fetch를 사용하여 JSON Body로 전송합니다.
         const response = await fetch(`${API_BASE_URL}/plants`, {
             method: 'POST',
-            headers: { 'Authorization': `Bearer ${token}` }, // Content-Type은 RN이 자동으로 설정
-            body: formData,
+            headers: { 
+                'Authorization': `Bearer ${token}`, 
+                // 💡 Content-Type을 'application/json'으로 명시합니다.
+                'Content-Type': 'application/json' 
+            }, 
+            body: JSON.stringify(plantDto), // 💡 DTO 전체를 JSON 문자열로 전송
         });
 
         if (!response.ok) {
             const errorText = await response.text();
             console.error(`서버 응답 오류 (HTTP ${response.status}):`, errorText);
             
-            // 오류 발생 시 서버 로그 확인 메시지를 명확히 전달
             Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: HTTP ${response.status}. 서버 로그를 확인하세요.`); 
             throw new Error(`서버 응답 오류 (HTTP ${response.status})`);
         }
         
-        // 응답 본문 처리 (무응답 방지)
-        try { await response.json(); } catch (e) { /* 본문 무시 */ }
+        // 응답 본문 처리
+        try { await response.json(); } catch (e) { /* 본문이 없을 수 있음 */ }
 
         Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
         
@@ -238,7 +255,6 @@ const handlePlantSubmit = useCallback(async () => {
         await loadPlantData(); 
 
     } catch (e) {
-        // fetch는 catch 블록에서 HTTP 상태 코드를 직접 알 수 없습니다.
         console.error(`식물 등록/수정 실패:`, e);
         Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: ${e.message}`);
     }
