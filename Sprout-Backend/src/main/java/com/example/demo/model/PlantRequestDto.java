@@ -11,31 +11,30 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PlantRequestDto {
-    // ✅ ID 필드 추가: 수정 시 필수적으로 사용됩니다.
+
     private Long id;
 
     private String name;
 
-    @JsonProperty("image_url")
+    // ⭐️⭐️ 수정: JSON 필드 이름을 명시적으로 매핑하여 400 오류 해결 ⭐️⭐️
+
+    @JsonProperty("image_url") // ⬅️ 기존 매핑 유지
     private String imageUrl;
 
-    @JsonProperty("water_cycle_days")
+    @JsonProperty("waterCycleDays") // 💡 수정: "waterCycleDays" 필드를 인식하도록 명시
     private int waterCycleDays;
 
-    @JsonProperty("water_cycle_code")
+    @JsonProperty("waterCycleCode") // 💡 수정: 이 필드도 카멜케이스로 명시
     private int waterCycleCode;
 
-    @JsonProperty("light_exposure_code")
+    @JsonProperty("lightExposureCode") // 💡 수정: 이 필드도 카멜케이스로 명시
     private int lightExposureCode;
 
-    // ⭐️⭐️ Base64 이미지 전송을 위해 추가된 필드 ⭐️⭐️
+    // ⭐️⭐️ Base64 이미지 전송 필드 (추가된 부분) ⭐️⭐️
 
-    // 💡 Base64 인코딩된 이미지 문자열을 저장합니다.
     private String base64Image;
 
-    // 💡 이미지의 원본 파일 이름 (서버에서 확장자 추출에 사용)
     private String fileName;
 
-    // 💡 이미지의 MIME 타입 (예: image/jpeg)
     private String fileType;
 }
