@@ -459,8 +459,8 @@ const handlePlantSubmit = useCallback(async () => {
         return (
             <TouchableOpacity onPress={() => openDetailModal(item)} style={styles.card}>
                 <View style={styles.infoContainer}>
-                    <Image source={{ uri: fullImageUrl }} style={styles.imagePlaceholder} /> {/* ✅✅ 수정 */}
-                    <Text style={styles.name}>{item.name}</Text>
+                    <Image source={{ uri: fullImageUrl }} style={styles.imagePlaceholder} /> 
+                <Text style={styles.name}>{item.name}</Text>
                 </View>
                 <View style={styles.iconsContainer}>
                     <Image source={waterLevels.find(w => w.id === item.water)?.on} style={styles.icon} />
