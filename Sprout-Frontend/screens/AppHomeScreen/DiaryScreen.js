@@ -72,6 +72,11 @@ export default function DiaryScreen() {
     const [showModal, setShowModal] = useState(false);
     const [showOptions, setShowOptions] = useState(false);
     const [isEditing, setIsEditing] = useState(false);
+    // ✅ 아래 2줄 추가
+    const [calendarVisible, setCalendarVisible] = useState(false);
+    const [isCalendarExpanded, setIsCalendarExpanded] = useState(true); // 캘린더 확장/축소 상태
+    const [lastCalendarTap, setLastCalendarTap] = useState(0); // 더블 탭 감지를 위한 마지막 탭 시간
+
     const [lastTappedDate, setLastTappedDate] = useState(null);
     const [lastTappedTime, setLastTappedTime] = useState(0);
 
@@ -171,93 +176,93 @@ export default function DiaryScreen() {
     };
 
     // ✅ 식물 등록: handlePlantSubmit 함수 (Base64 방식으로 수정됨)
-const handlePlantSubmit = useCallback(async () => {
-    
-    const token = await getAuthToken();
-    if (!token) {
-        Alert.alert("인증 오류", "로그인이 필요합니다.");
-        return;
-    }
-    
-    // 1. 유효성 검사 (이미지 포함 필수)
-    if (!form.name || !form.water || !form.sun || !form.image) {
-        Alert.alert('알림', '모든 정보를 입력해주세요! (사진 포함)');
-        return;
-    }
+    const handlePlantSubmit = useCallback(async () => {
 
-    let base64Image = null;
-    let filename = null;
-    let fileType = null;
-
-    // 2. 이미지가 로컬 파일인 경우 Base64로 인코딩
-    if (form.image && form.image.startsWith('file://')) {
-        try {
-            // 💡 FileSystem을 사용하여 이미지 URI를 Base64 문자열로 변환합니다.
-            base64Image = await FileSystem.readAsStringAsync(form.image, {
-                encoding: FileSystem.EncodingType.Base64,
-            });
-            // 파일명과 타입 추출 (백엔드에서 사용될 수 있음)
-            filename = form.image.split('/').pop();
-            // 파일 확장자에 따라 동적으로 type을 설정할 수 있지만, 여기서는 안전하게 jpeg로 가정
-            fileType = 'image/jpeg'; 
-        } catch (e) {
-            console.error("Base64 인코딩 실패:", e);
-            Alert.alert("오류", "이미지를 처리하는 데 실패했습니다.");
+        const token = await getAuthToken();
+        if (!token) {
+            Alert.alert("인증 오류", "로그인이 필요합니다.");
             return;
         }
-    }
 
-    // 3. JSON DTO 객체 생성 (Base64 데이터 포함)
-    // 이 객체가 fetch의 body로 JSON 형태로 전송됩니다.
-    const plantDto = {
-        id: form.id,
-        name: form.name,
-        waterCycleDays: form.wateringInterval || 0,
-        waterCycleCode: waterIdToCode(form.water),
-        lightExposureCode: sunIdToCode(form.sun),
-        // 수정 시 기존 URL은 imageUrl에 유지 (새 파일 등록 시에는 null)
-        imageUrl: (form.image && !form.image.startsWith('file://')) ? form.image : null, 
-        
-        // 💡💡 Base64 전송을 위한 3가지 필드 추가 💡💡
-        base64Image: base64Image, 
-        fileName: filename,
-        fileType: fileType
-    };
-
-    try {
-        // 4. fetch를 사용하여 JSON Body로 전송합니다.
-        const response = await fetch(`${API_BASE_URL}/plants`, {
-            method: 'POST',
-            headers: { 
-                'Authorization': `Bearer ${token}`, 
-                // 💡 Content-Type을 'application/json'으로 명시합니다.
-                'Content-Type': 'application/json' 
-            }, 
-            body: JSON.stringify(plantDto), // 💡 DTO 전체를 JSON 문자열로 전송
-        });
-
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error(`서버 응답 오류 (HTTP ${response.status}):`, errorText);
-            
-            Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: HTTP ${response.status}. 서버 로그를 확인하세요.`); 
-            throw new Error(`서버 응답 오류 (HTTP ${response.status})`);
+        // 1. 유효성 검사 (이미지 포함 필수)
+        if (!form.name || !form.water || !form.sun || !form.image) {
+            Alert.alert('알림', '모든 정보를 입력해주세요! (사진 포함)');
+            return;
         }
-        
-        // 응답 본문 처리
-        try { await response.json(); } catch (e) { /* 본문이 없을 수 있음 */ }
 
-        Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
-        
-        setModalVisible(false);
-        resetForm();
-        await loadPlantData(); 
+        let base64Image = null;
+        let filename = null;
+        let fileType = null;
 
-    } catch (e) {
-        console.error(`식물 등록/수정 실패:`, e);
-        Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: ${e.message}`);
-    }
-}, [form]);
+        // 2. 이미지가 로컬 파일인 경우 Base64로 인코딩
+        if (form.image && form.image.startsWith('file://')) {
+            try {
+                // 💡 FileSystem을 사용하여 이미지 URI를 Base64 문자열로 변환합니다.
+                base64Image = await FileSystem.readAsStringAsync(form.image, {
+                    encoding: FileSystem.EncodingType.Base64,
+                });
+                // 파일명과 타입 추출 (백엔드에서 사용될 수 있음)
+                filename = form.image.split('/').pop();
+                // 파일 확장자에 따라 동적으로 type을 설정할 수 있지만, 여기서는 안전하게 jpeg로 가정
+                fileType = 'image/jpeg';
+            } catch (e) {
+                console.error("Base64 인코딩 실패:", e);
+                Alert.alert("오류", "이미지를 처리하는 데 실패했습니다.");
+                return;
+            }
+        }
+
+        // 3. JSON DTO 객체 생성 (Base64 데이터 포함)
+        // 이 객체가 fetch의 body로 JSON 형태로 전송됩니다.
+        const plantDto = {
+            id: form.id,
+            name: form.name,
+            waterCycleDays: form.wateringInterval || 0,
+            waterCycleCode: waterIdToCode(form.water),
+            lightExposureCode: sunIdToCode(form.sun),
+            // 수정 시 기존 URL은 imageUrl에 유지 (새 파일 등록 시에는 null)
+            imageUrl: (form.image && !form.image.startsWith('file://')) ? form.image : null,
+
+            // 💡💡 Base64 전송을 위한 3가지 필드 추가 💡💡
+            base64Image: base64Image,
+            fileName: filename,
+            fileType: fileType
+        };
+
+        try {
+            // 4. fetch를 사용하여 JSON Body로 전송합니다.
+            const response = await fetch(`${API_BASE_URL}/plants`, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    // 💡 Content-Type을 'application/json'으로 명시합니다.
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(plantDto), // 💡 DTO 전체를 JSON 문자열로 전송
+            });
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                console.error(`서버 응답 오류 (HTTP ${response.status}):`, errorText);
+
+                Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: HTTP ${response.status}. 서버 로그를 확인하세요.`);
+                throw new Error(`서버 응답 오류 (HTTP ${response.status})`);
+            }
+
+            // 응답 본문 처리
+            try { await response.json(); } catch (e) { /* 본문이 없을 수 있음 */ }
+
+            Alert.alert('성공', `식물 정보가 성공적으로 ${form.id ? '수정' : '등록'}되었습니다.`);
+
+            setModalVisible(false);
+            resetForm();
+            await loadPlantData();
+
+        } catch (e) {
+            console.error(`식물 등록/수정 실패:`, e);
+            Alert.alert("요청 실패", `등록 중 오류가 발생했습니다: ${e.message}`);
+        }
+    }, [form]);
 
     // 앱 시작 및 화면 포커스 시 데이터 로딩
     useEffect(() => {
@@ -340,7 +345,7 @@ const handlePlantSubmit = useCallback(async () => {
 
             setShowModal(false);
             // 메모 저장 성공 알림 추가
-            Alert.alert('성공', '메모가 저장되었습니다.'); 
+            Alert.alert('성공', '메모가 저장되었습니다.');
         } catch (e) {
             Alert.alert('오류', '메모 저장 중 오류가 발생했습니다.');
         }
@@ -350,6 +355,9 @@ const handlePlantSubmit = useCallback(async () => {
     const renderDayComponent = ({ date, state }) => {
         const dateStr = date.dateString;
         const hasMemo = memos[dateStr] !== undefined && memos[dateStr].trim() !== '';
+
+        // ✅ 'hasMemo' 조건에 따라 글자 색상을 결정하는 로직 추가
+        const textColor = hasMemo ? 'white' : (state === 'disabled' ? '#d9e1e8' : '#2d4150');
 
         return (
             <TouchableOpacity onPress={() => onDayPress(date)}>
@@ -369,13 +377,18 @@ const handlePlantSubmit = useCallback(async () => {
                     )}
                     {/* ✅ 수정: 오늘 날짜 스타일과 일반 날짜 스타일을 분리해서 적용 */}
                     {state === 'today' ? (
-                        <View style={{...styles.todayContainer, zIndex: 1}}>
-                            <Text style={styles.todayText}>{date.day}</Text>
+                        <View style={{ ...styles.todayContainer, zIndex: 1 }}>
+                            {/* ✅ 메모가 있을 경우 오늘 날짜도 흰색으로 변경 */}
+                            <Text style={[styles.todayText, hasMemo && { color: 'white' }]}>
+                                {date.day}
+                            </Text>
                         </View>
                     ) : (
                         <Text style={{
-                            color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
+                            color: textColor, // ✅ 위에서 계산된 textColor 변수 적용
                             fontWeight: 'normal',
+                            // ✅ zIndex 추가: sprout 이미지 위에 숫자가 보이도록 함
+                            zIndex: 3,
                         }}>
                             {date.day}
                         </Text>
@@ -452,6 +465,17 @@ const handlePlantSubmit = useCallback(async () => {
         ]);
     };
 
+    // ✅ 아래 함수 전체 추가
+    const handleCalendarDoubleTap = () => {
+        const now = Date.now();
+        const DOUBLE_TAP_DELAY = 300; // 300ms 안에 두 번 탭하면 더블 탭으로 인식
+
+        if (now - lastCalendarTap < DOUBLE_TAP_DELAY) {
+            setIsCalendarExpanded(prevState => !prevState); // 상태를 반전 (접기/펼치기)
+        }
+        setLastCalendarTap(now);
+    };
+
     const renderItem = useCallback(({ item }) => {
         // ⭐️⭐️ 수정: DB 경로와 API_BASE_URL을 결합하여 전체 URL 생성 ⭐️⭐️
         const fullImageUrl = item.image ? `${API_BASE_URL}${item.image}` : null; // ✅✅ 수정
@@ -459,8 +483,8 @@ const handlePlantSubmit = useCallback(async () => {
         return (
             <TouchableOpacity onPress={() => openDetailModal(item)} style={styles.card}>
                 <View style={styles.infoContainer}>
-                    <Image source={{ uri: fullImageUrl }} style={styles.imagePlaceholder} /> 
-                <Text style={styles.name}>{item.name}</Text>
+                    <Image source={{ uri: fullImageUrl }} style={styles.imagePlaceholder} />
+                    <Text style={styles.name}>{item.name}</Text>
                 </View>
                 <View style={styles.iconsContainer}>
                     <Image source={waterLevels.find(w => w.id === item.water)?.on} style={styles.icon} />
@@ -483,60 +507,89 @@ const handlePlantSubmit = useCallback(async () => {
                 </TouchableOpacity>
             </View>
 
-            {/* Calendar */}
-            <View style={styles.calendarContainer}>
-                <Calendar
-                    onDayPress={onDayPress}
-                    theme={{
-                        monthTextColor: '#344221',
-                        arrowColor: '#68876A',
-                        textSectionTitleColor: '#344221',
-                        todayTextColor: '#FFA726',
-                        selectedDayBackgroundColor: '#405623',
-                        selectedDayTextColor: '#ffffff',
-                        dayTextColor: '#2d4150',
-                        textMonthFontWeight: 'bold',
-                        textDayFontSize: 16,
-                    }}
-                    dayComponent={({ date, state }) => {
-                        const dateKey = date.dateString;
-                        const hasMemo = memos[dateKey] !== undefined && memos[dateKey].trim() !== '';
 
-                        return (
-                            <TouchableOpacity onPress={() => onDayPress(date)}>
-                                <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
-                                    {/* ✅ 수정: hasMemo 조건을 여기에 통합 */}
-                                    {hasMemo && (
-                                        <Image
-                                            source={require('../../assets/sprout.png')}
-                                            style={{
-                                                position: 'absolute',
-                                                width: 30,
-                                                height: 30,
-                                                opacity: 0.8,
-                                                zIndex: 2, // 이모티콘이 위로 올라오도록 z-index 설정
-                                            }}
-                                        />
-                                    )}
-                                    {/* ✅ 수정: 오늘 날짜 스타일과 일반 날짜 스타일을 분리해서 적용 */}
-                                    {state === 'today' ? (
-                                        <View style={{ ...styles.todayContainer, zIndex: 1 }}>
-                                            <Text style={styles.todayText}>{date.day}</Text>
-                                        </View>
-                                    ) : (
-                                        <Text style={{
-                                            color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
-                                            fontWeight: 'normal',
-                                        }}>
-                                            {date.day}
-                                        </Text>
-                                    )}
-                                </View>
-                            </TouchableOpacity>
-                        );
-                    }}
-                />
-            </View>
+            {/* Calendar */}
+            {/* ✅ TouchableWithoutFeedback으로 전체를 감싸서 탭 이벤트를 감지합니다. */}
+            <TouchableWithoutFeedback onPress={handleCalendarDoubleTap}>
+                <View style={styles.calendarContainer}>
+                    {isCalendarExpanded ? (
+                        // 💡 텍스트와 캘린더를 함께 묶기 위한 View 추가
+                        <View>
+                            {/* 💡 안내 문구 Text 추가 */}
+                            <Text style={styles.calendarInfoText}>
+                                * 두번 터치하여 접기
+                            </Text>
+                            <Calendar
+                                monthFormat={'yyyy년 MM월'} // ✅ 이 prop을 추가하세요.
+                                onDayPress={onDayPress}
+                                theme={{
+                                    monthTextColor: '#344221',
+                                    arrowColor: '#68876A',
+                                    textSectionTitleColor: '#344221',
+                                    todayTextColor: '#FFA726',
+                                    selectedDayBackgroundColor: '#405623',
+                                    selectedDayTextColor: '#ffffff',
+                                    dayTextColor: '#2d4150',
+                                    textMonthFontWeight: 'bold',
+                                    textDayFontSize: 16,
+                                }}
+                                dayComponent={({ date, state }) => {
+                                    const dateKey = date.dateString;
+                                    const hasMemo = memos[dateKey] !== undefined && memos[dateKey].trim() !== '';
+
+                                    return (
+                                        <TouchableOpacity onPress={() => onDayPress(date)}>
+                                            <View style={{ width: 36, height: 36, alignItems: 'center', justifyContent: 'center' }}>
+                                                {hasMemo && (
+                                                    <Image
+                                                        source={require('../../assets/sprout.png')}
+                                                        style={{
+                                                            position: 'absolute',
+                                                            width: 30,
+                                                            height: 30,
+                                                            opacity: 0.8,
+                                                            zIndex: 2,
+                                                        }}
+                                                    />
+                                                )}
+                                                {state === 'today' ? (
+                                                    <View style={{ ...styles.todayContainer, zIndex: 1 }}>
+                                                        <Text style={styles.todayText}>{date.day}</Text>
+                                                    </View>
+                                                ) : (
+                                                    <Text style={{
+                                                        color: state === 'disabled' ? '#d9e1e8' : '#2d4150',
+                                                        fontWeight: 'normal',
+                                                    }}>
+                                                        {date.day}
+                                                    </Text>
+                                                )}
+                                            </View>
+                                        </TouchableOpacity>
+                                    );
+                                }}
+                            />
+                        </View>
+                    ) : (
+                        // ✅ isCalendarExpanded가 false일 때, 새로 만든 축소된 뷰를 보여줍니다.
+                        <View style={styles.collapsedCalendar}>
+                            {/* diary.png 이미지 추가 */}
+                            <Image
+                                source={require('../../assets/diary.png')} // assets 폴더 내 경로에 맞게 수정해주세요
+                                style={styles.collapsedCalendarIcon} // 아이콘 스타일 적용
+                            />
+                            <View style={styles.textContainer}>
+                                <Text style={styles.collapsedCalendarText}>
+                                    {format(new Date(), 'yyyy년 MM월 dd일')}
+                                </Text>
+                                <Text style={styles.calendarInfoText}>
+                                    * 두번 터치하여 열기
+                                </Text>
+                            </View>
+                        </View>
+                    )}
+                </View>
+            </TouchableWithoutFeedback>
 
             {/* Memo Modal */}
             <Modal visible={showModal} transparent={true} animationType="slide" onRequestClose={() => setShowModal(false)}>

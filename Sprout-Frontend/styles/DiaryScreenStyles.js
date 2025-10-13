@@ -15,7 +15,9 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(90, 116, 68, 0.8)',
     paddingHorizontal: 20,
     paddingVertical: 20,
-    borderRadius: 60,
+    borderRadius: 30,
+    borderBottomLeftRadius: 5,
+    borderBottomRightRadius: 5,
     // 그림자 효과
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -45,15 +47,19 @@ const styles = StyleSheet.create({
   },
 
   card: {
+    
     backgroundColor: 'white', 
     borderRadius: 50, 
     padding: 20,
     marginVertical: 12, 
+    width: '97%', 
+    alignSelf: 'center',
     flexDirection: 'row',
     alignItems: 'center'
   },
 
   infoContainer: {
+    alignItems: 'center',
     flexDirection: 'row', 
     alignItems: 'center'
   },
@@ -95,11 +101,10 @@ const styles = StyleSheet.create({
 
   modalContent: {
     width: 350, // 너비를 적당히 조절
-    padding: 25, // 패딩을 넉넉하게 설정
+    padding: 20, // 패딩을 넉넉하게 설정
     // 앱의 메인 색상인 녹색 계열의 연한 톤으로 변경
     backgroundColor: '#ffffff',
     borderRadius: 40, // 둥근 모서리로 부드러운 느낌
-    top: 130, // 상단 고정 대신 중앙 정렬을 위해 'top' 속성 제거
     // ✅ 모서리에만 깊이감을 주는 세련된 그림자 스타일 (iOS)
     shadowColor: '#000',
     shadowOffset: { width: 4, height: 4 }, // 수평/수직으로 살짝 이동
@@ -350,12 +355,16 @@ const styles = StyleSheet.create({
 
   calendarContainer: {
     backgroundColor: '#ffffff',     // 다른 카드들과 동일하게 흰색 배경
-    borderRadius: 30,               // ✅ 앱의 다른 요소처럼 매우 둥글게
-    marginHorizontal: 20,
-    paddingVertical: 20,            // ✅ 상하 여백을 paddingVertical로 조정
-    paddingHorizontal: 5,           // ✅ 좌우 여백을 paddingHorizontal로 조정
+    borderRadius: 50,               // ✅ 앱의 다른 요소처럼 매우 둥글게
+    borderTopRightRadius: 0,   // 오른쪽 위 모서리를 더 둥글게
+    borderTopLeftRadius: 0, // 왼쪽 아래 모서리를 더 둥글게
+    borderBottomLeftRadius: 30,
+    borderBottomRightRadius: 30, // 오른쪽 아래 모서리는 각지게
+    marginHorizontal: 21,
+    paddingVertical: 18,            // ✅ 상하 여백을 paddingVertical로 조정
+    paddingHorizontal: 10,           // ✅ 좌우 여백을 paddingHorizontal로 조정
     marginBottom: 10,               // 아래 식물 리스트와의 간격
-
+    marginTop: -24,
     // 그림자 효과 (Android)
     elevation: 3,
 
@@ -381,13 +390,14 @@ const styles = StyleSheet.create({
   },
   plantListContainer: {
     flex: 1,
-    marginHorizontal: 20,
+    width: '100%',
+    // paddingHorizontal: ,           // 또는 '100%'로 해도 됨
+    alignSelf: 'center',    // 중앙 정렬로 좌우 여백 동일하게
     paddingRight: 15,
     paddingLeft: 15,
     paddingBottom: 110,
-    // 텍스트를 중앙에 위치시키기 위해 추가된 속성들
-    justifyContent: 'center', // 수직 중앙 정렬
-    alignItems: 'center',     // 수평 중앙 정렬
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   emptyListText: {
@@ -605,6 +615,48 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#333',
   },
+
+  // ✅ 아래 calendarInfoText 스타일 추가
+calendarInfoText: {
+  fontSize: 13,
+  color: '#aaa',        // 연한 회색
+  textAlign: 'right',   // 텍스트를 중앙 정렬
+  marginRight: 15,    // 캘린더 우측 끝과의 간격
+  marginBottom: -2,      // 캘린더와의 간격
+},
+
+  // ✅ 아래 스타일 2개 추가
+collapsedCalendarIcon: {
+  width: 55, // 크기를 텍스트와 어울리게 조절
+  height: 55,
+  marginRight: 30, // 텍스트와의 가로 간격을 위해 marginRight 사용
+  resizeMode: 'contain',
+  tintColor: '#475c2aff', // 아이콘 색상을 앱 메인 색상과 통일
+},
+collapsedCalendar: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center', // ⬅️ 중앙 정렬로 변경
+  // paddingVertical: 2,
+  paddingHorizontal: 10,
+  paddingLeft: 10,
+  paddingRight: 50,
+  backgroundColor: '#ffffff', // 다른 카드들과 동일하게 흰색 배경
+  borderRadius: 30,  
+  marginHorizontal: 20,
+  marginBottom: 2,           // 아래 식물 리스트와의 간격
+},
+collapsedCalendarText: {
+  fontSize: 20,
+  fontWeight: '550',
+  color: '#344221', // 앱의 메인 색상과 통일
+},
+// ✅ 아래 새로운 스타일 추가
+
+// ✅ 아래 textContainer 스타일 추가
+textContainer: {
+  alignItems: 'center', // 텍스트들을 중앙 정렬
+},
 });
 
 export default styles;
