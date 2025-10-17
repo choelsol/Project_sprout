@@ -7,6 +7,7 @@
 #include <Adafruit_NeoPixel.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
+#include "frames.h" // 모든 프레임 헤더를 한 번에 포함
 
 // --- 기본 설정 ---
 const char* AP_SSID = "ESP32_Setup";
@@ -47,6 +48,17 @@ void printPublicIP();
 void checkServerForCommand(); // 서버에 명령을 확인하는 함수 선언
 void drawHappyFace();
 void drawSadFace();
+void playGifAnimation(); // GIF 애니메이션 함수 추가
+
+// 프레임 배열 선언
+const uint16_t* frames[60] = {
+  frame01, frame02, frame03, frame04, frame05, frame06, frame07, frame08, frame09, frame10,
+  frame11, frame12, frame13, frame14, frame15, frame16, frame17, frame18, frame19, frame20,
+  frame21, frame22, frame23, frame24, frame25, frame26, frame27, frame28, frame29, frame30,
+  frame31, frame32, frame33, frame34, frame35, frame36, frame37, frame38, frame39, frame40,
+  frame41, frame42, frame43, frame44, frame45, frame46, frame47, frame48, frame49, frame50,
+  frame51, frame52, frame53, frame54, frame55, frame56, frame57, frame58, frame59, frame60
+};
 
 // --- setup 및 loop 함수 ---
 void setup() {
@@ -225,7 +237,8 @@ void connectToWiFi(const char* ssid, const char* password) {
     Serial.println("\n✅ 연결 성공!");
     Serial.print("IP 주소 (사설): ");
     Serial.println(WiFi.localIP());
-    printPublicIP(); // 공인 IP 조회 함수 호출
+    printPublicIP();
+    playGifAnimation(); // GIF 애니메이션 한 번 실행
   } else {
     Serial.println("\n❌ 연결 실패. 설정 모드로 돌아갑니다.");
     WiFi.disconnect(true);
@@ -303,4 +316,12 @@ void drawSadFace() {
   tft.drawPixel(97, 82, ST77XX_WHITE);
   tft.drawPixel(98, 83, ST77XX_WHITE);
   tft.drawPixel(99, 84, ST77XX_WHITE);
+}
+
+// GIF 애니메이션 함수
+void playGifAnimation() {
+  for (int i = 0; i < 60; i++) {
+    tft.pushColors((uint16_t*)frames[i], 128 * 160);
+    delay(50); // 프레임 간 딜레이(ms), 필요에 따라 조절
+  }
 }
