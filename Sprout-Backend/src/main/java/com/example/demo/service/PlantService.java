@@ -129,27 +129,31 @@ public class PlantService {
         return plantRepository.save(newPlant);
     }
 
-    // ⭐️⭐️ 수정: MultipartFile 대신 byte[]와 파일명을 받도록 변경 ⭐️⭐️
+    // ⭐️⭐️ 수정된 saveImageFile 메서드 ⭐️⭐️
     private String saveImageFile(byte[] imageBytes, String originalFilename) throws IOException {
-        String uploadDir = "src/main/resources/static/images/";
+        // 💡 변경: 프로젝트 외부의 실제 저장 경로 (운영 시에는 절대 경로 사용 권장: 예: /var/data/plant-images/)
+        // 개발 테스트를 위해 프로젝트 루트 폴더에 'uploaded_plant_images' 폴더를 생성하도록 설정
+        String uploadDir = "uploaded_plant_images/";
         Path uploadPath = Paths.get(uploadDir);
 
         if (!Files.exists(uploadPath)) {
+            // 디렉토리가 없으면 생성합니다.
             Files.createDirectories(uploadPath);
         }
 
-        // String originalFilename = imageFile.getOriginalFilename(); // ❌ MultipartFile 제거
         String fileExtension = "";
         if (originalFilename != null && originalFilename.contains(".")) {
             fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
         }
+        // UUID를 사용해 고유한 파일명 생성 (파일명이 중복되어 캐싱 문제를 일으킬 가능성을 줄임)
         String uniqueFilename = UUID.randomUUID().toString() + fileExtension;
 
         Path filePath = uploadPath.resolve(uniqueFilename);
 
-        // 💡 바이트 배열을 파일 시스템에 직접 복사
+        // 바이트 배열을 파일 시스템에 직접 복사
         Files.write(filePath, imageBytes);
 
+        // 💡 URL 반환: SecurityConfig에서 이 URL 경로(/images/)를 실제 파일 시스템 경로와 매핑합니다.
         return "/images/" + uniqueFilename;
     }
 

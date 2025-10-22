@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
 
     cardButton2: {
         width: '100%',
-        height: height * 0.102, 
+        height: height * 0.106, 
         backgroundColor: '#FFFFFF',
         borderRadius: 25,
         borderWidth: 1,

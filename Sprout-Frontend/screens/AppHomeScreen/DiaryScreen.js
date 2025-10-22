@@ -478,7 +478,16 @@ export default function DiaryScreen() {
 
     const renderItem = useCallback(({ item }) => {
         // ⭐️⭐️ 수정: DB 경로와 API_BASE_URL을 결합하여 전체 URL 생성 ⭐️⭐️
-        const fullImageUrl = item.image ? `${API_BASE_URL}${item.image}` : null; // ✅✅ 수정
+        const imageUrlPath = item.image; 
+        
+        // 💡 캐시 무효화를 위해 현재 시간을 쿼리 파라미터로 추가
+        const cacheBuster = Date.now();
+        
+        // 쿼리 파라미터가 추가된 완전한 URL 생성
+        const fullImageUrl = imageUrlPath 
+            ? `${API_BASE_URL}${imageUrlPath}?v=${cacheBuster}` 
+            : null; 
+
 
         return (
             <TouchableOpacity onPress={() => openDetailModal(item)} style={styles.card}>
@@ -729,9 +738,13 @@ export default function DiaryScreen() {
                             </View>
                         )}
 
-                        {/* ⭐️⭐️ 수정된 부분: selectedPlant?.image URL 완성 ⭐️⭐️ */}
+                        {/* ⭐️⭐️ 수정된 부분: selectedPlant?.image URL 완성 및 캐시 무효화 ⭐️⭐️ */}
                         <Image
-                            source={{ uri: selectedPlant?.image ? `${API_BASE_URL}${selectedPlant.image}` : undefined }} // ✅✅ 수정
+                            source={{ 
+                                uri: selectedPlant?.image 
+                                    ? `${API_BASE_URL}${selectedPlant.image}?v=${Date.now()}` // 💡 여기도 수정!
+                                    : undefined 
+                            }} 
                             style={styles.detailImage}
                         />
 
