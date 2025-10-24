@@ -129,15 +129,13 @@ public class PlantService {
         return plantRepository.save(newPlant);
     }
 
-    // ⭐️⭐️ 수정된 saveImageFile 메서드 ⭐️⭐️
     private String saveImageFile(byte[] imageBytes, String originalFilename) throws IOException {
-        // 💡 변경: 프로젝트 외부의 실제 저장 경로 (운영 시에는 절대 경로 사용 권장: 예: /var/data/plant-images/)
-        // 개발 테스트를 위해 프로젝트 루트 폴더에 'uploaded_plant_images' 폴더를 생성하도록 설정
-        String uploadDir = "uploaded_plant_images/";
+        // 💡 AWS 환경에 맞춰 절대 경로를 사용합니다.
+        String uploadDir = "/home/ubuntu/plant_images/";
         Path uploadPath = Paths.get(uploadDir);
 
         if (!Files.exists(uploadPath)) {
-            // 디렉토리가 없으면 생성합니다.
+            // 이 코드가 실행되기 전에 서버에서 폴더와 권한을 수동 설정하는 것이 더 안전합니다.
             Files.createDirectories(uploadPath);
         }
 
@@ -145,7 +143,6 @@ public class PlantService {
         if (originalFilename != null && originalFilename.contains(".")) {
             fileExtension = originalFilename.substring(originalFilename.lastIndexOf("."));
         }
-        // UUID를 사용해 고유한 파일명 생성 (파일명이 중복되어 캐싱 문제를 일으킬 가능성을 줄임)
         String uniqueFilename = UUID.randomUUID().toString() + fileExtension;
 
         Path filePath = uploadPath.resolve(uniqueFilename);
@@ -153,10 +150,9 @@ public class PlantService {
         // 바이트 배열을 파일 시스템에 직접 복사
         Files.write(filePath, imageBytes);
 
-        // 💡 URL 반환: SecurityConfig에서 이 URL 경로(/images/)를 실제 파일 시스템 경로와 매핑합니다.
+        // 💡 URL 반환은 /images/ 로 유지 (SecurityConfig와 매핑)
         return "/images/" + uniqueFilename;
     }
-
 
     public List<Plant> getPlantsByUser(User user) {
         return plantRepository.findByUserId(user.getId());

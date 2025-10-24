@@ -11,17 +11,16 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
-// 💡 WebMvcConfigurer 관련 import 추가
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 
-import java.nio.file.Paths; // 💡 Paths import 추가
+import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 
 @Configuration
-// 💡 WebMvcConfigurer를 구현하여 Resource Handler 기능을 추가합니다.
-public class SecurityConfig implements WebMvcConfigurer {
+// ❌ 수정: implements WebMvcConfigurer 제거. @Bean으로 등록하여 충돌을 방지합니다.
+public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtFilter;
 
@@ -29,21 +28,23 @@ public class SecurityConfig implements WebMvcConfigurer {
         this.jwtFilter = jwtFilter;
     }
 
-    // ⭐️⭐️ 핵심 수정 1: Resource Handler 설정 추가 ⭐️⭐️
-    // PlantService에서 저장한 경로(uploaded_plant_images/)와 URL 경로(/images/**)를 매핑합니다.
-    @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        // 현재 실행 디렉토리의 절대 경로를 가져와서 'uploaded_plant_images' 폴더와 연결
-        String rootPath = Paths.get("").toAbsolutePath().toString();
+    // ⭐️⭐️ 핵심 수정 1: Resource Handler를 등록하는 @Bean 메서드 추가 ⭐️⭐️
+    // AWS 환경의 절대 경로(/home/ubuntu/plant_images/)를 매핑합니다.
+    @Bean
+    public WebMvcConfigurer webMvcConfigurer() {
+        return new WebMvcConfigurer() {
+            @Override
+            public void addResourceHandlers(ResourceHandlerRegistry registry) {
+                // 💡 AWS 서버의 절대 경로를 사용합니다. PlantService에서도 이 경로를 사용해야 합니다.
+                String absolutePath = "file:///home/ubuntu/plant_images/";
 
-        // 파일 시스템 경로를 URI 형식으로 변환 (Windows/Linux 호환성)
-        String externalFilePath = Paths.get(rootPath, "uploaded_plant_images").toUri().toString();
+                // 클라이언트의 /images/** 요청을 절대 경로로 매핑합니다.
+                registry.addResourceHandler("/images/**")
+                        .addResourceLocations(absolutePath);
 
-        // 클라이언트의 /images/** 요청을 실제 파일 시스템 경로로 매핑합니다.
-        registry.addResourceHandler("/images/**")
-                .addResourceLocations(externalFilePath);
-
-        System.out.println("✅ [Resource Handler] 이미지 서빙 경로 등록 완료: " + externalFilePath);
+                System.out.println("✅ [Resource Handler Bean] 이미지 서빙 경로 등록 완료: " + absolutePath);
+            }
+        };
     }
 
 // --------------------------------------------------------------------------------------------------
@@ -68,7 +69,7 @@ public class SecurityConfig implements WebMvcConfigurer {
                                 "/plants/recommendations",  // 식물 추천 경로 임시 허용
                                 "/error",                   // 비밀번호 찾기
                                 "/favicon.ico" ,            // 파비콘
-                                "/images/**"                // 이미지 경로 허용 (이미 있었음)
+                                "/images/**"                // 이미지 경로 허용
                         ).permitAll()
 
                         // 그 외 모든 요청은 인증 필요
