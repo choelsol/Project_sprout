@@ -645,7 +645,16 @@ export default function DiaryScreen() {
                         <Text style={styles.modalTitle}>{isEditing ? '식물 정보 수정' : '새 식물 등록'}</Text>
                         <TouchableOpacity onPress={pickImage} style={styles.imageTouchable}>
                             {form.image ?
-                                <Image source={{ uri: form.image }} style={styles.imagePreview} /> :
+                                // ⭐️⭐️ 수정된 부분: 서버 URL일 때 캐시 무효화 쿼리 추가 ⭐️⭐️
+                                <Image 
+                                    source={{ 
+                                        // form.image가 http://로 시작하지 않고 /images/... 경로일 때 API_BASE_URL을 붙여야 함
+                                        uri: form.image.startsWith('file://') || form.image.startsWith('data:') 
+                                            ? form.image 
+                                            : `${API_BASE_URL}${form.image}?v=${Date.now()}` // 💡 서버 URL에 캐시 무효화 적용
+                                    }} 
+                                    style={styles.imagePreview} 
+                                /> :
                                 <View style={styles.imageButton}>
                                     <Ionicons name="image" size={24} color="white" />
                                     <Text style={styles.imageButtonText}>식물 사진</Text>
