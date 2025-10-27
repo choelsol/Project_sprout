@@ -12,7 +12,7 @@ import {
 import * as ImagePicker from 'expo-image-picker';
 import axios from 'axios';
 
-const PLANT_ID_API_KEY = 'Ho2qRjKbbtsiHNdmHaNNkOTReUesFCyIW3k5HU9Vp7QXGE98Ze';
+const PLANT_ID_API_KEY = 'FlMe7o8dnZjMEJCnenzr5lMkXnq5MZB3FCoU64xUmSyOUL55eo';
 const TRANSLATE_API_URL = 'https://translate.googleapis.com/translate_a/single';
 
 const App = () => {
