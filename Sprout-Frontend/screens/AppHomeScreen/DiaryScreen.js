@@ -614,8 +614,8 @@ export default function DiaryScreen() {
                                 placeholder="오늘의 식물 상태를 기록해보세요."
                             />
                             <View style={styles.buttonRow}>
-                                <Button title="저장" onPress={handleMemoSave} />
-                                <Button title="취소" color="red" onPress={() => setShowModal(false)} />
+                                <Button title="저장" color="#405623" onPress={handleMemoSave} />
+                                <Button title="취소" color="#6d9140ff" onPress={() => setShowModal(false)} />
                                 {memos[selectedDate] && (
                                     <Button title="삭제" color="orange" onPress={() => deleteMemo()} />
                                 )}

@@ -101,6 +101,7 @@ const styles = StyleSheet.create({
 
   modalContent: {
     width: 350, // 너비를 적당히 조절
+    marginTop: '20%', // 모달의 위쪽 여백 추가
     padding: 20, // 패딩을 넉넉하게 설정
     // 앱의 메인 색상인 녹색 계열의 연한 톤으로 변경
     backgroundColor: '#ffffff',
@@ -572,7 +573,7 @@ const styles = StyleSheet.create({
 
   deleteButtonText: {
     marginLeft: 5,
-    color: '#FF6B6B',
+    color: '#ffffffff',
     fontWeight: '500',
   },
 
