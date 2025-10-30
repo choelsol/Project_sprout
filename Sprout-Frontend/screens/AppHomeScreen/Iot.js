@@ -140,7 +140,7 @@ const IOTSettingsScreen = ({ navigation }) => {
             style={styles.backButton}
           />
         </TouchableOpacity>
-        <Text style={styles.headerText}>IOT 설정 페이지</Text>
+        <Text style={styles.headerText}>IoT 설정 페이지</Text>
       </View>
 
       {/* wifi연결 */}
