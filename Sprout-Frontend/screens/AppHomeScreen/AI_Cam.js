@@ -193,7 +193,7 @@ const App = () => {
                 )}
                 {plantInfo.plant_details.wiki_description && (
                   <Text style={styles.resultText}>
-                    💦 주변 공기가 건조해지지 않도록 관리해주세요.
+                    💦 40~70% 주변 공기가 건조해지지 않도록 관리해주세요.
                   </Text>
                 )}
                 {plantInfo.plant_details.wiki_description && (
