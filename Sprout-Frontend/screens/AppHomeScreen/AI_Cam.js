@@ -178,9 +178,30 @@ const App = () => {
                 )} */}
                 {plantInfo.plant_details.wiki_description && (
                   <Text style={styles.resultText}>
-                    📖 설명: 산호수는 붉은 열매가 바닷속의 산호를 닮아 붙여진 이름이에요. 톱니 모양의 싱그러운 녹색 잎을 가진 공기정화식물이랍니다. 산호수는 은은한 빛이 드는 따뜻한 곳에서 흙을 바싹 말리지만 않는다면 누구나 쉽게 키울 수 있는 식물이에요.
+                    📖 설명: 산호수는 붉은 열매가 바닷속의 산호를 닮아 붙여진 이름이에요. 톱니 모양의 싱그러운 녹색 잎을 가진 공기정화식물이랍니다. 산호수는 은은한 빛이 드는 따뜻한 곳에서 흙을 바싹 말리지만 않는다면 누구나 쉽게 키울 수 있는 식물이에요.💧 평균 주 1~2회 ☀️ 하루 2~3시간 정도의 은은한 햇빛이 필요해요. 💦 주변 공기가 건조해지지 않도록 관리해주세요. 🌡️ 잘 자라는 온도
                   </Text>
                 )}
+                {plantInfo.plant_details.wiki_description && (
+                  <Text style={styles.resultText}>
+                    💧 평균 주 1~2회
+                  </Text>
+                )}
+                {plantInfo.plant_details.wiki_description && (
+                  <Text style={styles.resultText}>
+                    ☀️ 하루 2~3시간 정도의 은은한 햇빛이 필요해요.
+                  </Text>
+                )}
+                {plantInfo.plant_details.wiki_description && (
+                  <Text style={styles.resultText}>
+                    💦 주변 공기가 건조해지지 않도록 관리해주세요.
+                  </Text>
+                )}
+                {plantInfo.plant_details.wiki_description && (
+                  <Text style={styles.resultText}>
+                    🌡️ 잘 자라는 온도
+                  </Text>
+                )}
+                
               </View>
             )}
           </View>
