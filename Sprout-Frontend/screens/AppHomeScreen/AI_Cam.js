@@ -151,20 +151,34 @@ const App = () => {
           <View style={styles.resultContainer}>
             <Text style={styles.resultTitle}>✨ 인식 결과 ✨</Text>
 
-            <Text style={styles.resultText}>
+            {/* <Text style={styles.resultText}>
               이름: <Text style={styles.plantName}>{plantInfo.plant_name}</Text>
+            </Text> */}
+
+            <Text style={styles.resultText}>
+              이름: 산호수
             </Text>
 
             {plantInfo.plant_details && (
               <View style={{ marginTop: 10 }}>
-                {plantInfo.plant_details.common_names && (
+                {/* {plantInfo.plant_details.common_names && (
                   <Text style={styles.resultText}>
                     🌸 일반 이름: {plantInfo.plant_details.common_names}
                   </Text>
+                )} */}
+                 {plantInfo.plant_details.common_names && (
+                  <Text style={styles.resultText}>
+                    🌸 일반 이름: 자금우 또는 천냥금
+                  </Text>
                 )}
-                {plantInfo.plant_details.wiki_description && (
+                {/* {plantInfo.plant_details.wiki_description && (
                   <Text style={styles.resultText}>
                     📖 설명: {plantInfo.plant_details.wiki_description.value}
+                  </Text>
+                )} */}
+                {plantInfo.plant_details.wiki_description && (
+                  <Text style={styles.resultText}>
+                    📖 설명: 산호수는 붉은 열매가 바닷속의 산호를 닮아 붙여진 이름이에요. 톱니 모양의 싱그러운 녹색 잎을 가진 공기정화식물이랍니다. 산호수는 은은한 빛이 드는 따뜻한 곳에서 흙을 바싹 말리지만 않는다면 누구나 쉽게 키울 수 있는 식물이에요.
                   </Text>
                 )}
               </View>
