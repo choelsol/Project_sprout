@@ -154,9 +154,6 @@ const App = () => {
             <Text style={styles.resultText}>
               이름: <Text style={styles.plantName}>{plantInfo.plant_name}</Text>
             </Text>
-            <Text style={styles.resultText}>
-              확률: {(plantInfo.probability * 100).toFixed(2)}%
-            </Text>
 
             {plantInfo.plant_details && (
               <View style={{ marginTop: 10 }}>
