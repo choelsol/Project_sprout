@@ -65,7 +65,7 @@ $ yarn start
 <br/>
 
 # 04. 프로젝트 구조
-![프로젝트 구조](./assets/pro.png)
+[![stackticon](https://firebasestorage.googleapis.com/v0/b/stackticon-81399.appspot.com/o/images%2F1774246798587?alt=media&token=9ddce497-88fb-4cbc-9ebc-76da52c354b2)](https://github.com/msdio/stackticon)
 
 <br/>
 <br/>
