@@ -58,9 +58,11 @@ $ yarn start
 
 # 03. 프로젝트 기술 스택
 
-### 📱 Frontend   
-| 기술 | 배지 |   
-| :--- | :--- |   
+## 🛠 Tech Stack
+
+### 📱 Frontend
+| 기술 | 배지 |
+| :--- | :--- |
 | **Language** | ![JavaScript](https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black) |
 | **Framework** | ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) |
 | **Tool** | ![Expo](https://img.shields.io/badge/expo-000020?style=for-the-badge&logo=expo&logoColor=white) ![Node.js](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) |
@@ -82,19 +84,6 @@ $ yarn start
 | 장치 | 배지 |
 | :--- | :--- |
 | **Controller** | ![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white) ![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white) |
-
-### 🌐 Network & Protocol
-| 분류 | 배지 |
-| :--- | :--- |
-| **Protocol** | ![REST API](https://img.shields.io/badge/REST_API-005571?style=for-the-badge&logo=google-cloud&logoColor=white) ![JSON](https://img.shields.io/badge/json-000000?style=for-the-badge&logo=json&logoColor=white) |
-| **Security** | ![API Key](https://img.shields.io/badge/API_Key_Auth-FFD700?style=for-the-badge&logo=auth0&logoColor=black) ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) |
-
-### 🔌 IoT Details (Hardware)
-| 분류 | 상세 내용 |
-| :--- | :--- |
-| **Sensors** | DHT22 (온습도), 토양 습도 센서, 조도 센서 |
-| **Actuators** | WS2812B NeoPixel (12 LED), ST7735 TFT LCD |
-| **Library** | ArduinoJson, HTTPClient, Adafruit GFX | 이걸 가로로 볼 수 있는 방법은 없을까
 
 # 04. 프로젝트 구조
 
