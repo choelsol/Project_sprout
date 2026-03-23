@@ -57,15 +57,17 @@ $ yarn start
 <br/>
 
 # 03. 프로젝트 기술 스택
-| Front-end | Back-end | Database | Cloud/Server | IoT/Hardware | Tools |
-|-----------|----------|---------|--------------|---------------|-------|
-| ![React Native](https://img.shields.io/badge/react-61DAFB?style=for-the-badge&logo=react&logoColor=black) <br> ![Expo](https://img.shields.io/badge/expo-000000?style=for-the-badge&logo=expo&logoColor=white) <br> ![Android Studio](https://img.shields.io/badge/android%20studio-3DDC84?style=for-the-badge&logo=android&logoColor=white) | ![Spring Boot](https://img.shields.io/badge/spring-6DB33F?style=for-the-badge&logo=spring&logoColor=white) | ![AWS Aurora](https://img.shields.io/badge/Aurora-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white) <br> (MySQL 호환) | ![AWS EC2](https://img.shields.io/badge/EC2-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white) <br> ![Linux](https://img.shields.io/badge/linux-FCC624?style=for-the-badge&logo=linux&logoColor=black) | ![Arduino](https://img.shields.io/badge/arduino-00979D?style=for-the-badge&logo=arduino&logoColor=white) | ![GitHub](https://img.shields.io/badge/github-181717?style=for-the-badge&logo=github&logoColor=white) <br> ![Git](https://img.shields.io/badge/git-F05032?style=for-the-badge&logo=git&logoColor=white) |
-
+분류,기술
+Frontend,
+Backend,
+Database,
+Infrastructure,
+Hardware,
 <br/>
 <br/>
 
 # 04. 프로젝트 구조
-[![stackticon](https://firebasestorage.googleapis.com/v0/b/stackticon-81399.appspot.com/o/images%2F1774246798587?alt=media&token=9ddce497-88fb-4cbc-9ebc-76da52c354b2)](https://github.com/msdio/stackticon)
+
 
 <br/>
 <br/>
