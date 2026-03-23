@@ -58,34 +58,53 @@ $ yarn start
 
 # 03. 프로젝트 기술 스택
 
-🛠 Tech Stack (Horizontal View)
-📱 Frontend & ⚙️ Backend
+📱 Frontend
+사용자용 모바일 앱 개발 도구입니다.
+
 <p>
 <img src="https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black">
 <img src="https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB">
 <img src="https://img.shields.io/badge/expo-000020?style=for-the-badge&logo=expo&logoColor=white">
 <img src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white">
-<img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white">
-<img src="https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white">
-<img src="https://img.shields.io/badge/Gradle-02303A.svg?style=for-the-badge&logo=Gradle&logoColor=white">
 </p>
 
-🗄️ Infra & 🔌 IoT
+⚙️ Backend
+비즈니스 로직과 API를 담당하는 서버 사이드 기술입니다.
+
 <p>
-<img src="https://img.shields.io/badge/mysql-%23005C84.svg?style=for-the-badge&logo=mysql&logoColor=white">
+<img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white">
+<img src="https://img.shields.io/badge/spring_boot-%236DB33F.svg?style=for-the-badge&logo=springboot&logoColor=white">
+<img src="https://img.shields.io/badge/Gradle-02303A.svg?style=for-the-badge&logo=Gradle&logoColor=white">
+<img src="https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens">
+</p>
+
+🏗️ Infrastructure & Database
+서버 애플리케이션과 데이터를 호스팅하는 환경입니다.
+
+<p>
 <img src="https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white">
 <img src="https://img.shields.io/badge/Amazon_EC2-FF9900?style=for-the-badge&logo=amazon-ec2&logoColor=white">
 <img src="https://img.shields.io/badge/Amazon_RDS-527FFF?style=for-the-badge&logo=amazon-rds&logoColor=white">
-<img src="https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white">
-<img src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white">
+<img src="https://img.shields.io/badge/mysql-%23005C84.svg?style=for-the-badge&logo=mysql&logoColor=white">
 </p>
 
-🌐 Network & 🛡️ Security
+🔌 IoT Hardware & Protocol
+센서 데이터 수집 및 기기 제어를 위한 하드웨어 영역입니다.
+
 <p>
+<img src="https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white">
+<img src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white">
 <img src="https://img.shields.io/badge/REST_API-005571?style=for-the-badge&logo=google-cloud&logoColor=white">
-<img src="https://img.shields.io/badge/json-000000?style=for-the-badge&logo=json&logoColor=white">
 <img src="https://img.shields.io/badge/API_Key_Auth-FFD700?style=for-the-badge&logo=auth0&logoColor=black">
-<img src="https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens">
+</p>
+
+🔍 IoT Hardware Details
+
+Sensors: DHT22 (온습도), 토양 습도 센서, 조도 센서
+
+Actuators: WS2812B NeoPixel (12 LED), ST7735 TFT LCD
+
+Libraries: ArduinoJson, HTTPClient, Adafruit GFX
 </p>
 
 # 04. 프로젝트 구조
