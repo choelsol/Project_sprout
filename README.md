@@ -2,7 +2,7 @@
 # 🌱 SPROUT
 <img width="1090" height="613" alt="Image" src="https://github.com/user-attachments/assets/2e6e697f-ca2f-491a-b826-13af98c1adee" />
 > 프로젝트 기간: 2025.3.1 ~ 2025.11.11 ✅
-> **성과**: 교내 소프트웨어 경진대회 장려상
+> 성과: 교내 소프트웨어 경진대회 장려상
 <br/>
 <br/>
 
